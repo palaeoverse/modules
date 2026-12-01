@@ -137,7 +137,7 @@ Example: built-in dataset reefs. You can see a number of different columns here 
 
 ## Modular
 
-Each function in **palaeoverse** does one job well. You can use one on its own:
+Each function in **palaeoverse** does one job well. You can use one on its own, or chain several together into a full workflow:
 
 ```{r}
 #| label: modular
@@ -148,23 +148,15 @@ Each function in **palaeoverse** does one job well. You can use one on its own:
 library(palaeoverse)
 data(tetrapods)
 # Get time bins
-bins <- time_bins(interval = "Phanerozoic", rank = "stage")
+bins <- time_bins(interval = "Phanerozoic", 
+                  rank = "stage")
 # Bin data
 bin_time(tetrapods, bins = bins, method = "mid")
-```
-
-Or chain several together into a full workflow:
-
-```{r}
-#| label: modular-2
-#| eval: true
-#| output: false
+# Pipe together
 tetrapods |>
-  bin_time(
-    bins = time_bins(interval = "Phanerozoic", rank = "stage"), 
-    method = "mid"
-  ) |> 
-  head()
+  bin_time(bins = time_bins(interval = "Phanerozoic", 
+                            rank = "stage"), 
+           method = "mid")
 ```
 
 ::: {.notes}
