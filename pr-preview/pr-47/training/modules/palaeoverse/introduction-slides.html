@@ -396,24 +396,21 @@
 </section>
 <section id="modular" class="slide level2">
 <h2>Modular</h2>
-<p>Each function in <strong>palaeoverse</strong> does one job well. You can use one on its own:</p>
+<p>Each function in <strong>palaeoverse</strong> does one job well. You can use one on its own, or chain several together into a full workflow:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
 <span id="cb1-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
 <span id="cb1-4"><a aria-label="4"></a><span class="co"># Get time bins</span></span>
-<span id="cb1-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, <span class="at">rank =</span> <span class="st">"stage"</span>)</span>
-<span id="cb1-6"><a aria-label="6"></a><span class="co"># Bin data</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="fu">bin_time</span>(tetrapods, <span class="at">bins =</span> bins, <span class="at">method =</span> <span class="st">"mid"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Or chain several together into a full workflow:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>tetrapods <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a aria-label="2"></a>  <span class="fu">bin_time</span>(</span>
-<span id="cb2-3"><a aria-label="3"></a>    <span class="at">bins =</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, <span class="at">rank =</span> <span class="st">"stage"</span>), </span>
-<span id="cb2-4"><a aria-label="4"></a>    <span class="at">method =</span> <span class="st">"mid"</span></span>
-<span id="cb2-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb2-6"><a aria-label="6"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
+<span id="cb1-6"><a aria-label="6"></a>                  <span class="at">rank =</span> <span class="st">"stage"</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># Bin data</span></span>
+<span id="cb1-8"><a aria-label="8"></a><span class="fu">bin_time</span>(tetrapods, <span class="at">bins =</span> bins, <span class="at">method =</span> <span class="st">"mid"</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a><span class="co"># Pipe together</span></span>
+<span id="cb1-10"><a aria-label="10"></a>tetrapods <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="fu">bin_time</span>(<span class="at">bins =</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
+<span id="cb1-12"><a aria-label="12"></a>                            <span class="at">rank =</span> <span class="st">"stage"</span>), </span>
+<span id="cb1-13"><a aria-label="13"></a>           <span class="at">method =</span> <span class="st">"mid"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>Each function in <strong>palaeoverse</strong> does one job well. You can use one on its own, or chain several together into a full workflow. For example, you could grab your Phanerozoic stage-level time bins and then bin, or put it all in one pipe.</p>
@@ -433,16 +430,16 @@
 <h2>Flexible</h2>
 <p><strong>palaeoverse</strong> functions are not tied to a specific source (e.g.&nbsp;<a href="https://paleobiodb.org/#/">Paleobiology Database</a>). Column names can be specified:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb3-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
-<span id="cb3-4"><a aria-label="4"></a><span class="co"># Get unique species</span></span>
-<span id="cb3-5"><a aria-label="5"></a>tetrapods <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="fu">tax_unique</span>(<span class="at">genus =</span> <span class="st">"genus"</span>, </span>
-<span id="cb3-7"><a aria-label="7"></a>             <span class="at">family =</span> <span class="st">"family"</span>, </span>
-<span id="cb3-8"><a aria-label="8"></a>             <span class="at">order =</span> <span class="st">"order"</span>, </span>
-<span id="cb3-9"><a aria-label="9"></a>             <span class="at">class =</span> <span class="st">"class"</span>, </span>
-<span id="cb3-10"><a aria-label="10"></a>             <span class="at">name =</span> <span class="st">"accepted_name"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co"># Get unique species</span></span>
+<span id="cb2-5"><a aria-label="5"></a>tetrapods <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="fu">tax_unique</span>(<span class="at">genus =</span> <span class="st">"genus"</span>, </span>
+<span id="cb2-7"><a aria-label="7"></a>             <span class="at">family =</span> <span class="st">"family"</span>, </span>
+<span id="cb2-8"><a aria-label="8"></a>             <span class="at">order =</span> <span class="st">"order"</span>, </span>
+<span id="cb2-9"><a aria-label="9"></a>             <span class="at">class =</span> <span class="st">"class"</span>, </span>
+<span id="cb2-10"><a aria-label="10"></a>             <span class="at">name =</span> <span class="st">"accepted_name"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p>Functions in <strong>palaeoverse</strong> are not tied to a single source such as the <a href="https://paleobiodb.org/#/">Paleobiology Database</a>. Column names are arguments rather than fixed requirements. Therefore, data from any source can be used with ease providing you have the right data available.</p>
@@ -491,15 +488,15 @@
 <p><strong>palaeoverse</strong> includes functions to explore and understand data better.</p>
 <p>Example: calculate temporal ranges</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co"># Estimate temporal range of taxa</span></span>
-<span id="cb4-5"><a aria-label="5"></a>tetrapods <span class="sc">|&gt;</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="co"># Drop NAs</span></span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="fu">subset</span>(<span class="sc">!</span><span class="fu">is.na</span>(order)) <span class="sc">|&gt;</span></span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="co"># Plot temporal range</span></span>
-<span id="cb4-9"><a aria-label="9"></a>  <span class="fu">tax_range_time</span>(<span class="at">name =</span> <span class="st">"order"</span>, <span class="at">plot =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co"># Estimate temporal range of taxa</span></span>
+<span id="cb3-5"><a aria-label="5"></a>tetrapods <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="co"># Drop NAs</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="fu">subset</span>(<span class="sc">!</span><span class="fu">is.na</span>(order)) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="co"># Plot temporal range</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="fu">tax_range_time</span>(<span class="at">name =</span> <span class="st">"order"</span>, <span class="at">plot =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p><strong>palaeoverse</strong> includes functions to help users explore and understand their data better, such as calculating temporal ranges:</p>
@@ -524,11 +521,11 @@
 <p><strong>palaeoverse</strong> includes functions to clean and harmonise data.</p>
 <p>Example: check taxonomic names</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
-<span id="cb5-4"><a aria-label="4"></a><span class="co"># Check for potential misspellings</span></span>
-<span id="cb5-5"><a aria-label="5"></a><span class="fu">tax_check</span>(tetrapods, <span class="at">name =</span> <span class="st">"genus"</span>)<span class="sc">$</span>synonyms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co"># Check for potential misspellings</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="fu">tax_check</span>(tetrapods, <span class="at">name =</span> <span class="st">"genus"</span>)<span class="sc">$</span>synonyms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  group     greater     lesser count_greater count_lesser
 1     D Dvinosaurus Dinosaurus            23            2
@@ -554,20 +551,20 @@
 <p><strong>palaeoverse</strong> includes functions to prepare data for analyses.</p>
 <p>Example: bin data</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb7-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb7-3"><a aria-label="3"></a><span class="fu">data</span>(reefs)</span>
-<span id="cb7-4"><a aria-label="4"></a><span class="co"># Generate equal-area latitudinal bins</span></span>
-<span id="cb7-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">lat_bins_area</span>(<span class="at">n =</span> <span class="dv">12</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a><span class="fu">head</span>(bins, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb6-3"><a aria-label="3"></a><span class="fu">data</span>(reefs)</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="co"># Generate equal-area latitudinal bins</span></span>
+<span id="cb6-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">lat_bins_area</span>(<span class="at">n =</span> <span class="dv">12</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">head</span>(bins, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  bin      min      mid      max         area  area_prop
 1   1 56.44269 73.22135 90.00000 4.250537e+13 0.08333333
 2   2 41.81031 49.12650 56.44269 4.250537e+13 0.08333333
 3   3 30.00000 35.90516 41.81031 4.250537e+13 0.08333333</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Bin data</span></span>
-<span id="cb9-2"><a aria-label="2"></a>binned_reefs <span class="ot">&lt;-</span> <span class="fu">bin_lat</span>(reefs, <span class="at">bins =</span> bins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Bin data</span></span>
+<span id="cb8-2"><a aria-label="2"></a>binned_reefs <span class="ot">&lt;-</span> <span class="fu">bin_lat</span>(reefs, <span class="at">bins =</span> bins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes">
 <p><strong>palaeoverse</strong> includes functions to prepare data for analyses, such as estimating palaeocoordinates and binning data:</p>
@@ -694,7 +691,7 @@
 <p><br></p>
 <p>…starting with installing <strong>palaeoverse</strong>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"palaeoverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"palaeoverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <ul>
