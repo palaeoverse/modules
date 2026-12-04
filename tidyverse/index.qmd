@@ -35,7 +35,7 @@ editor:
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
 
-This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis. 
+This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis.
 
 *Duration: 2.5 hours*
 
@@ -43,19 +43,20 @@ This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"},
 
 By the end of this module, you should be able to:
 
-- Describe what tidy data are
 - Recognize and use tidyverse syntax
 - Perform basic data transformations and wrangling with the tidyverse packages
+- Tidy up a dataset
 
 ## Prerequisites
 
 ### Knowledge
 
-This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets into RStudio, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse. 
+This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets into RStudio, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
 
 ### Installation
 
 For this module, you'll need to install `tidyverse`.
+
 ```{r}
 #| eval: false
 
@@ -63,6 +64,7 @@ install.packages("tidyverse")
 ```
 
 Let's load some packages, and then we'll be ready to get started.
+
 ```{r}
 library(tidyverse)
 library(palaeoverse)
@@ -72,28 +74,26 @@ library(palaeoverse)
 
 The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){target="_blank"}, including:
 
-| package | usage | primary functions (examples)
-|-------------|----------------------------------------|--------------------------------------------------------| 
-| [ggplot2](https://ggplot2.tidyverse.org/) | creates graphics | ggplot()
-| [dplyr](https://dplyr.tidyverse.org/) | manipulates data | arrange(), filter(), group_by(), mutate(), select(), summarize(), tally(), _join()
-| [tidyr](https://tidyr.tidyverse.org/) | transforms data to tidy format | pivot_longer(), pivot_wider()
-| [readr](https://readr.tidyverse.org/) | reads in rectangular data (e.g., csv) | read_csv()
-| [tibble](https://tibble.tidyverse.org/) | creates tibbles | as_tibble(), tibble(), tribble()
-| [stringr](https://stringr.tidyverse.org/) | works with strings | str_detect, str_count, str_subset(), str_locate(), str_extract(), str_match(), str_replace(), str_split()
-| [forcats](https://forcats.tidyverse.org/) | works with factors | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()
-| [lubridate](https://lubridate.tidyverse.org/) | works with dates and times | as_datetime(), date(), ymd() 
-| [purrr](https://purrr.tidyverse.org/) | works with functions and vectors | map()
+  | package                                       | usage                                 | primary functions (examples)                                                   |
+  | :-------------------------------------        | :----------------------------------   | :--------------------------------------------------                            |
+  | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                      | ggplot()                                                                       |
+  | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                      | filter(), group_by(), mutate(), select(), summarize()                          |
+  | [tidyr](https://tidyr.tidyverse.org/)         | transforms data to tidy format        | pivot_longer(), pivot_wider()                                                  |
+  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data (e.g., csv) | read_csv()                                                                     |
+  | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                       | as_tibble(), tibble(), tribble()                                               |
+  | [stringr](https://stringr.tidyverse.org/)     | works with strings                    | str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace() |
+  | [forcats](https://forcats.tidyverse.org/)     | works with factors                    | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()                         |
+  | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times            | as_datetime(), date(), ymd()                                                   |
+  | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors      | map()                                                                          |
 
-## What are tidy data?
-
-
-## Introducing tibbles & piping
+## Introducing tibbles and piping
 
 The suite of tidyverse packages use the same grammar and data structures. We'll introduce two key elements here: pipes and tibbles.
 
-**Pipes** are used to string together commands in R, which helps make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>` so we will follow suite here. See the *Piping* module to learn more. 
+**Pipes** are used to string together commands in R, which helps make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>` so we will follow suite here. See the *Piping* module to learn more.
 
 `|>` passes the output from the left-hand side of the code to the next call.
+
 ```{r}
 #| label: piping-example
 
@@ -101,31 +101,219 @@ log(100) |> round(2)
 ```
 
 **Tibbles** are simple modernised data frames that serve as a core component of the tidyverse. They play by slightly different rules than R's traditional `data.frame`. For instance, they don't change the types of inputs or the names of variables, and they don't create row names. They also just print the first 10 rows and the columns that fit to the screen by default, so you can easily view your data. Let's take a look using one of the built-in datasets in the `palaeoverse` package.
+
 ```{r}
 #| label: tibbles
 
-data("tetrapods")
-as_tibble(tetrapods)
+data("reefs")
+as_tibble(reefs)
 ```
 
 ## Wrangling data with `dplyr`
 
 [`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation, helping you get your data into the right form in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just to certain groups. You can even merge together different data frames or tibbles. We'll illustrate this functionality using the `tetrapods` dataset.
 
-```{r}
+`glimpse()` is useful for looking at the structure of the dataset. Let's see what we're working with.
 
+```{r}
+#| label: glimpse
+
+glimpse(reefs)
 ```
 
+### Creating and manipulating variables
 
-Exercise 1
+`mutate()` makes new variables.
+
 ```{r}
+#| label: mutate
 
+# creating a new variable
+reefs_working <- reefs |> 
+  mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # or `unite()`
+  relocate(biota_combined, .after=biota_sec) # relocating the column
+
+# use in conjunction with case_when to add a column based off existing observations
+# e.g., adding a column for era
+reefs_working <- reefs_working |> 
+  mutate(
+    era = case_when(
+      system == "Paleogene" ~ "Cenozoic",
+      system == "Neogene" ~ "Cenozoic",
+      system == "Quaternary" ~ "Cenozoic",
+      system == "Triassic" ~ "Mesozoic",
+      system == "Jurassic" ~ "Mesozoic",
+      system == "Cretaceous" ~ "Mesozoic",
+      system == "Cambrian" ~ "Paleozoic",
+      system == "Ordovician" ~ "Paleozoic",
+      system == "Silurian" ~ "Paleozoic",
+      system == "Silurian-Devonian" ~ "Paleozoic",
+      system == "Devonian" ~ "Paleozoic",
+      system == "Carboniferous" ~ "Paleozoic",
+      system == "Carboniferous-Permian" ~ "Paleozoic",
+      system == "Permian" ~ "Paleozoic",
+      system == "Proterozoic" ~ "PreCambrian",
+      system == "Cryogenian" ~ "PreCambrian",
+      system == "Ediacaran" ~ "PreCambrian"
+    )
+  )
+
+# use in conjunction with ifelse to use boolean logic
+# e.g., adding a column that flags the coral reefs
+reefs_working <- reefs_working |> 
+  mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
+  relocate(coral_reef, .after=biota_combined)
 ```
 
+`rename()` changes a variable name.
+
+```{r}
+#| label: rename
+
+# renaming "name" to "reef_name"
+reefs_working <- reefs_working |> 
+  rename(reef_name = name)
+```
+
+`arrange()` will arrange the dataset by a specific variable.
+
+```{r}
+#| label: arrange
+
+# ordering by publication year
+reefs_ordered <- reefs_working |>
+  arrange(year) #or use `arrange(desc(year))` to flip the order
+```
+
+### Selecting and filtering
+
+What if you only want to work with part of the dataset?
+
+`select()` retains specific columns and specifies their order.
+
+```{r}
+#| label: select
+
+# select columns of interest
+reefs_ordered <- reefs_ordered |>
+  select(r_number,reef_name,year)
+
+# view
+head(reefs_ordered)
+```
+
+`filter()` retains specific observations within columns.
+
+```{r}
+#| label: filter
+
+# keep just the coral reefs from the Cenozoic
+reefs_filt_a <- reefs_working |>
+  filter(coral_reef=="yes" & era == "Cenozoic")
+
+# one more example
+reefs_filt_b <- reefs_working |>
+  filter(biota_main=="Corals" | biota_sec=="Corals") |>  # slightly different logic
+  filter(system %in% c("Cretaceous","Paleogene")) # Cretaceous and Paleogene reefs
+```
+
+`pull()` extracts a single variable from a dataframe and saves it as a vector.
+
+```{r}
+#| label: pull
+
+# pulling out the column "reef_name"
+reef_names_vec <- reefs_working |> 
+  pull(reef_name)
+
+head(reef_names_vec,10)
+```
+
+### Grouping and summarising
+
+`group_by()` allows you to group the data by a variable. This is particularly useful when paired with `summarize()` (or `summarise()`) for creating group-level summaries.
+
+```{r}
+#| label: group-summary
+
+coral_reefs_summary <- reefs_working |> 
+  group_by(coral_reef) |> # grouping by whether the observation is from a coral reef
+  summarize(mean_lat = mean(lat, na.rm=TRUE), # group summaries
+            reef_n = n()) 
+  
+coral_reefs_summary
+```
+
+`tally()` sums values across groups.
+
+```{r}
+#| label: tally
+
+reefs_summary <- reefs_working |> 
+  group_by(era) |> 
+  tally()
+
+reefs_summary
+```
+
+`count()` achieves the same result.
+
+```{r}
+#| label: count
+
+reefs_working |> count(era)
+```
+
+### Merging
+
+There is also a group of functions that join together data frames based on shared variables (keys):
+
+- `left_join()`: keeps all rows from the first dataset and joins just the rows of the second that have keys in the first
+- `right_join()`: keeps all rows from the second dataset and joins just the rows of the first that have keys in the second
+- `inner_join()`: keeps only the rows with keys in both datasets
+- `full_join()`: keeps all rows in both datasets
+- There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`)
+
+Here's an example using `left_join()`.
+
+```{r}
+#| label: joining
+
+# joining `reef_ordered` with part of the original dataset
+reefs_ordered_joined <- reefs_ordered |> 
+  left_join(reefs_working[,c(1,2,4,13)]) # caution! how could indexing cause issues?
+
+# view
+head(reefs_ordered_joined)
+```
+
+::: {.callout-caution}
+## Exercise 1
+
+TO DO
+:::
+
+::: {.callout-note collapse="true"}
+## Solution
+
+```{r}
+#solution
+```
+:::
 
 ## Reshaping and tidying data with `tidyr`
 
+[`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
+
+But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related.
+
+Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using the packages in the tidyverse.
+
+> “Tidy datasets are all alike, but every messy dataset is messy in its own way.”
+> — Hadley Wickham
+
 Exercise 2
+
 ```{r}
 
 ```
@@ -134,11 +322,14 @@ Exercise 2
 
 The tidyverse contains the `ggplot2` package for making beautiful custom plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see *Plotting in R with ggplot2*).
 
+Let's plot XXXX.
+
 ```{r}
 
 ```
 
 Exercise 3
+
 ```{r}
 
 ```
