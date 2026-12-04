@@ -1,13 +1,13 @@
 ---
-title: "Getting started with R and RStudio"
-description: "This is a description"
+title: "Intro to the tidyverse"
+description: "Exploring, wrangling, and visualising data using tidyverse packages"
 author:
-  - Lewis A. Jones
   - Erin M. Dillon
+  - Bruna Farina
 date: "`r Sys.Date()`"
 categories: [r, tidyverse, dataviz]
 difficulty: Beginner
-image: img/2d_density.png
+image: img/hex-tidyverse.png
 format:
   html:
     toc: true
@@ -35,104 +35,121 @@ editor:
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
 
-## Introduction
+This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis. 
 
-::: {.narration}
-Prose goes in a `.narration` block: it reads as a paragraph on the website, and
-becomes the speaker notes you talk from on the slides. Press `s` in the deck to
-see the notes view.
+*Duration: 2.5 hours*
 
-Consecutive paragraphs can share one block; they stay separate paragraphs on
-the page and separate notes on the slide.
-:::
+## Learning objectives
 
-::: {.slides-only}
-- a bullet summary for the slide
-- which would be redundant on the page
-:::
+By the end of this module, you should be able to:
 
-::: {.html-only}
-Content that only makes sense in writing (e.g., a long aside, a table of options, a
-link dump) goes in an `.html-only` block and never reaches the deck.
-:::
+- Describe what tidy data are
+- Recognize and use tidyverse syntax
+- Perform basic data transformations and wrangling with the tidyverse packages
 
-## One plot per slide
+## Prerequisites
 
-::: {.narration}
-Each `##` heading starts a slide, and the filter closes the slide after every
-figure, so two plots never share one slide. Prose after a figure introduces the next
-figure rather than trailing behind the old one.
-:::
+### Knowledge
 
+This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets into RStudio, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse. 
+
+### Installation
+
+For this module, you'll need to install `tidyverse`.
 ```{r}
-plot(mtcars$wt, mtcars$mpg)
+#| eval: false
+
+install.packages("tidyverse")
 ```
 
-::: {.narration}
-This narration belongs to the plot below, and lands on its slide as speaker notes.
-:::
-
+Let's load some packages, and then we'll be ready to get started.
 ```{r}
-plot(mtcars$hp, mtcars$mpg)
+library(tidyverse)
+library(palaeoverse)
 ```
 
-## Deeper headings
+## What's in the tidyverse?
 
-::: {.narration}
-`###` and deeper headings are promoted to slide level, so each becomes its own
-slide instead of piling onto the previous slide. On the website they stay a normal
-sub-heading.
-:::
+The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){target="_blank"}, including:
 
-### A sub-heading
+| package | usage | primary functions (examples)
+|-------------|----------------------------------------|--------------------------------------------------------| 
+| [ggplot2](https://ggplot2.tidyverse.org/) | creates graphics | ggplot()
+| [dplyr](https://dplyr.tidyverse.org/) | manipulates data | arrange(), filter(), group_by(), mutate(), select(), summarize(), tally(), _join()
+| [tidyr](https://tidyr.tidyverse.org/) | transforms data to tidy format | pivot_longer(), pivot_wider()
+| [readr](https://readr.tidyverse.org/) | reads in rectangular data (e.g., csv) | read_csv()
+| [tibble](https://tibble.tidyverse.org/) | creates tibbles | as_tibble(), tibble(), tribble()
+| [stringr](https://stringr.tidyverse.org/) | works with strings | str_detect, str_count, str_subset(), str_locate(), str_extract(), str_match(), str_replace(), str_split()
+| [forcats](https://forcats.tidyverse.org/) | works with factors | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()
+| [lubridate](https://lubridate.tidyverse.org/) | works with dates and times | as_datetime(), date(), ymd() 
+| [purrr](https://purrr.tidyverse.org/) | works with functions and vectors | map()
 
-::: {.narration}
-This is its own slide.
-:::
+## What are tidy data?
 
-## Building up a slide
 
-::: {.narration}
-When a slide holds two or more code chunks, the filter expands it into an
-auto-animate build-up: one step per chunk, earlier chunks staying on screen, and
-the narration advancing with each step/click.
-:::
+## Introducing tibbles & piping
 
+The suite of tidyverse packages use the same grammar and data structures. We'll introduce two key elements here: pipes and tibbles.
+
+**Pipes** are used to string together commands in R, which helps make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>` so we will follow suite here. See the *Piping* module to learn more. 
+
+`|>` passes the output from the left-hand side of the code to the next call.
 ```{r}
-x <- mtcars$wt
-mean(x)
+#| label: piping-example
+
+log(100) |> round(2)
 ```
 
-::: {.narration}
-The second chunk arrives on the next step, with the first still visible.
-:::
-
+**Tibbles** are simple modernised data frames that serve as a core component of the tidyverse. They play by slightly different rules than R's traditional `data.frame`. For instance, they don't change the types of inputs or the names of variables, and they don't create row names. They also just print the first 10 rows and the columns that fit to the screen by default, so you can easily view your data. Let's take a look using one of the built-in datasets in the `palaeoverse` package.
 ```{r}
-round(sd(x), 3)
+#| label: tibbles
+
+data("tetrapods")
+as_tibble(tetrapods)
 ```
 
-## Callouts
+## Wrangling data with `dplyr`
 
-::: {.narration}
-A callout gets a slide of its own. The content is un-boxed and the slide is titled by its own heading.
-:::
+[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation, helping you get your data into the right form in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just to certain groups. You can even merge together different data frames or tibbles. We'll illustrate this functionality using the `tetrapods` dataset.
 
-::: {.callout-note}
-## A note
+```{r}
 
-This box is dropped on the slide, which lets a figure inside it stretch to fit.
-:::
+```
 
-::: {.callout-caution collapse="true"}
-## An exercise solution
 
-A *collapsed* callout is the exception: it keeps its box. Since clicking on
-slides can be awkward, the collapsed content is held back as a fragment and
-revealed when you advance. On the website it stays a click-to-open box.
-:::
+Exercise 1
+```{r}
 
-## More info
+```
 
-- [Quarto revealjs](https://quarto.org/docs/presentations/revealjs/)
-- [Callouts](https://quarto.org/docs/authoring/callouts.html)
-- the repo README, for the other two ways to build a module
+
+## Reshaping and tidying data with `tidyr`
+
+Exercise 2
+```{r}
+
+```
+
+## Teaser: Visualising data with `ggplot2`
+
+The tidyverse contains the `ggplot2` package for making beautiful custom plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see *Plotting in R with ggplot2*).
+
+```{r}
+
+```
+
+Exercise 3
+```{r}
+
+```
+
+## Strings and factors
+
+## Mapping with purrr
+
+## Resources
+
+- [Learn the tidyverse](https://tidyverse.org/learn/){target="_blank"}
+- [R for Data Science](https://r4ds.hadley.nz/){target="_blank"}
+- [Posit cheatsheets](https://rstudio.github.io/cheatsheets/){target="_blank"}
+- [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"}
