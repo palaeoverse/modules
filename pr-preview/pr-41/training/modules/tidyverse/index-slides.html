@@ -10,10 +10,10 @@
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <meta name="author" content="Lewis A. Jones">
   <meta name="author" content="Erin M. Dillon">
+  <meta name="author" content="Bruna Farina">
   <meta name="dcterms.date" content="2026-12-04">
-  <title>Getting started with R and RStudio</title>
+  <title>Intro to the tidyverse</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -210,27 +210,27 @@
   </style>
 <meta property="og:title" content="Palaeoverse">
 <meta property="og:description" content="A community-driven initiative advancing open science in palaeontology through shared tools, training, and resources.">
-<meta property="og:image" content="https://palaeoverse.github.io/modules/pr-preview/pr-41/training/modules/tidyverse/img/2d_density.png">
+<meta property="og:image" content="https://palaeoverse.github.io/modules/pr-preview/pr-41/training/modules/tidyverse/img/hex-tidyverse.png">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image:height" content="960">
-<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="852">
+<meta property="og:image:width" content="738">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Getting started with R and RStudio</h1>
+  <h1 class="title">Intro to the tidyverse</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Lewis A. Jones
+Erin M. Dillon
 </div>
 </div>
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Erin M. Dillon
+Bruna Farina
 </div>
 </div>
 </div>
@@ -241,196 +241,592 @@ Erin M. Dillon
 
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
+<p>This module introduces the <a href="https://tidyverse.org/" target="_blank">tidyverse</a>, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We’ll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis.</p>
+<p><em>Duration: 2.5 hours</em></p>
 </section>
-<section id="introduction" class="slide level2">
-<h2>Introduction</h2>
-<aside class="notes">
-<p>Prose goes in a <code>.narration</code> block: it reads as a paragraph on the website, and becomes the speaker notes you talk from on the slides. Press <code>s</code> in the deck to see the notes view.</p>
-<p>Consecutive paragraphs can share one block; they stay separate paragraphs on the page and separate notes on the slide.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<section id="learning-objectives" class="slide level2">
+<h2>Learning objectives</h2>
+<p>By the end of this module, you should be able to:</p>
 <ul>
-<li>a bullet summary for the slide</li>
-<li>which would be redundant on the page</li>
+<li>Recognize and use tidyverse syntax</li>
+<li>Perform basic data transformations and wrangling with the tidyverse packages</li>
+<li>Tidy up a dataset</li>
 </ul>
 </section>
-<section id="one-plot-per-slide" class="slide level2">
-<h2>One plot per slide</h2>
-<aside class="notes">
-<p>Each <code>##</code> heading starts a slide, and the filter closes the slide after every figure, so two plots never share one slide. Prose after a figure introduces the next figure rather than trailing behind the old one.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">plot</span>(mtcars<span class="sc">$</span>wt, mtcars<span class="sc">$</span>mpg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-</div>
-<img data-src="index_files/figure-html/unnamed-chunk-1-1.png" width="672" class="r-stretch"></section>
-<section class="slide level2">
-<h2>One plot per slide</h2>
-<aside class="notes">
-<p>This narration belongs to the plot below, and lands on its slide as speaker notes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">plot</span>(mtcars<span class="sc">$</span>hp, mtcars<span class="sc">$</span>mpg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-</div>
-<img data-src="index_files/figure-html/unnamed-chunk-2-1.png" width="672" class="r-stretch"></section>
-<section id="deeper-headings" class="slide level2">
-<h2>Deeper headings</h2>
-<aside class="notes">
-<p><code>###</code> and deeper headings are promoted to slide level, so each becomes its own slide instead of piling onto the previous slide. On the website they stay a normal sub-heading.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<section id="prerequisites" class="slide level2">
+<h2>Prerequisites</h2>
 </section>
-<section id="a-sub-heading" class="slide level2">
-<h2>A sub-heading</h2>
-<aside class="notes">
-<p>This is its own slide.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<section id="knowledge" class="slide level2">
+<h2>Knowledge</h2>
+<p>This module assumes some basic R programming knowledge, building from the <em>R, RStudio, and Project Management</em> module. You should be comfortable importing datasets into RStudio, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.</p>
 </section>
 <section class="slide level2" data-auto-animate="true">
-<h2 data-id="quarto-animate-title">Building up a slide</h2>
+<h2 data-id="quarto-animate-title">Installation</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb3-1" class="hljs-ln-code"><a aria-label="1"></a>x <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>wt</span>
-<span id="cb3-2" class="hljs-ln-code"><a aria-label="2"></a><span class="fu">mean</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.21725</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb1-1" class="hljs-ln-code"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<aside class="notes">
-<p>When a slide holds two or more code chunks, the filter expands it into an auto-animate build-up: one step per chunk, earlier chunks staying on screen, and the narration advancing with each step/click.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<p>For this module, you’ll need to install <code>tidyverse</code>.</p>
 </section>
 <section class="slide level2" data-auto-animate="true">
-<h2 data-id="quarto-animate-title">Building up a slide</h2>
+<h2 data-id="quarto-animate-title">Installation</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> mtcars<span class="sc">$</span>wt</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="fu">mean</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.21725</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">round</span>(<span class="fu">sd</span>(x), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Let’s load some packages, and then we’ll be ready to get started.</p>
+</section>
+<section id="whats-in-the-tidyverse" class="slide level2">
+<h2>What’s in the tidyverse?</h2>
+<p>The tidyverse contains a variety of <a href="https://tidyverse.org/packages/" target="_blank">packages</a>, including:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">package</th>
+<th style="text-align: left;">usage</th>
+<th style="text-align: left;">primary functions (examples)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://ggplot2.tidyverse.org/">ggplot2</a></td>
+<td style="text-align: left;">creates graphics</td>
+<td style="text-align: left;">ggplot()</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://dplyr.tidyverse.org/">dplyr</a></td>
+<td style="text-align: left;">manipulates data</td>
+<td style="text-align: left;">filter(), group_by(), mutate(), select(), summarize()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://tidyr.tidyverse.org/">tidyr</a></td>
+<td style="text-align: left;">transforms data to tidy format</td>
+<td style="text-align: left;">pivot_longer(), pivot_wider()</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://readr.tidyverse.org/">readr</a></td>
+<td style="text-align: left;">reads in rectangular data (e.g., csv)</td>
+<td style="text-align: left;">read_csv()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://tibble.tidyverse.org/">tibble</a></td>
+<td style="text-align: left;">creates tibbles</td>
+<td style="text-align: left;">as_tibble(), tibble(), tribble()</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://stringr.tidyverse.org/">stringr</a></td>
+<td style="text-align: left;">works with strings</td>
+<td style="text-align: left;">str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://forcats.tidyverse.org/">forcats</a></td>
+<td style="text-align: left;">works with factors</td>
+<td style="text-align: left;">fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://lubridate.tidyverse.org/">lubridate</a></td>
+<td style="text-align: left;">works with dates and times</td>
+<td style="text-align: left;">as_datetime(), date(), ymd()</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://purrr.tidyverse.org/">purrr</a></td>
+<td style="text-align: left;">works with functions and vectors</td>
+<td style="text-align: left;">map()</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Introducing tibbles and piping</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb4-1" class="hljs-ln-code"><a aria-label="1"></a><span class="fu">log</span>(<span class="dv">100</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.978</code></pre>
+<pre><code>[1] 4.61</code></pre>
 </div>
 </div>
-<aside class="notes">
-<p>The second chunk arrives on the next step, with the first still visible.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<p>The suite of tidyverse packages use the same grammar and data structures. We’ll introduce two key elements here: pipes and tibbles.</p>
+<p><strong>Pipes</strong> are used to string together commands in R, which helps make your code more readable. There are two piping operators: <code>|&gt;</code> (base R, introduced in 2021) and <code>%&gt;%</code> (from the <code>magrittr</code> package). The <a href="https://style.tidyverse.org/" target="_blank">Tidyverse style guide</a> recommends using <code>|&gt;</code> so we will follow suite here. See the <em>Piping</em> module to learn more.</p>
+<p><code>|&gt;</code> passes the output from the left-hand side of the code to the next call.</p>
 </section>
-<section id="callouts" class="slide level2">
-<h2>Callouts</h2>
-<aside class="notes">
-<p>A callout gets a slide of its own. The content is un-boxed and the slide is titled by its own heading.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Introducing tibbles and piping</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">log</span>(<span class="dv">100</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.61</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">data</span>(<span class="st">"reefs"</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="fu">as_tibble</span>(reefs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4,363 × 14
+   r_number name   formation system series interval biota_main biota_sec     lng
+   &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;       &lt;dbl&gt;
+ 1 1        Tilki… ""        Trias… Upper… lower N… Calcispon… Stromato…   30.4 
+ 2 2        Hydra  "Pantokr… Trias… Upper… upper C… Corals     Calcispo…   23.6 
+ 3 3        Shira… ""        Neoge… Holoc… Recent   Corals     Algae      124.  
+ 4 4        Aksu-… ""        Trias… Upper… Tuvalian Calcispon… Stromato…   31.0 
+ 5 5        Adnet… ""        Trias… Upper… upper R… Corals     Calcispo…   13.2 
+ 6 6        Rotel… ""        Trias… Upper… Rhaetian Corals     Calcispo…   13.2 
+ 7 7        Rio B… ""        Trias… Upper… Rhaetian Serpulids… Serpulid…   -3.43
+ 8 8        Anxia… "Hanwang" Trias… Upper… upper C… Siliceous… Serpulid…  104.  
+ 9 9        Grimm… ""        Trias… Upper… upper N… Calcispon… Corals      14.2 
+10 10       Lime … "Aksala"  Trias… Upper… Norian   Calcispon… Corals    -135.  
+# ℹ 4,353 more rows
+# ℹ 5 more variables: lat &lt;dbl&gt;, country &lt;chr&gt;, authors &lt;chr&gt;, title &lt;chr&gt;,
+#   year &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p><strong>Tibbles</strong> are simple modernised data frames that serve as a core component of the tidyverse. They play by slightly different rules than R’s traditional <code>data.frame</code>. For instance, they don’t change the types of inputs or the names of variables, and they don’t create row names. They also just print the first 10 rows and the columns that fit to the screen by default, so you can easily view your data. Let’s take a look using one of the built-in datasets in the <code>palaeoverse</code> package.</p>
+</section>
+<section id="wrangling-data-with-dplyr" class="slide level2">
+<h2>Wrangling data with <code>dplyr</code></h2>
+<p><a href="https://dplyr.tidyverse.org/" target="_blank"><code>dplyr</code></a> contains a multitude of handy functions for data manipulation, helping you get your data into the right form in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just to certain groups. You can even merge together different data frames or tibbles. We’ll illustrate this functionality using the <code>tetrapods</code> dataset.</p>
+<p><code>glimpse()</code> is useful for looking at the structure of the dataset. Let’s see what we’re working with.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">glimpse</span>(reefs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 4,363
+Columns: 14
+$ r_number   &lt;chr&gt; "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "1…
+$ name       &lt;chr&gt; "Tilkideligi Tepe", "Hydra", "Shiraho, W-Pacific", "Aksu-Te…
+$ formation  &lt;chr&gt; "", "Pantokrator Limestone", "", "", "", "", "", "Hanwang",…
+$ system     &lt;chr&gt; "Triassic", "Triassic", "Neogene", "Triassic", "Triassic", …
+$ series     &lt;chr&gt; "Upper Triassic", "Upper Triassic", "Holocene", "Upper Tria…
+$ interval   &lt;chr&gt; "lower Norian", "upper Carnian", "Recent", "Tuvalian", "upp…
+$ biota_main &lt;chr&gt; "Calcisponges", "Corals", "Corals", "Calcisponges", "Corals…
+$ biota_sec  &lt;chr&gt; "Stromatoporoids", "Calcisponges", "Algae", "Stromatoporoid…
+$ lng        &lt;dbl&gt; 30.3833, 23.6333, 124.2500, 31.0333, 13.1667, 13.1833, -3.4…
+$ lat        &lt;dbl&gt; 37.0333, 37.3833, 24.3333, 37.8000, 47.7000, 47.7000, 37.32…
+$ country    &lt;chr&gt; "Turkey", "Greece", "Pacific", "Turkey", "Austria", "Austri…
+$ authors    &lt;chr&gt; "Riedel, P.", "Schafer, P., Senowbari-Daryan, B.", "Kayanne…
+$ title      &lt;chr&gt; "Riffbiotope im Karn und Nor (Obertrias) der Tethys: Entwic…
+$ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1986,…</code></pre>
+</div>
+</div>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Creating and manipulating variables</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb12-1" class="hljs-ln-code"><a aria-label="1"></a><span class="co"># creating a new variable</span></span>
+<span id="cb12-2" class="hljs-ln-code"><a aria-label="2"></a>reefs_working <span class="ot">&lt;-</span> reefs <span class="sc">|&gt;</span> </span>
+<span id="cb12-3" class="hljs-ln-code"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_combined =</span> <span class="fu">paste</span>(biota_main,biota_sec,<span class="at">sep=</span><span class="st">"-"</span>)) <span class="sc">|&gt;</span> <span class="co"># or `unite()`</span></span>
+<span id="cb12-4" class="hljs-ln-code"><a aria-label="4"></a>  <span class="fu">relocate</span>(biota_combined, <span class="at">.after=</span>biota_sec) <span class="co"># relocating the column</span></span>
+<span id="cb12-5" class="hljs-ln-code"><a aria-label="5"></a></span>
+<span id="cb12-6" class="hljs-ln-code"><a aria-label="6"></a><span class="co"># use in conjunction with case_when to add a column based off existing observations</span></span>
+<span id="cb12-7" class="hljs-ln-code"><a aria-label="7"></a><span class="co"># e.g., adding a column for era</span></span>
+<span id="cb12-8" class="hljs-ln-code"><a aria-label="8"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb12-9" class="hljs-ln-code"><a aria-label="9"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-10" class="hljs-ln-code"><a aria-label="10"></a>    <span class="at">era =</span> <span class="fu">case_when</span>(</span>
+<span id="cb12-11" class="hljs-ln-code"><a aria-label="11"></a>      system <span class="sc">==</span> <span class="st">"Paleogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb12-12" class="hljs-ln-code"><a aria-label="12"></a>      system <span class="sc">==</span> <span class="st">"Neogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb12-13" class="hljs-ln-code"><a aria-label="13"></a>      system <span class="sc">==</span> <span class="st">"Quaternary"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb12-14" class="hljs-ln-code"><a aria-label="14"></a>      system <span class="sc">==</span> <span class="st">"Triassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb12-15" class="hljs-ln-code"><a aria-label="15"></a>      system <span class="sc">==</span> <span class="st">"Jurassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb12-16" class="hljs-ln-code"><a aria-label="16"></a>      system <span class="sc">==</span> <span class="st">"Cretaceous"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb12-17" class="hljs-ln-code"><a aria-label="17"></a>      system <span class="sc">==</span> <span class="st">"Cambrian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-18" class="hljs-ln-code"><a aria-label="18"></a>      system <span class="sc">==</span> <span class="st">"Ordovician"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-19" class="hljs-ln-code"><a aria-label="19"></a>      system <span class="sc">==</span> <span class="st">"Silurian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-20" class="hljs-ln-code"><a aria-label="20"></a>      system <span class="sc">==</span> <span class="st">"Silurian-Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-21" class="hljs-ln-code"><a aria-label="21"></a>      system <span class="sc">==</span> <span class="st">"Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-22" class="hljs-ln-code"><a aria-label="22"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-23" class="hljs-ln-code"><a aria-label="23"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous-Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-24" class="hljs-ln-code"><a aria-label="24"></a>      system <span class="sc">==</span> <span class="st">"Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb12-25" class="hljs-ln-code"><a aria-label="25"></a>      system <span class="sc">==</span> <span class="st">"Proterozoic"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb12-26" class="hljs-ln-code"><a aria-label="26"></a>      system <span class="sc">==</span> <span class="st">"Cryogenian"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb12-27" class="hljs-ln-code"><a aria-label="27"></a>      system <span class="sc">==</span> <span class="st">"Ediacaran"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span></span>
+<span id="cb12-28" class="hljs-ln-code"><a aria-label="28"></a>    )</span>
+<span id="cb12-29" class="hljs-ln-code"><a aria-label="29"></a>  )</span>
+<span id="cb12-30" class="hljs-ln-code"><a aria-label="30"></a></span>
+<span id="cb12-31" class="hljs-ln-code"><a aria-label="31"></a><span class="co"># use in conjunction with ifelse to use boolean logic</span></span>
+<span id="cb12-32" class="hljs-ln-code"><a aria-label="32"></a><span class="co"># e.g., adding a column that flags the coral reefs</span></span>
+<span id="cb12-33" class="hljs-ln-code"><a aria-label="33"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb12-34" class="hljs-ln-code"><a aria-label="34"></a>  <span class="fu">mutate</span>(<span class="at">coral_reef =</span> <span class="fu">ifelse</span>(biota_main <span class="sc">==</span> <span class="st">"Corals"</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb12-35" class="hljs-ln-code"><a aria-label="35"></a>  <span class="fu">relocate</span>(coral_reef, <span class="at">.after=</span>biota_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>mutate()</code> makes new variables.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Creating and manipulating variables</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="co"># creating a new variable</span></span>
+<span id="cb13-2"><a aria-label="2"></a>reefs_working <span class="ot">&lt;-</span> reefs <span class="sc">|&gt;</span> </span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_combined =</span> <span class="fu">paste</span>(biota_main,biota_sec,<span class="at">sep=</span><span class="st">"-"</span>)) <span class="sc">|&gt;</span> <span class="co"># or `unite()`</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  <span class="fu">relocate</span>(biota_combined, <span class="at">.after=</span>biota_sec) <span class="co"># relocating the column</span></span>
+<span id="cb13-5"><a aria-label="5"></a></span>
+<span id="cb13-6"><a aria-label="6"></a><span class="co"># use in conjunction with case_when to add a column based off existing observations</span></span>
+<span id="cb13-7"><a aria-label="7"></a><span class="co"># e.g., adding a column for era</span></span>
+<span id="cb13-8"><a aria-label="8"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-10"><a aria-label="10"></a>    <span class="at">era =</span> <span class="fu">case_when</span>(</span>
+<span id="cb13-11"><a aria-label="11"></a>      system <span class="sc">==</span> <span class="st">"Paleogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb13-12"><a aria-label="12"></a>      system <span class="sc">==</span> <span class="st">"Neogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb13-13"><a aria-label="13"></a>      system <span class="sc">==</span> <span class="st">"Quaternary"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb13-14"><a aria-label="14"></a>      system <span class="sc">==</span> <span class="st">"Triassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb13-15"><a aria-label="15"></a>      system <span class="sc">==</span> <span class="st">"Jurassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb13-16"><a aria-label="16"></a>      system <span class="sc">==</span> <span class="st">"Cretaceous"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb13-17"><a aria-label="17"></a>      system <span class="sc">==</span> <span class="st">"Cambrian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-18"><a aria-label="18"></a>      system <span class="sc">==</span> <span class="st">"Ordovician"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-19"><a aria-label="19"></a>      system <span class="sc">==</span> <span class="st">"Silurian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-20"><a aria-label="20"></a>      system <span class="sc">==</span> <span class="st">"Silurian-Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-21"><a aria-label="21"></a>      system <span class="sc">==</span> <span class="st">"Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-22"><a aria-label="22"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-23"><a aria-label="23"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous-Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-24"><a aria-label="24"></a>      system <span class="sc">==</span> <span class="st">"Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb13-25"><a aria-label="25"></a>      system <span class="sc">==</span> <span class="st">"Proterozoic"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb13-26"><a aria-label="26"></a>      system <span class="sc">==</span> <span class="st">"Cryogenian"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb13-27"><a aria-label="27"></a>      system <span class="sc">==</span> <span class="st">"Ediacaran"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span></span>
+<span id="cb13-28"><a aria-label="28"></a>    )</span>
+<span id="cb13-29"><a aria-label="29"></a>  )</span>
+<span id="cb13-30"><a aria-label="30"></a></span>
+<span id="cb13-31"><a aria-label="31"></a><span class="co"># use in conjunction with ifelse to use boolean logic</span></span>
+<span id="cb13-32"><a aria-label="32"></a><span class="co"># e.g., adding a column that flags the coral reefs</span></span>
+<span id="cb13-33"><a aria-label="33"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb13-34"><a aria-label="34"></a>  <span class="fu">mutate</span>(<span class="at">coral_reef =</span> <span class="fu">ifelse</span>(biota_main <span class="sc">==</span> <span class="st">"Corals"</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb13-35"><a aria-label="35"></a>  <span class="fu">relocate</span>(coral_reef, <span class="at">.after=</span>biota_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># renaming "name" to "reef_name"</span></span>
+<span id="cb14-2"><a aria-label="2"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">rename</span>(<span class="at">reef_name =</span> name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>rename()</code> changes a variable name.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Creating and manipulating variables</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="co"># creating a new variable</span></span>
+<span id="cb15-2"><a aria-label="2"></a>reefs_working <span class="ot">&lt;-</span> reefs <span class="sc">|&gt;</span> </span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_combined =</span> <span class="fu">paste</span>(biota_main,biota_sec,<span class="at">sep=</span><span class="st">"-"</span>)) <span class="sc">|&gt;</span> <span class="co"># or `unite()`</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">relocate</span>(biota_combined, <span class="at">.after=</span>biota_sec) <span class="co"># relocating the column</span></span>
+<span id="cb15-5"><a aria-label="5"></a></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="co"># use in conjunction with case_when to add a column based off existing observations</span></span>
+<span id="cb15-7"><a aria-label="7"></a><span class="co"># e.g., adding a column for era</span></span>
+<span id="cb15-8"><a aria-label="8"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb15-9"><a aria-label="9"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb15-10"><a aria-label="10"></a>    <span class="at">era =</span> <span class="fu">case_when</span>(</span>
+<span id="cb15-11"><a aria-label="11"></a>      system <span class="sc">==</span> <span class="st">"Paleogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb15-12"><a aria-label="12"></a>      system <span class="sc">==</span> <span class="st">"Neogene"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb15-13"><a aria-label="13"></a>      system <span class="sc">==</span> <span class="st">"Quaternary"</span> <span class="sc">~</span> <span class="st">"Cenozoic"</span>,</span>
+<span id="cb15-14"><a aria-label="14"></a>      system <span class="sc">==</span> <span class="st">"Triassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb15-15"><a aria-label="15"></a>      system <span class="sc">==</span> <span class="st">"Jurassic"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb15-16"><a aria-label="16"></a>      system <span class="sc">==</span> <span class="st">"Cretaceous"</span> <span class="sc">~</span> <span class="st">"Mesozoic"</span>,</span>
+<span id="cb15-17"><a aria-label="17"></a>      system <span class="sc">==</span> <span class="st">"Cambrian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-18"><a aria-label="18"></a>      system <span class="sc">==</span> <span class="st">"Ordovician"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-19"><a aria-label="19"></a>      system <span class="sc">==</span> <span class="st">"Silurian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-20"><a aria-label="20"></a>      system <span class="sc">==</span> <span class="st">"Silurian-Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-21"><a aria-label="21"></a>      system <span class="sc">==</span> <span class="st">"Devonian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-22"><a aria-label="22"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-23"><a aria-label="23"></a>      system <span class="sc">==</span> <span class="st">"Carboniferous-Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-24"><a aria-label="24"></a>      system <span class="sc">==</span> <span class="st">"Permian"</span> <span class="sc">~</span> <span class="st">"Paleozoic"</span>,</span>
+<span id="cb15-25"><a aria-label="25"></a>      system <span class="sc">==</span> <span class="st">"Proterozoic"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb15-26"><a aria-label="26"></a>      system <span class="sc">==</span> <span class="st">"Cryogenian"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span>,</span>
+<span id="cb15-27"><a aria-label="27"></a>      system <span class="sc">==</span> <span class="st">"Ediacaran"</span> <span class="sc">~</span> <span class="st">"PreCambrian"</span></span>
+<span id="cb15-28"><a aria-label="28"></a>    )</span>
+<span id="cb15-29"><a aria-label="29"></a>  )</span>
+<span id="cb15-30"><a aria-label="30"></a></span>
+<span id="cb15-31"><a aria-label="31"></a><span class="co"># use in conjunction with ifelse to use boolean logic</span></span>
+<span id="cb15-32"><a aria-label="32"></a><span class="co"># e.g., adding a column that flags the coral reefs</span></span>
+<span id="cb15-33"><a aria-label="33"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb15-34"><a aria-label="34"></a>  <span class="fu">mutate</span>(<span class="at">coral_reef =</span> <span class="fu">ifelse</span>(biota_main <span class="sc">==</span> <span class="st">"Corals"</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb15-35"><a aria-label="35"></a>  <span class="fu">relocate</span>(coral_reef, <span class="at">.after=</span>biota_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="co"># renaming "name" to "reef_name"</span></span>
+<span id="cb16-2"><a aria-label="2"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb16-3"><a aria-label="3"></a>  <span class="fu">rename</span>(<span class="at">reef_name =</span> name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># ordering by publication year</span></span>
+<span id="cb17-2"><a aria-label="2"></a>reefs_ordered <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a aria-label="3"></a>  <span class="fu">arrange</span>(year) <span class="co">#or use `arrange(desc(year))` to flip the order</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>arrange()</code> will arrange the dataset by a specific variable.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Selecting and filtering</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb18-1" class="hljs-ln-code"><a aria-label="1"></a><span class="co"># select columns of interest</span></span>
+<span id="cb18-2" class="hljs-ln-code"><a aria-label="2"></a>reefs_ordered <span class="ot">&lt;-</span> reefs_ordered <span class="sc">|&gt;</span></span>
+<span id="cb18-3" class="hljs-ln-code"><a aria-label="3"></a>  <span class="fu">select</span>(r_number,reef_name,year)</span>
+<span id="cb18-4" class="hljs-ln-code"><a aria-label="4"></a></span>
+<span id="cb18-5" class="hljs-ln-code"><a aria-label="5"></a><span class="co"># view</span></span>
+<span id="cb18-6" class="hljs-ln-code"><a aria-label="6"></a><span class="fu">head</span>(reefs_ordered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  r_number                   reef_name year
+1     2601                      Plauen 1871
+2       41                  Richthofen 1879
+3     3097    Magar Pir, Karachi, Sind 1880
+4     3170 Maliri, Watwaro Range, Sind 1880
+5     3171                 Jhirk, Sind 1880
+6     2657           Tehucacan, Pueblo 1891</code></pre>
+</div>
+</div>
+<p>What if you only want to work with part of the dataset?</p>
+<p><code>select()</code> retains specific columns and specifies their order.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Selecting and filtering</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="co"># select columns of interest</span></span>
+<span id="cb20-2"><a aria-label="2"></a>reefs_ordered <span class="ot">&lt;-</span> reefs_ordered <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a aria-label="3"></a>  <span class="fu">select</span>(r_number,reef_name,year)</span>
+<span id="cb20-4"><a aria-label="4"></a></span>
+<span id="cb20-5"><a aria-label="5"></a><span class="co"># view</span></span>
+<span id="cb20-6"><a aria-label="6"></a><span class="fu">head</span>(reefs_ordered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  r_number                   reef_name year
+1     2601                      Plauen 1871
+2       41                  Richthofen 1879
+3     3097    Magar Pir, Karachi, Sind 1880
+4     3170 Maliri, Watwaro Range, Sind 1880
+5     3171                 Jhirk, Sind 1880
+6     2657           Tehucacan, Pueblo 1891</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="co"># keep just the coral reefs from the Cenozoic</span></span>
+<span id="cb22-2"><a aria-label="2"></a>reefs_filt_a <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a aria-label="3"></a>  <span class="fu">filter</span>(coral_reef<span class="sc">==</span><span class="st">"yes"</span> <span class="sc">&amp;</span> era <span class="sc">==</span> <span class="st">"Cenozoic"</span>)</span>
+<span id="cb22-4"><a aria-label="4"></a></span>
+<span id="cb22-5"><a aria-label="5"></a><span class="co"># one more example</span></span>
+<span id="cb22-6"><a aria-label="6"></a>reefs_filt_b <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a aria-label="7"></a>  <span class="fu">filter</span>(biota_main<span class="sc">==</span><span class="st">"Corals"</span> <span class="sc">|</span> biota_sec<span class="sc">==</span><span class="st">"Corals"</span>) <span class="sc">|&gt;</span>  <span class="co"># slightly different logic</span></span>
+<span id="cb22-8"><a aria-label="8"></a>  <span class="fu">filter</span>(system <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>)) <span class="co"># Cretaceous and Paleogene reefs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>filter()</code> retains specific observations within columns.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Selecting and filtering</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="co"># select columns of interest</span></span>
+<span id="cb23-2"><a aria-label="2"></a>reefs_ordered <span class="ot">&lt;-</span> reefs_ordered <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">select</span>(r_number,reef_name,year)</span>
+<span id="cb23-4"><a aria-label="4"></a></span>
+<span id="cb23-5"><a aria-label="5"></a><span class="co"># view</span></span>
+<span id="cb23-6"><a aria-label="6"></a><span class="fu">head</span>(reefs_ordered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  r_number                   reef_name year
+1     2601                      Plauen 1871
+2       41                  Richthofen 1879
+3     3097    Magar Pir, Karachi, Sind 1880
+4     3170 Maliri, Watwaro Range, Sind 1880
+5     3171                 Jhirk, Sind 1880
+6     2657           Tehucacan, Pueblo 1891</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="co"># keep just the coral reefs from the Cenozoic</span></span>
+<span id="cb25-2"><a aria-label="2"></a>reefs_filt_a <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a aria-label="3"></a>  <span class="fu">filter</span>(coral_reef<span class="sc">==</span><span class="st">"yes"</span> <span class="sc">&amp;</span> era <span class="sc">==</span> <span class="st">"Cenozoic"</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a></span>
+<span id="cb25-5"><a aria-label="5"></a><span class="co"># one more example</span></span>
+<span id="cb25-6"><a aria-label="6"></a>reefs_filt_b <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
+<span id="cb25-7"><a aria-label="7"></a>  <span class="fu">filter</span>(biota_main<span class="sc">==</span><span class="st">"Corals"</span> <span class="sc">|</span> biota_sec<span class="sc">==</span><span class="st">"Corals"</span>) <span class="sc">|&gt;</span>  <span class="co"># slightly different logic</span></span>
+<span id="cb25-8"><a aria-label="8"></a>  <span class="fu">filter</span>(system <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>)) <span class="co"># Cretaceous and Paleogene reefs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="co"># pulling out the column "reef_name"</span></span>
+<span id="cb26-2"><a aria-label="2"></a>reef_names_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="fu">pull</span>(reef_name)</span>
+<span id="cb26-4"><a aria-label="4"></a></span>
+<span id="cb26-5"><a aria-label="5"></a><span class="fu">head</span>(reef_names_vec,<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Tilkideligi Tepe"   "Hydra"              "Shiraho, W-Pacific"
+ [4] "Aksu-Terziler area" "Adnet, Salzburg"    "Rotelwand"         
+ [7] "Rio Blanco"         "Anxian, Sichuan"    "Grimming"          
+[10] "Lime Peak, Yukon"  </code></pre>
+</div>
+</div>
+<p><code>pull()</code> extracts a single variable from a dataframe and saves it as a vector.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Grouping and summarising</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb28-1" class="hljs-ln-code"><a aria-label="1"></a>coral_reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb28-2" class="hljs-ln-code"><a aria-label="2"></a>  <span class="fu">group_by</span>(coral_reef) <span class="sc">|&gt;</span> <span class="co"># grouping by whether the observation is from a coral reef</span></span>
+<span id="cb28-3" class="hljs-ln-code"><a aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">mean_lat =</span> <span class="fu">mean</span>(lat, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># group summaries</span></span>
+<span id="cb28-4" class="hljs-ln-code"><a aria-label="4"></a>            <span class="at">reef_n =</span> <span class="fu">n</span>()) </span>
+<span id="cb28-5" class="hljs-ln-code"><a aria-label="5"></a>  </span>
+<span id="cb28-6" class="hljs-ln-code"><a aria-label="6"></a>coral_reefs_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  coral_reef mean_lat reef_n
+  &lt;chr&gt;         &lt;dbl&gt;  &lt;int&gt;
+1 no             39.5   2600
+2 yes            30.9   1763</code></pre>
+</div>
+</div>
+<p><code>group_by()</code> allows you to group the data by a variable. This is particularly useful when paired with <code>summarize()</code> (or <code>summarise()</code>) for creating group-level summaries.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Grouping and summarising</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>coral_reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb30-2"><a aria-label="2"></a>  <span class="fu">group_by</span>(coral_reef) <span class="sc">|&gt;</span> <span class="co"># grouping by whether the observation is from a coral reef</span></span>
+<span id="cb30-3"><a aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">mean_lat =</span> <span class="fu">mean</span>(lat, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># group summaries</span></span>
+<span id="cb30-4"><a aria-label="4"></a>            <span class="at">reef_n =</span> <span class="fu">n</span>()) </span>
+<span id="cb30-5"><a aria-label="5"></a>  </span>
+<span id="cb30-6"><a aria-label="6"></a>coral_reefs_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  coral_reef mean_lat reef_n
+  &lt;chr&gt;         &lt;dbl&gt;  &lt;int&gt;
+1 no             39.5   2600
+2 yes            30.9   1763</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">group_by</span>(era) <span class="sc">|&gt;</span> </span>
+<span id="cb32-3"><a aria-label="3"></a>  <span class="fu">tally</span>()</span>
+<span id="cb32-4"><a aria-label="4"></a></span>
+<span id="cb32-5"><a aria-label="5"></a>reefs_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  era             n
+  &lt;chr&gt;       &lt;int&gt;
+1 Cenozoic      970
+2 Mesozoic     1338
+3 Paleozoic    2027
+4 PreCambrian    28</code></pre>
+</div>
+</div>
+<p><code>tally()</code> sums values across groups.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Grouping and summarising</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>coral_reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb34-2"><a aria-label="2"></a>  <span class="fu">group_by</span>(coral_reef) <span class="sc">|&gt;</span> <span class="co"># grouping by whether the observation is from a coral reef</span></span>
+<span id="cb34-3"><a aria-label="3"></a>  <span class="fu">summarize</span>(<span class="at">mean_lat =</span> <span class="fu">mean</span>(lat, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># group summaries</span></span>
+<span id="cb34-4"><a aria-label="4"></a>            <span class="at">reef_n =</span> <span class="fu">n</span>()) </span>
+<span id="cb34-5"><a aria-label="5"></a>  </span>
+<span id="cb34-6"><a aria-label="6"></a>coral_reefs_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  coral_reef mean_lat reef_n
+  &lt;chr&gt;         &lt;dbl&gt;  &lt;int&gt;
+1 no             39.5   2600
+2 yes            30.9   1763</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb36-2"><a aria-label="2"></a>  <span class="fu">group_by</span>(era) <span class="sc">|&gt;</span> </span>
+<span id="cb36-3"><a aria-label="3"></a>  <span class="fu">tally</span>()</span>
+<span id="cb36-4"><a aria-label="4"></a></span>
+<span id="cb36-5"><a aria-label="5"></a>reefs_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  era             n
+  &lt;chr&gt;       &lt;int&gt;
+1 Cenozoic      970
+2 Mesozoic     1338
+3 Paleozoic    2027
+4 PreCambrian    28</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>reefs_working <span class="sc">|&gt;</span> <span class="fu">count</span>(era)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          era    n
+1    Cenozoic  970
+2    Mesozoic 1338
+3   Paleozoic 2027
+4 PreCambrian   28</code></pre>
+</div>
+</div>
+<p><code>count()</code> achieves the same result.</p>
+</section>
+<section id="merging" class="slide level2">
+<h2>Merging</h2>
+<p>There is also a group of functions that join together data frames based on shared variables (keys):</p>
+<ul>
+<li><code>left_join()</code>: keeps all rows from the first dataset and joins just the rows of the second that have keys in the first</li>
+<li><code>right_join()</code>: keeps all rows from the second dataset and joins just the rows of the first that have keys in the second</li>
+<li><code>inner_join()</code>: keeps only the rows with keys in both datasets</li>
+<li><code>full_join()</code>: keeps all rows in both datasets</li>
+<li>There are also filtering joins that either retain rows that match (<code>semi_join()</code>) or do not match (<code>anti_join()</code>)</li>
+</ul>
+<p>Here’s an example using <code>left_join()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="co"># joining `reef_ordered` with part of the original dataset</span></span>
+<span id="cb40-2"><a aria-label="2"></a>reefs_ordered_joined <span class="ot">&lt;-</span> reefs_ordered <span class="sc">|&gt;</span> </span>
+<span id="cb40-3"><a aria-label="3"></a>  <span class="fu">left_join</span>(reefs_working[,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">13</span>)]) <span class="co"># caution! how could indexing cause issues?</span></span>
+<span id="cb40-4"><a aria-label="4"></a></span>
+<span id="cb40-5"><a aria-label="5"></a><span class="co"># view</span></span>
+<span id="cb40-6"><a aria-label="6"></a><span class="fu">head</span>(reefs_ordered_joined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  r_number                   reef_name year     system  country
+1     2601                      Plauen 1871 Cretaceous  Germany
+2       41                  Richthofen 1879   Triassic    Italy
+3     3097    Magar Pir, Karachi, Sind 1880    Neogene Pakistan
+4     3170 Maliri, Watwaro Range, Sind 1880  Paleogene Pakistan
+5     3171                 Jhirk, Sind 1880  Paleogene Pakistan
+6     2657           Tehucacan, Pueblo 1891 Cretaceous   Mexico</code></pre>
+</div>
+</div>
 </section>
 <section class="slide level2">
-<h2>A note</h2>
-<p>This box is dropped on the slide, which lets a figure inside it stretch to fit.</p>
+<h2>Exercise 1</h2>
+<p>TO DO</p>
 </section>
 <section class="slide level2">
-<h2>Callouts</h2>
-<div class="callout callout-caution callout-titled callout-style-default">
+<h2>Merging</h2>
+<div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>An exercise solution</strong></p>
+<p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
 <div class="fragment">
-<p>A <em>collapsed</em> callout is the exception: it keeps its box. Since clicking on slides can be awkward, the collapsed content is held back as a fragment and revealed when you advance. On the website it stays a click-to-open box.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="co">#solution</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="more-info" class="slide level2">
-<h2>More info</h2>
+<section id="reshaping-and-tidying-data-with-tidyr" class="slide level2">
+<h2>Reshaping and tidying data with <code>tidyr</code></h2>
+<p><a href="https://tidyr.tidyverse.org/" target="_blank"><code>tidyr</code></a> is useful for tidying data.</p>
+<p>But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs.&nbsp;observations from each site) are recorded in different tables that can be related.</p>
+<p>Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using the packages in the tidyverse.</p>
+<blockquote>
+<p>“Tidy datasets are all alike, but every messy dataset is messy in its own way.” — Hadley Wickham</p>
+</blockquote>
+<p>Exercise 2</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Teaser: Visualising data with <code>ggplot2</code></h2>
+<p>The tidyverse contains the <code>ggplot2</code> package for making beautiful custom plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see <em>Plotting in R with ggplot2</em>).</p>
+<p>Let’s plot XXXX.</p>
+</section>
+<section class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Teaser: Visualising data with <code>ggplot2</code></h2>
+<p>Exercise 3</p>
+</section>
+<section id="strings-and-factors" class="slide level2">
+<h2>Strings and factors</h2>
+</section>
+<section id="mapping-with-purrr" class="slide level2">
+<h2>Mapping with purrr</h2>
+</section>
+<section id="resources" class="slide level2">
+<h2>Resources</h2>
 <ul>
-<li><a href="https://quarto.org/docs/presentations/revealjs/">Quarto revealjs</a></li>
-<li><a href="https://quarto.org/docs/authoring/callouts.html">Callouts</a></li>
-<li>the repo README, for the other two ways to build a module</li>
+<li><a href="https://tidyverse.org/learn/" target="_blank">Learn the tidyverse</a></li>
+<li><a href="https://r4ds.hadley.nz/" target="_blank">R for Data Science</a></li>
+<li><a href="https://rstudio.github.io/cheatsheets/" target="_blank">Posit cheatsheets</a></li>
+<li><a href="https://style.tidyverse.org/" target="_blank">Tidyverse style guide</a></li>
 </ul>
 
 
