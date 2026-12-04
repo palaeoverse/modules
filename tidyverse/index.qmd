@@ -133,7 +133,7 @@ reefs_working <- reefs |>
   mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # or `unite()`
   relocate(biota_combined, .after=biota_sec) # relocating the column
 
-# use in conjunction with case_when to add a column based off existing observations
+# use with case_when to add a column based on existing observations
 # e.g., adding a column for era
 reefs_working <- reefs_working |> 
   mutate(
@@ -158,7 +158,7 @@ reefs_working <- reefs_working |>
     )
   )
 
-# use in conjunction with ifelse to use boolean logic
+# use with ifelse to use boolean logic
 # e.g., adding a column that flags the coral reefs
 reefs_working <- reefs_working |> 
   mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
@@ -211,10 +211,10 @@ head(reefs_ordered)
 reefs_filt_a <- reefs_working |>
   filter(coral_reef=="yes" & era == "Cenozoic")
 
-# one more example
+# one more example 
 reefs_filt_b <- reefs_working |>
-  filter(biota_main=="Corals" | biota_sec=="Corals") |>  # slightly different logic
-  filter(system %in% c("Cretaceous","Paleogene")) # Cretaceous and Paleogene reefs
+  filter(biota_main=="Corals" | biota_sec=="Corals") |>  # different logic
+  filter(system %in% c("Cretaceous","Paleogene")) # Cretaceous and Paleogene
 ```
 
 `pull()` extracts a single variable from a dataframe and saves it as a vector.
@@ -237,7 +237,7 @@ head(reef_names_vec,10)
 #| label: group-summary
 
 coral_reefs_summary <- reefs_working |> 
-  group_by(coral_reef) |> # grouping by whether the observation is from a coral reef
+  group_by(coral_reef) |> # grouping by coral reefs
   summarize(mean_lat = mean(lat, na.rm=TRUE), # group summaries
             reef_n = n()) 
   
@@ -281,7 +281,7 @@ Here's an example using `left_join()`.
 
 # joining `reef_ordered` with part of the original dataset
 reefs_ordered_joined <- reefs_ordered |> 
-  left_join(reefs_working[,c(1,2,4,13)]) # caution! how could indexing cause issues?
+  left_join(reefs_working[,c(1,2,4,13)]) # caution: why might indexing cause issues?
 
 # view
 head(reefs_ordered_joined)
@@ -290,14 +290,46 @@ head(reefs_ordered_joined)
 ::: {.callout-caution}
 ## Exercise 1
 
-TO DO
+Using the built-in "iris" dataset, do the following:
+
+1. Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.
+2. Filter the data to include just *setosa* and *virginica*.
+3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
+1. Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.
 ```{r}
-#solution
+# load data
+data(iris)
+
+# make new columns
+iris_working <- iris |> 
+  mutate(Sepal.Ratio = Sepal.Length/Sepal.Width,
+         Petal.Ratio = Petal.Length/Petal.Width)
+```
+
+2. Filter the data to include just *setosa* and *virginica*.
+```{r}
+
+# filter
+iris_filt <- iris_working |> 
+  filter(Species %in% c("setosa", "virginica"))
+```
+
+3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
+```{r}
+
+# group then summarise
+iris_summary <- iris_filt |> 
+  group_by(Species) |> 
+  summarize(mean_sepal_ratio = mean(Sepal.Ratio, na.rm=TRUE),
+            mean_petal_ratio = mean(Petal.Ratio, na.rm=TRUE),
+            n_obs = n())
+
+iris_summary
 ```
 :::
 
