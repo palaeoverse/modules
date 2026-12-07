@@ -9,9 +9,6 @@
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
-<meta name="author" content="Lewis A. Jones">
-<meta name="author" content="Bethany J. Allen">
-<meta name="dcterms.date" content="2026-11-26">
 <title>Introduction to the palaeoverse R package</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -211,26 +208,16 @@
 <section id="title-slide" class="quarto-title-block center"><h1 class="title">Introduction to the palaeoverse R package</h1>
 
 <div class="quarto-title-authors">
-<div class="quarto-title-author">
-<div class="quarto-title-author-name">
-Lewis A. Jones
-</div>
-</div>
-<div class="quarto-title-author">
-<div class="quarto-title-author-name">
-Bethany J. Allen
-</div>
-</div>
 </div>
 
-  <p class="date">2026-11-26</p>
 </section><section id="why-palaeoverse" class="slide level2"><h2>Why palaeoverse?</h2>
 <ul>
 <li>Analyses rarely go straight from raw data to results</li>
 <li>Routine but essential tasks come first: checking taxonomic names, binning occurrences, reconstructing palaeogeography</li>
 <li>This code is often rewritten from scratch for every project</li>
-<li>This leads to duplicated effort, lost time, and ad hoc workflows that can be hard to reproduce, share, or reuse (not <a href="https://doi.org/10.1038/sdata.2016.18">FAIR</a>)</li>
 </ul>
+<div class="fragment">
+<p>→ duplicated effort, lost time, and ad hoc workflows that can be hard to reproduce, share, or reuse (not <a href="https://doi.org/10.1038/sdata.2016.18">FAIR</a>)</p>
 <aside class="notes"><p>Palaeobiological analyses rarely go straight from raw data to results. Most begin with routine but essential tasks, such as checking taxonomic names, binning occurrences in time or space, and reconstructing palaeogeographic distributions. The code to achieve such tasks is often rewritten from scratch for every project.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -242,7 +229,9 @@ Bethany J. Allen
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="what-does-palaeoverse-offer" class="slide level2"><h2>What does palaeoverse offer?</h2>
+      }</style></aside>
+</div>
+</section><section id="what-does-palaeoverse-offer" class="slide level2"><h2>What does palaeoverse offer?</h2>
 <ul>
 <li>
 <strong>Reusable:</strong> a few clear lines replace long, bespoke scripts</li>
@@ -267,17 +256,20 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section><section id="design" class="title-slide slide level1 center"><h1>Design</h1>
+
+</section><section id="design-1" class="slide level2"><h2>Design</h2>
+<p><br></p>
 <p>Three design choices shape how <strong>palaeoverse</strong> functions look and behave:</p>
 <ul>
 <li>Built around occurrence data</li>
 <li>Modular</li>
 <li>Flexible</li>
 </ul></section><section id="built-around-occurrence-data" class="slide level2"><h2>Built around occurrence data</h2>
+<p>Most <strong>palaeoverse</strong> functions take an occurrence <code>data.frame</code> as input:</p>
 <ul>
-<li>Most <strong>palaeoverse</strong> functions take an occurrence <code>data.frame</code> as input</li>
-<li>Each column is a different variable (e.g.&nbsp;identity, age, location, formation, reference)</li>
-<li>Each row is a single record of something present at a particular place and time</li>
-<li>That “something” is usually a taxon, but not always (in the <code>reefs</code> dataset, each row is a fossil reef)</li>
+<li class="fragment">Each column is a different variable (e.g.&nbsp;identity, age, location, formation, reference)</li>
+<li class="fragment">Each row is a single record of something present at a particular place and time</li>
+<li class="fragment">That “something” is usually a taxon, but not always (in the <code>reefs</code> dataset, each row is a fossil reef)</li>
 </ul>
 <aside class="notes"><p>Most functions in <strong>palaeoverse</strong> take an occurrence <code>data.frame</code> as input, so they slot straight into the way many palaeobiologists already store their data.</p>
 <p>What is an occurrence dataset?</p>
@@ -300,90 +292,61 @@ Bethany J. Allen
           display:block!important;
       }</style></aside></section><section id="occurrence-data.frame" class="slide level2"><h2>Occurrence <code>data.frame</code>
 </h2>
-<div style="font-size: 0.5em">
+<p><br><br></p>
+<div style="font-size: 0.8em">
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
-<col style="width: 3%">
-<col style="width: 6%">
-<col style="width: 7%">
-<col style="width: 3%">
-<col style="width: 5%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 5%">
-<col style="width: 3%">
-<col style="width: 2%">
-<col style="width: 2%">
+<col style="width: 8%">
+<col style="width: 18%">
+<col style="width: 21%">
+<col style="width: 13%">
 <col style="width: 12%">
-<col style="width: 36%">
-<col style="width: 1%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">r_number</th>
 <th style="text-align: left;">name</th>
 <th style="text-align: left;">formation</th>
-<th style="text-align: left;">system</th>
-<th style="text-align: left;">series</th>
 <th style="text-align: left;">interval</th>
 <th style="text-align: left;">biota_main</th>
-<th style="text-align: left;">biota_sec</th>
 <th style="text-align: right;">lng</th>
 <th style="text-align: right;">lat</th>
 <th style="text-align: left;">country</th>
-<th style="text-align: left;">authors</th>
-<th style="text-align: left;">title</th>
-<th style="text-align: right;">year</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Tilkideligi Tepe</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Triassic</td>
-<td style="text-align: left;">Upper Triassic</td>
 <td style="text-align: left;">lower Norian</td>
 <td style="text-align: left;">Calcisponges</td>
-<td style="text-align: left;">Stromatoporoids</td>
 <td style="text-align: right;">30.3833</td>
 <td style="text-align: right;">37.0333</td>
 <td style="text-align: left;">Turkey</td>
-<td style="text-align: left;">Riedel, P.</td>
-<td style="text-align: left;">Riffbiotope im Karn und Nor (Obertrias) der Tethys: Entwicklung, Einschnitte und Diversitatsmuster. -</td>
-<td style="text-align: right;">1990</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">Hydra</td>
 <td style="text-align: left;">Pantokrator Limestone</td>
-<td style="text-align: left;">Triassic</td>
-<td style="text-align: left;">Upper Triassic</td>
 <td style="text-align: left;">upper Carnian</td>
 <td style="text-align: left;">Corals</td>
-<td style="text-align: left;">Calcisponges</td>
 <td style="text-align: right;">23.6333</td>
 <td style="text-align: right;">37.3833</td>
 <td style="text-align: left;">Greece</td>
-<td style="text-align: left;">Schafer, P., Senowbari-Daryan, B.</td>
-<td style="text-align: left;">The Upper Triassic Pantokrator Limestone of Hydra (Greece): An example of a prograding reef complex. -</td>
-<td style="text-align: right;">1982</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Shiraho, W-Pacific</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Neogene</td>
-<td style="text-align: left;">Holocene</td>
 <td style="text-align: left;">Recent</td>
 <td style="text-align: left;">Corals</td>
-<td style="text-align: left;">Algae</td>
 <td style="text-align: right;">124.2500</td>
 <td style="text-align: right;">24.3333</td>
 <td style="text-align: left;">Pacific</td>
-<td style="text-align: left;">Kayanne, H., Suzuki, A. &amp; Saito, H.</td>
-<td style="text-align: left;">Diurnal changes in the partial pressure of carbon dioxide in coral reef water. -</td>
-<td style="text-align: right;">1995</td>
 </tr>
 </tbody>
 </table>
@@ -404,19 +367,18 @@ Bethany J. Allen
       }</style></aside></section><section id="modular" class="slide level2"><h2>Modular</h2>
 <p>Each function in <strong>palaeoverse</strong> does one job well. You can use one on its own, or chain several together into a full workflow:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb1-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
-<span id="cb1-4"><a aria-label="4"></a><span class="co"># Get time bins</span></span>
-<span id="cb1-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
-<span id="cb1-6"><a aria-label="6"></a>                  <span class="at">rank =</span> <span class="st">"stage"</span>)</span>
-<span id="cb1-7"><a aria-label="7"></a><span class="co"># Bin data</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="fu">bin_time</span>(tetrapods, <span class="at">bins =</span> bins, <span class="at">method =</span> <span class="st">"mid"</span>)</span>
-<span id="cb1-9"><a aria-label="9"></a><span class="co"># Pipe together</span></span>
-<span id="cb1-10"><a aria-label="10"></a>tetrapods <span class="sc">|&gt;</span></span>
-<span id="cb1-11"><a aria-label="11"></a>  <span class="fu">bin_time</span>(<span class="at">bins =</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
-<span id="cb1-12"><a aria-label="12"></a>                            <span class="at">rank =</span> <span class="st">"stage"</span>), </span>
-<span id="cb1-13"><a aria-label="13"></a>           <span class="at">method =</span> <span class="st">"mid"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">data</span>(tetrapods)</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co"># Get time bins</span></span>
+<span id="cb1-4"><a aria-label="4"></a>bins <span class="ot">&lt;-</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
+<span id="cb1-5"><a aria-label="5"></a>                  <span class="at">rank =</span> <span class="st">"stage"</span>)</span>
+<span id="cb1-6"><a aria-label="6"></a><span class="co"># Bin data</span></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="fu">bin_time</span>(tetrapods, <span class="at">bins =</span> bins, <span class="at">method =</span> <span class="st">"mid"</span>)</span>
+<span id="cb1-8"><a aria-label="8"></a><span class="co"># Pipe together</span></span>
+<span id="cb1-9"><a aria-label="9"></a>tetrapods <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="fu">bin_time</span>(<span class="at">bins =</span> <span class="fu">time_bins</span>(<span class="at">interval =</span> <span class="st">"Phanerozoic"</span>, </span>
+<span id="cb1-11"><a aria-label="11"></a>                            <span class="at">rank =</span> <span class="st">"stage"</span>), </span>
+<span id="cb1-12"><a aria-label="12"></a>           <span class="at">method =</span> <span class="st">"mid"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <aside class="notes"><p>Each function in <strong>palaeoverse</strong> does one job well. You can use one on its own, or chain several together into a full workflow. For example, you could grab your Phanerozoic stage-level time bins and then bin, or put it all in one pipe.</p>
 <style type="text/css">
@@ -430,7 +392,7 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section id="flexible" class="slide level2"><h2>Flexible</h2>
-<p><strong>palaeoverse</strong> functions are not tied to a specific source (e.g.&nbsp;<a href="https://paleobiodb.org/#/">Paleobiology Database</a>). Column names are provided as arguments, not fixed requirements:</p>
+<p><strong>palaeoverse</strong> functions are not tied to a specific source (e.g.&nbsp;<a href="https://paleobiodb.org/#/">Paleobiology Database</a>). Column names can be specified:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
 <span id="cb2-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
@@ -455,6 +417,9 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section></section><section><section id="applications" class="title-slide slide level1 center"><h1>Applications</h1>
+
+</section><section id="applications-1" class="slide level2"><h2>Applications</h2>
+<p><br></p>
 <ul>
 <li>Exploring and summarising data</li>
 <li>Cleaning and harmonising data</li>
@@ -473,7 +438,7 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section id="exploring-and-summarising-data" class="slide level2"><h2>Exploring and summarising data</h2>
-<p><strong>palaeoverse</strong> includes functions to help users explore and understand their data better, such as calculating temporal and geographic ranges:</p>
+<p><strong>palaeoverse</strong> includes functions to explore and understand data better, e.g.&nbsp;calculating temporal ranges:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
 <span id="cb3-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
@@ -499,13 +464,12 @@ Bethany J. Allen
       }</style></aside></section><section id="temporal-range" class="slide level2"><h2>Temporal range</h2>
 
 <img data-src="introduction-slides_files/figure-revealjs/temporal-range-plot-1.png" width="960" class="r-stretch quarto-figure-center"><p class="caption">Temporal range of Carboniferous to Early Triassic tetrapods.</p></section><section id="cleaning-and-harmonising-data" class="slide level2"><h2>Cleaning and harmonising data</h2>
-<p><strong>palaeoverse</strong> includes functions to support the cleaning and harmonising of data such as removing duplicates and checking taxonomic names:</p>
+<p><strong>palaeoverse</strong> includes functions to clean and harmonise data, e.g.&nbsp;checking taxonomic names:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="fu">data</span>(tetrapods)</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co"># Check for potential misspellings</span></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">tax_check</span>(tetrapods, <span class="at">name =</span> <span class="st">"genus"</span>)<span class="sc">$</span>synonyms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="fu">data</span>(tetrapods)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="co"># Check for potential misspellings</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="fu">tax_check</span>(tetrapods, <span class="at">name =</span> <span class="st">"genus"</span>)<span class="sc">$</span>synonyms</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  group     greater     lesser count_greater count_lesser
 1     D Dvinosaurus Dinosaurus            23            2
@@ -524,14 +488,13 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section id="preparing-data-for-analyses" class="slide level2"><h2>Preparing data for analyses</h2>
-<p><strong>palaeoverse</strong> includes functions to prepare data for analyses, such as estimating palaeocoordinates and binning data:</p>
+<p><strong>palaeoverse</strong> includes functions to prepare data for analyses, e.g.&nbsp;binning data:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># Load library and data</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="fu">library</span>(palaeoverse)</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="fu">data</span>(reefs)</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co"># Generate equal-area latitudinal bins</span></span>
-<span id="cb6-5"><a aria-label="5"></a>bins <span class="ot">&lt;-</span> <span class="fu">lat_bins_area</span>(<span class="at">n =</span> <span class="dv">12</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a><span class="fu">head</span>(bins, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(palaeoverse)</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="fu">data</span>(reefs)</span>
+<span id="cb6-3"><a aria-label="3"></a><span class="co"># Generate equal-area latitudinal bins</span></span>
+<span id="cb6-4"><a aria-label="4"></a>bins <span class="ot">&lt;-</span> <span class="fu">lat_bins_area</span>(<span class="at">n =</span> <span class="dv">12</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="fu">head</span>(bins, <span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  bin      min      mid      max         area  area_prop
 1   1 56.44269 73.22135 90.00000 4.250537e+13 0.08333333
@@ -569,6 +532,9 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section></section><section><section id="getting-help" class="title-slide slide level1 center"><h1>Getting help</h1>
+
+</section><section id="getting-help-1" class="slide level2"><h2>Getting help</h2>
+<p><br></p>
 <ul>
 <li>Everyone gets stuck with new tools, and knowing where to look for help is a key skill</li>
 <li>
@@ -586,13 +552,14 @@ Bethany J. Allen
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section id="package-website" class="slide level2"><h2>Package website</h2>
+<p><br></p>
 <p><a href="https://palaeoverse.palaeoverse.org">palaeoverse.palaeoverse.org</a> hosts:</p>
 <ul>
 <li>documentation for every function</li>
 <li>vignettes (tutorials) showing example applications</li>
 <li>updates on new releases</li>
-<li>Searchable, and often easier to navigate than R help pages</li>
 </ul>
+<p>Searchable, and often easier to navigate than R help pages</p>
 <aside class="notes"><p>The <strong>palaeoverse</strong> website (<a href="https://palaeoverse.palaeoverse.org">https://palaeoverse.palaeoverse.org</a>) hosts documentation for every function available, as well as vignettes (tutorials) demonstrating possible applications, and updates on new releases. It is a searchable resource and can be easier to navigate than the help pages in R.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -607,10 +574,18 @@ Bethany J. Allen
       }</style></aside></section><section id="section" class="slide level2"><h2></h2>
 
 <img data-src="img/palaeoverse-reference.png" class="r-stretch quarto-figure-center"><p class="caption">Browse all functions in our <a href="https://palaeoverse.palaeoverse.org/reference/index.html">reference guide.</a></p></section><section id="still-stuck" class="slide level2"><h2>Still stuck?</h2>
+<p><br></p>
 <ul>
 <li>
-<strong>GitHub:</strong> search existing <a href="https://github.com/palaeoverse/palaeoverse/issues">issues</a> to see if your problem has been addressed</li>
+<p><strong>GitHub:</strong></p>
+<ul>
+<li>Search existing <a href="https://github.com/palaeoverse/palaeoverse/issues">issues</a> to see if your problem has been addressed</li>
 <li>Can’t find an answer? <a href="https://github.com/palaeoverse/palaeoverse/issues">Open an issue</a> with a minimal reproducible example (see <a href="https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html">reprex guidance</a>)</li>
+</ul>
+</li>
+</ul>
+<div class="fragment">
+<ul>
 <li>
 <strong>Zulip:</strong> new to GitHub? <a href="https://palaeoverse.org/zulip/join-zulip/">Join our Zulip</a> and create a topic under “Help”</li>
 </ul>
@@ -626,13 +601,19 @@ Bethany J. Allen
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="section-1" class="slide level2"><h2></h2>
+      }</style></aside>
+</div>
+</section><section id="section-1" class="slide level2"><h2></h2>
 
-<img data-src="img/zulip.png" class="r-stretch quarto-figure-center"><p class="caption">You can <a href="https://palaeoverse.org/zulip/join-zulip/">join</a> <strong>palaeoverse</strong>’s Zulip and ask for help if you are still stuck after reading the package documentation.</p></section></section><section id="now-lets-get-coding" class="title-slide slide level1 center"><h1>Now, let’s get coding!</h1>
+<img data-src="img/zulip.png" class="r-stretch quarto-figure-center"><p class="caption">You can <a href="https://palaeoverse.org/zulip/join-zulip/">join</a> Palaeoverse’s Zulip and ask for help if you are still stuck after reading the package documentation.</p></section></section><section><section id="now-lets-get-coding" class="title-slide slide level1 center"><h1>Now, let’s get coding!</h1>
+
+</section><section id="now-lets-get-coding-1" class="slide level2"><h2>Now, let’s get coding!</h2>
+<p><br></p>
 <p>…starting with installing <strong>palaeoverse</strong>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"palaeoverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><br></p>
 <ul>
 <li>
 <a href="../../../training/modules/palaeoverse/phanerozoic-reefs.html"><strong>Tutorial 1: Phanerozoic reefs</strong></a>: Investigate latitudinal trends in Phanerozoic reefs.</li>
@@ -641,7 +622,7 @@ Bethany J. Allen
 </ul>
 
 
-</section>
+</section></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
