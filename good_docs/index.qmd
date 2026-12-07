@@ -61,40 +61,100 @@ As we note that code documentation has multiple purposes, this also means that i
 
 It's also worth remembering that many of us strive to make our work FAIR (findable, accessible, interoperable and reproducible). Our code is only reproducible, or even better, reusable, if potential users can understand exactly what it does and why: documentation is essential to this process.
 
-Good documentation takes time, and in our 'publish or perish' culture, many researchers consider that this may not be time well spent. However, it's worth remembering that time spent documenting code as you write it can save you from getting confused and repeating errors later. It helps you to conduct collaborative coding more effectively, meaning it's easier to outsource tasks to others. Robust and reusable code is also more likely to allow others to use your tool and build on your work, and therefore bring in citations.
+Good documentation takes time, and in our 'publish or perish' culture, many researchers consider that this may not be time well spent. However, it's worth remembering that time spent documenting code as you write it can save you from getting confused and repeating errors later. It helps you to conduct collaborative coding more effectively, meaning it's easier to outsource tasks to others. Robust and reusable code is also more likely to allow others to use your tool and build on your work, and therefore brings in citations.
 
 The purpose of this guide is to give you an overview of code documentation, alongside tips and tricks for writing good documentation, to help you document your code in an effective but time-efficient manner.
 
 ## What is documentation?
 
-- Code annotation
-- Vignettes
-- Formal help files
-- READMEs
-- Contribution guides? Higher level
+Documentation can take many forms, with most types being suited to a particular purpose. Here we will introduce the different types, with a brief overview of their pros and cons.
 
-## Topics to include
+### In-line code annotation
+In-line code annotation refers to code comments left in same document as the code, which are usually denoted with a hash symbol. This symbol tells your IDE that the comment is intended to be human-readable rather than computer-readable.
 
-Talk about the philosophy, who is your audience and how can you give them what they need to know?
+Typically, these are comments that can be left next to a single line of code, or above a short code block. This means they are best suited to high-resolution code commentary, describing the reasoning or limitations behind individual code choices. These comments will only be read by someone looking at the code, so are most relevant to your future self, or other members of your development team. If the code is wrapped into an R package, a typical user will not open up the code to read these comments. This also demonstrates who our readership is, and therefore the type of comments which are needed: this should be all information needed for development-level immersion in the code base.
 
-Do clear object names remove the need for annotation?
+In-line code comments can also be used to define or describe the structure of a code document. For example, different sections within an R script can be denoted this way. This can be particularly useful for helping readers who are unfamiliar with the code to locate something they are looking for.
 
-Use of simpler English to make it more understandable, helps with translation also 
+In-line comments typically do not go through any automated checks (except spelling and linting), which means they can be used flexibly: this allows them to be used for almost any purpose, but puts onus on the writer to have consistent formatting, and to determine what information should or should not be included.
 
-People using AI as a shortcut to generating documentation, what does this risk? Better for ‘what’ than ‘why’, this is more or less relevant for different elements of the documentation
+It is possible to write code in a highly human-readable way, using practices such as verbose and informative variable and function names, and breaking code down to ensure that only one or two steps is performed in each single line. This can reduce the need for additional commentary through in-line comments. However, in-line comments will almost always be beneficial to the clarity of the code, especially when used to explain *why* code has been written in such a way, as opposed to just explaining *what* has been implemented. We therefore recommend that in-line comments should always be used, and should generally include as much information as possible.
 
-How to select examples, vignette topics
+### Formal help files
+Help files provide structured information about a function or dataset included in an R package. Most R packages follow the [roxygen](link) system, where this information is provided in the top half of the script containing the code for the function itself, and is automatically ported during the packaging process. You can learn more about the technical details behind this in [our module on package building](link).
 
-Code annotation
-Structure
+The benefit of this documentation style is that it follows a clearly defined structure, which helps you to make sure that the function documentation is comprehensive. Typically, this includes:
+- a brief description of the intended use of the function
+- an extensive list of the arguments the function takes, and the different values they can hold, including the defaults
+- information about the expected outputs of the function
+- example code
+- the author of the function
+- references and more detailed description
 
-Link to other modules on rmarkdown, etc
+The most important thing to remember when writing a help file is to keep *the archetypal user* in the front of your mind. Who do you expect to use this function, what is their prior knowledge, and how can you explain the implementation in a way that meets this prior knowledge? Remember that this person is typically seeking a surface-level introduction on how to implement this function within their own code, although there should also be sufficient information to get a good understanding of any potential limitations the code may also hold (such as restrictions on the permitted values, and if non-immediate, how long the function might take to run). If possible, you should ask someone who fits this profile to give feedback on your help file draft, to ensure that they are able to understand it.
+
+One of the most important elements of this information is the *examples*. The examples serve many different purposes:
+- they allow users to be introduced to data objects which can be inputted into the function (usually in-built data in R packages), illustrating the structure which such an object needs
+- they allow users to test the function for themselves, to see what a typical output looks like
+- they demonstrate appropriate syntax for the different argument inputs
+- they showcase the flexibility of inputs and outputs, demonstrating the range of possible use cases
+
+Based on this description, you could interpret that *the more examples provided, the better*. But as none of us has infinite time to spend on this, how can we determine when the examples provided are sufficient? We recommend that ideally, examples should include:
+- what you consider to be the most common use case, which will typically also be the simplest way in which the function can be used
+- at least one demonstration of the use of each argument (by this, we mean providing a non-default but appropriate value)
+- at least one illustration of every distinct type of input and output
+It is reasonable to implement these in combination; for example, one simple use case (where most arguments are maintained at default) and one complex use case (where all arguments are given non-default but appropriate values) can be sufficient to demonstrate what a function is capable of.
+
+### Vignettes
+A vignette (or tutorial) is an extensive walk-through, demonstrating how the code can be implemented. This is usually at the level of a whole R package or the entire supplement of an academic paper, meaning that it is longer and more holistic than the examples provided in a help file. It usually also has a slightly broader philosophy, illustrating how a broader question or hypothesis can be answered through a substantial analytical pipeline. Help files are therefore principally designed to show *how* code can be used, whereas vignettes tend to be more focused on *why* code is suitable for addressing specific problems.
+
+Vignettes are often presented in *markdown* format, which you can learn more about in [our rmarkdown module](link). This allows human-readable prose, code chunks, and graphical code outputs to be seamlessly merged into a single document. This format is very flexible, and allows for both the technical details of the code, as well as the storytelling of the justification and progress towards the overarching goal, to be smoothly integrated.
+
+In comparison with code examples, the best vignettes also provide additional information on the steps needed prior to use of the package, and highlights possibilities for downstream processing. For example, a vignette may highlight sources of data in the format needed by the package, and/or illustrate necessary or recommended pre-processing steps. Vignettes often also have a larger focus on illustrating how to make appropriate graphs, or run additional statistical tests, with the package's outputs.
+
+R packages often include a single vignette which showcases how most, or all, of the functions included can be implemented into a single analytical pipeline. This is usually designed around a single, simple but typical use case of the package code. Deciding on an appropriate example around which to write a vignette can be tricky. If the R package is the main output of the project, it is common to choose a case study which is already well documented in the literature: it is not novel enough in its own right to need an additional publication, but illustrates an expected finding. Using a novel case study may mean that the findings should be published alongside the R package, which can shift the focus of the publication away from the technicalities of this novel tool, and towards the scientific discovery.
+
+Sometimes producing multiple, smaller vignettes can be a better way to showcase the functionality of an R package. This can be a good idea if the package handles a wide variety of data types, or contains functions which not not need to be used one after another. Having multiple vignettes can also be a way to illustrate that your package is applicable to a wider user base: for example, a package which could be useful to both palaeontologists and archaeologists will be easier for scientists in both fields to access if an appropriate case study is presented for each field. It's also worth considering how long a user might need to work through a vignette: more than an hour of work may need to be easy to stop and restart, and could also become difficult to navigate through for readers seeking a specific analysis.
+
+### READMEs
+A README is where any metadata associated with a project should be documented. This might include information such as:
+- a list of contributors, and contact information for the lead author
+- the title of the project, and any associated publications
+- the version of the materials, with a date stamp
+- a list of the files included, with a brief description of their contents and their relevance to the wider project
+- any copyright information relevant to ownership and future use
+- for data, a list of the variables included and their units
+
+The function of a README is to provide a technical roadmap for readers accessing a project's materials. They should be able to use this information to navigate the constituent files, understand their contents, and take appropriate steps to reuse any content for their own purposes.
+
+Projects can have many different combinations of data sources, file types and interrelationships between the files, meaning that a README needs to be flexible, to appropriately document all of these possibilities. As with the help files, it can be useful to consider different types of potential future users of your project files, and think about the information they might need to quickly and comprehensively understand the file contents.
+
+### Project-level documentation, such as contribution guides
+
+## Top tips
+Determining where to put each piece of information, and what level of documentation is sufficient, is very difficult. However, it is important to remember that each small step taken to document a project more thoroughly can benefit yourself, your programming team, and your users. Here are our top tips:
+
+- When you write documentation, you are defining who is capable of understanding and making the most of your code. The more accessible you make your code, the more impact it can have. The best thing you can do to write comprehensive, accessible documentation is to consider *who you want to be your users, and consider what information they would need in order to use your code*. Double-checking whether someone who fits this group actually can understand, and taking their feedback on board, is a good idea.
+
+- At the time you write code, you likely have better knowledge about it than anyone will ever again. Documenting as you go along, especially in your in-line comments, is the best possible time to document your code.
+
+- Remember that many of the people using or reading your code will have less subject-specific knowledge and less coding expertise than you. Many may also be less comfortable with the language you are using. Writing your documentation in simple, understandable language is important, and will also help translation tools to translate it accurately.
+
+- Increasingly it is possible to use automated and AI tools to generate code documentation. Such tools can help to speed up the process, such as by generating a list of a function's arguments and default values without you needing to copy these out yourself. Such tools can make writing documentation more efficient. However, it is important to remember that while a computer can summarise *what* code is doing fairly easily, it is less easy for it to evaluate *why* the code exists or was implemented in that way. Comprehensive answers to both of these questions are needed for robust documentation.
+
+## Our favourite examples
+Here we highlight examples of good documentation for some relevant software tools:
+
+_
+_
+_
 
 ## Potential exercises
 
 - Poorly documented function, review issues
 - Provide a line of documentation, multiple choice on which code line it describes (use the ‘reveal’ option on the website)
 - High-level exercise on writing documentation for provided code?
+- A wrap-up quiz which provides types of information and asks what type of documentation would be most appropriate for this
 
 We need examples of good documentation to share!
 
