@@ -20,9 +20,16 @@ function Pandoc(doc)
   local root = pandoc.system.with_working_directory(quarto.utils.resolve_path("."), pandoc.system.get_working_directory)
   local rel = pandoc.path.make_relative(quarto.doc.input_file, root):gsub("\\", "/")
 
-  doc.blocks:insert(1, pandoc.Para(pandoc.Link(
-    { pandoc.RawInline("html", '<i class="bi bi-github"></i> '), pandoc.Str("View source file") },
-    repo .. rel, "", { style = "color: #90989f;", target = "_blank" }
-  )))
+  -- same markup as Quarto's repo-actions, which we can't use because they would
+  -- point to the website repo; the TOC is built by the template, out of a
+  -- filter's reach, so the link is moved below it client-side (and stays at
+  -- the top of the page when there's no TOC)
+  doc.blocks:insert(1, pandoc.RawBlock("html", string.format([[
+<div id="source-link" class="toc-actions"><ul><li><a href="%s" class="toc-action" target="_blank"><i class="bi bi-github"></i>View source file</a></li></ul></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("TOC")?.appendChild(document.getElementById("source-link"));
+  });
+</script>]], repo .. rel)))
   return doc
 end
