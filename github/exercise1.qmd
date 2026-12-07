@@ -1619,6 +1619,80 @@ As illustrated in the Challenge Questions, if the same lines in the same file ar
 
 Merge conflicts happen, but can be fixed fairly easy. If there were multiple areas in a file that caused a conflict, the conflicting areas would all be surrounded by the same `<<<<<<< `/`=======`/`>>>>>>>` lines that we saw above. You'll want to search through the file for those to make sure you got all the conflicts. If multiple files had conflicts, `git` will make you resolve all of them before allowing the merge to complete.
 
+## V. Recovering previous versions
+
+One of the strengths of version control tools such as Git is to be able to recover previous versions, for instance if we made a commit by mistake.
+
+Depending on the situation, different tools are at your disposal. A useful resource to know how to fix some mistakes in Git is [Oh Shit, Git!?!](https://ohshitgit.com/).
+
+### Amend a commit
+
+This is useful if you made a commit but realised you forgot to include a small change in it (e.g. because there is a typo in the code you just committed). Amending a commit allows you to update it before pushing it. Note that **you should only do this if you haven't already pushed the commit**, i.e. sent it online (see [exercise 2](exercise2.qmd)).
+
+Once you have saved the file with the fix, run:
+
+```bash
+git add my_file_with_a_typo
+git commit --amend --no-edit
+```
+
+`--no-edit` keeps the commit message. Without it, Git opens your text editor so that you can also fix the message.
+
+### Reset or revert a commit
+
+Resetting and reverting are two options to "cancel" a commit.
+
+**Resetting** means that you erase a commit from the Git history. For instance, you might have the following history:
+
+```{=html}
+<pre class="mermaid">
+%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+   commit id: "D"
+</pre>
+```
+
+Commit `D` shouldn't have been done, so you can erase it from the history with `git reset --hard HEAD~1`:
+
+```{=html}
+<pre class="mermaid">
+%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+</pre>
+```
+
+`HEAD` is the commit you are currently on (here `D`), and `HEAD~1` is the one before it (here `C`). Alternatively, we could have run `git reset --hard <hash of C>` (use `git log --oneline` to find it) to go back to the state where `C` is the last commit.
+
+::: {.callout-warning title="`--hard` also discards uncommitted changes"}
+`--hard` resets your files as well: the changes made in `D` disappear, and so do any changes you haven't committed yet. Without `--hard`, `git reset HEAD~1` removes `D` from the history but keeps its changes in your files, so you can fix them and commit again.
+
+If you reset by mistake, the commit is not lost right away: `git reflog` lists the commits you were recently on, and `git reset --hard <hash>` brings it back.
+:::
+
+Since resetting affects the Git history, it should only be used in cases where you haven't pushed a commit yet. Otherwise, your collaborators may have already included this commit in their local copies, meaning that erasing it from the history can create a lot of complications.
+
+**Reverting** is a better approach if you have already pushed the commit since it will not rewrite the Git history but will add to it. Reverting a commit creates a new commit that undoes its changes. Using the example above, `git revert <hash of D>` opens your text editor with the message `Revert "D"` and leads to:
+
+```{=html}
+<pre class="mermaid">
+%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+   commit id: "D"
+   commit id: "D'"
+</pre>
+```
+
+`D'` would contain the opposite changes to `D`, so that the repository is now in the same state as before `D` but without erasing the history. Unlike resetting, reverting also works on a commit in the middle of the history: `git revert <hash of B>` undoes `B` but keeps `C` and `D`.
+
 ## Summary
 
 In this exercise, we learnt three key concepts to use Git (repositories, commits, and branches), and we saw how to use GitHub Desktop or the command line to initialise a Git repository and explore various Git commands. 
