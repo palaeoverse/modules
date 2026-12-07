@@ -89,9 +89,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-6eda1cba93419537cbe0fa7aaae296a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-4f70cc8f3ec498c1d179144b98d3845a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-6eda1cba93419537cbe0fa7aaae296a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-5da26eeac26e947bdb870aa65df0e491.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-f6e79a36b135b4522d19177a6015f33c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-5da26eeac26e947bdb870aa65df0e491.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -345,6 +345,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#challenge-questions-editing-the-same-file-on-different-branches" id="toc-challenge-questions-editing-the-same-file-on-different-branches" class="nav-link" data-scroll-target="#challenge-questions-editing-the-same-file-on-different-branches">Challenge Questions: Editing the same file on different branches</a></li>
   <li><a href="#iv.-resolving-merge-conflicts" id="toc-iv.-resolving-merge-conflicts" class="nav-link" data-scroll-target="#iv.-resolving-merge-conflicts">IV. Resolving merge conflicts</a></li>
+  <li><a href="#v.-recovering-previous-versions" id="toc-v.-recovering-previous-versions" class="nav-link" data-scroll-target="#v.-recovering-previous-versions">V. Recovering previous versions</a>
+  <ul class="collapse">
+  <li><a href="#amend-a-commit" id="toc-amend-a-commit" class="nav-link" data-scroll-target="#amend-a-commit">Amend a commit</a></li>
+  <li><a href="#reset-or-revert-a-commit" id="toc-reset-or-revert-a-commit" class="nav-link" data-scroll-target="#reset-or-revert-a-commit">Reset or revert a commit</a></li>
+  </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="exercise1-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
@@ -390,7 +395,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a href="https://github.com/palaeoverse/modules/blob/github/github/exercise1.qmd" style="color: #90989f;" target="_blank"><i class="bi bi-github"></i> View source file</a></p>
+<div id="source-link" class="toc-actions"><ul><li><a href="https://github.com/palaeoverse/modules/edit/github/github/exercise1.qmd" class="toc-action" target="_blank"><i class="bi bi-github"></i>Edit this page</a></li></ul></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("TOC")?.appendChild(document.getElementById("source-link"));
+  });
+</script>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -401,7 +411,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Each step can be done with GitHub Desktop or with <code>git</code> on the command line. When the instructions differ, use the tabs to switch between the two. To use GitHub Desktop, you will need to install and setup GitHub Desktop. Follow the instructions <a href="../../../training/modules/github/index.html#prerequisites">here</a>.</p>
+<p>Each step can be done with GitHub Desktop or with <code>git</code> on the command line. When the instructions differ, use the tabs to switch between the two. Install and set up GitHub Desktop following <a href="../../../training/modules/github/index.html#prerequisites">these instructions</a> if you plan to use it.</p>
 </div>
 </div>
 <section id="how-does-git-work" class="level2">
@@ -1834,6 +1844,64 @@ gitGraph
 </ol>
 <p>Merge conflicts happen, but can be fixed fairly easy. If there were multiple areas in a file that caused a conflict, the conflicting areas would all be surrounded by the same <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>/<code>=======</code>/<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines that we saw above. You’ll want to search through the file for those to make sure you got all the conflicts. If multiple files had conflicts, <code>git</code> will make you resolve all of them before allowing the merge to complete.</p>
 </section>
+<section id="v.-recovering-previous-versions" class="level2">
+<h2 data-anchor-id="v.-recovering-previous-versions">V. Recovering previous versions</h2>
+<p>One of the strengths of version control tools such as Git is to be able to recover previous versions, for instance if we made a commit by mistake.</p>
+<p>Depending on the situation, different tools are at your disposal. A useful resource to know how to fix some mistakes in Git is <a href="https://ohshitgit.com/">Oh Shit, Git!?!</a>.</p>
+<section id="amend-a-commit" class="level3">
+<h3 data-anchor-id="amend-a-commit">Amend a commit</h3>
+<p>This is useful if you made a commit but realised you forgot to include a small change in it (e.g.&nbsp;because there is a typo in the code you just committed). Amending a commit allows you to update it before pushing it. Note that <strong>you should only do this if you haven’t already pushed the commit</strong>, i.e.&nbsp;sent it online (see <a href="../../../training/modules/github/exercise2.html">exercise 2</a>).</p>
+<p>Once you have saved the file with the fix, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add my_file_with_a_typo</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>--no-edit</code> keeps the commit message. Without it, Git opens your text editor so that you can also fix the message.</p>
+</section>
+<section id="reset-or-revert-a-commit" class="level3">
+<h3 data-anchor-id="reset-or-revert-a-commit">Reset or revert a commit</h3>
+<p>Resetting and reverting are two options to “cancel” a commit.</p>
+<p><strong>Resetting</strong> means that you erase a commit from the Git history. For instance, you might have the following history:</p>
+<pre class="mermaid">%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+   commit id: "D"
+</pre>
+<p>Commit <code>D</code> shouldn’t have been done, so you can erase it from the history with <code>git reset --hard HEAD~1</code>:</p>
+<pre class="mermaid">%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+</pre>
+<p><code>HEAD</code> is the commit you are currently on (here <code>D</code>), and <code>HEAD~1</code> is the one before it (here <code>C</code>). Alternatively, we could have run <code>git reset --hard &lt;hash of C&gt;</code> (use <code>git log --oneline</code> to find it) to go back to the state where <code>C</code> is the last commit.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span><code>--hard</code> also discards uncommitted changes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>--hard</code> resets your files as well: the changes made in <code>D</code> disappear, and so do any changes you haven’t committed yet. Without <code>--hard</code>, <code>git reset HEAD~1</code> removes <code>D</code> from the history but keeps its changes in your files, so you can fix them and commit again.</p>
+<p>If you reset by mistake, the commit is not lost right away: <code>git reflog</code> lists the commits you were recently on, and <code>git reset --hard &lt;hash&gt;</code> brings it back.</p>
+</div>
+</div>
+<p>Since resetting affects the Git history, it should only be used in cases where you haven’t pushed a commit yet. Otherwise, your collaborators may have already included this commit in their local copies, meaning that erasing it from the history can create a lot of complications.</p>
+<p><strong>Reverting</strong> is a better approach if you have already pushed the commit since it will not rewrite the Git history but will add to it. Reverting a commit creates a new commit that undoes its changes. Using the example above, <code>git revert &lt;hash of D&gt;</code> opens your text editor with the message <code>Revert "D"</code> and leads to:</p>
+<pre class="mermaid">%%{init: {"gitGraph": {"rotateCommitLabel": false}}}%%
+gitGraph
+   commit id: "A"
+   commit id: "B"
+   commit id: "C"
+   commit id: "D"
+   commit id: "D'"
+</pre>
+<p><code>D'</code> would contain the opposite changes to <code>D</code>, so that the repository is now in the same state as before <code>D</code> but without erasing the history. Unlike resetting, reverting also works on a commit in the middle of the history: <code>git revert &lt;hash of B&gt;</code> undoes <code>B</code> but keeps <code>C</code> and <code>D</code>.</p>
+</section>
+</section>
 <section id="summary" class="level2">
 <h2 data-anchor-id="summary">Summary</h2>
 <p>In this exercise, we learnt three key concepts to use Git (repositories, commits, and branches), and we saw how to use GitHub Desktop or the command line to initialise a Git repository and explore various Git commands.</p>
@@ -1908,7 +1976,7 @@ gitGraph
  collate  C.UTF-8
  ctype    C.UTF-8
  tz       UTC
- date     2026-11-20
+ date     2026-12-07
  pandoc   3.7.0.2 @ /usr/bin/pandoc
  quarto   1.11.9 @ /usr/local/bin/quarto
 
