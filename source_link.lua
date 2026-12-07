@@ -25,7 +25,7 @@ function Pandoc(doc)
   -- filter's reach, so the link is moved below it client-side (and stays at
   -- the top of the page when there's no TOC)
   doc.blocks:insert(1, pandoc.RawBlock("html", string.format([[
-<div id="source-link" class="toc-actions"><ul><li><a href="%s" class="toc-action" target="_blank"><i class="bi bi-github"></i>View source file</a></li></ul></div>
+<div id="source-link" class="toc-actions"><ul><li><a href="%s" class="toc-action" target="_blank"><i class="bi bi-github"></i>Edit this page</a></li></ul></div>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("TOC")?.appendChild(document.getElementById("source-link"));
