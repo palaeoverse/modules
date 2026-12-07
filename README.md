@@ -127,6 +127,75 @@ The cost is borne by the reader: the first run downloads a WebAssembly R build,
 and any package a cell uses is fetched at run time. This is worth keeping in mind
 for live teaching on unreliable wifi.
 
+### A separate webR version of a page
+
+*Optional, for pages that should stay static (no downloads, works offline) but
+also offer an interactive copy, e.g., for workshop attendees without R installed.*
+
+A page can render to both its normal `html` page and a `live-html` copy at its
+own URL, each linking to the other.
+[`palaeoverse/phanerozoic-reefs.qmd`](palaeoverse/phanerozoic-reefs.qmd) is a
+working example, with its helpers in [`palaeoverse/_webr`](palaeoverse/_webr).
+
+1. **Install quarto-live** in the module as above, and copy `_webr/mirror.R` and
+   `_webr/mirror.lua` into the module.
+
+2. **Add the second format** alongside `html`, with `webr-version: true` as the
+   flag that tells the two apart, and register the filter:
+
+   ```yaml
+   engine: knitr
+   format:
+     html:
+       other-links:
+         - text: Interactive version (webR)
+           href: mypage-webr.html
+     live-html:
+       output-file: mypage-webr.html
+       webr-version: true
+       other-links:
+         - text: Static version
+           href: mypage.html
+   webr:
+     cell-options:
+       autorun: true
+   filters:
+     - at: pre-ast
+       path: _webr/mirror.lua
+   ```
+
+3. **Include `_knitr.qmd`** near the top, and call `source("_webr/mirror.R")` in
+   an `include: false` setup chunk.
+
+Every visible `{r}` chunk is then copied into an interactive cell in the webR
+version, so the reader's browser session follows the page:
+
+  | Chunk                  | Static version | webR version                     |
+  | ---------------------- | -------------- | -------------------------------- |
+  | evaluated              | unchanged      | cell that runs on page load      |
+  | `eval: false`          | unchanged      | cell that runs only when clicked |
+  | `include: false`       | unchanged      | unchanged (runs at render only)  |
+  | `webr.mirror: false`   | unchanged      | unchanged (static code/output)   |
+
+Content for only one version goes in
+`::: {.content-visible when-meta="webr-version"}` or
+`::: {.content-visible unless-meta="webr-version"}` (e.g., a scratchpad
+`{webr}` cell in an exercise). Install packages from a hidden cell in such a
+div rather than with `webr.packages`. Downloaded files such as `.rds` data have
+to be listed under the format's `resources:` to reach the browser.
+
+Both formats share one `freeze` entry, which is why the copies are made by
+knitr for both and only sorted out by the Lua filter. Don't use per-format
+`knitr:` options for this, since the frozen results of one format would
+overwrite the other's.
+
+Packages that need system calls, V8 or downloads may not work in webR. For
+**palaeoverse**, `_webr/setup.R` loads a stub of `h3jsr` (its V8 dependency
+crashes webR), so code that relies on `h3jsr` (`bin_space()`, part of
+`tax_range_space()` and the `"grid"` method of `palaeorotate()`) fails.
+`palaeorotate()` also can't download from the browser, so the example page
+loads palaeocoordinates saved at render time.
+
 ## Multi-page modules and sidebars
 
 *Optional, for modules with more than one web page (e.g., a main page plus
