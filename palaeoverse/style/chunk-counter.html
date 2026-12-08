@@ -1,0 +1,46 @@
+<style>
+  /* The counter sits outside the chunk because div.sourceCode clips overflow */
+  .chunk-counter-wrap {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 1em;
+  }
+  .chunk-counter-wrap > div.sourceCode {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+  }
+  .chunk-counter {
+    flex: none;
+    min-width: 1.8em;
+    height: 1.8em;
+    padding: 0 0.2em;
+    border-radius: 0.2em 0 0 0.2em;
+    background-color: #0d725a;
+    color: white;
+    font-size: 0.75em;
+    line-height: 1.8em;
+    text-align: center;
+    user-select: none;
+  }
+</style>
+
+<script>
+  (function () {
+    // The module metadata also applies to its slides
+    if (document.querySelector(".reveal")) return;
+    // Chunks in callouts (hints, solutions) aren't part of the main flow
+    const chunks = Array.from(document.querySelectorAll("div.sourceCode.cell-code"))
+      .filter(function (chunk) { return !chunk.closest(".callout"); });
+    chunks.forEach(function (chunk, i) {
+      const wrap = document.createElement("div");
+      wrap.className = "chunk-counter-wrap";
+      const counter = document.createElement("span");
+      counter.className = "chunk-counter";
+      counter.setAttribute("aria-hidden", "true");
+      counter.textContent = i + 1;
+      chunk.before(wrap);
+      wrap.append(counter, chunk);
+    });
+  })();
+</script>
