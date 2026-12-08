@@ -39,18 +39,16 @@ editor:
 
 ## Preamble
 
-In this section of the module, we'll introduce you to some R basics to get you up and running as quickly as possible. Like most skills in life, R does have a learning curve. You should expect to make typos, see error messages, and feel slow at first. This is normal for everyone, but the payoff comes quickly as the basics become second nature.
+In this tutorial, we'll introduce you to some R basics to get you up and running as quickly as possible. Like most skills in life, R has a learning curve. You should expect to make typos, see error messages, and feel slow at first. This is normal for everyone, but the payoff comes quickly as the basics become second nature.
 
-By end of this tutorial, you will be able to:
+By the end of this tutorial, you will be able to:
 
-- Use R as a calculator, store values in objects, and call functions with arguments
-- Recognise the main object classes and work with vectors, data frames, and lists
-- Import datasets into R, save them, and check their structure, summaries, and missing values
-- Wrangle data in base R by adding columns, subsetting, sorting, combining, and tabulating
-- Make simple plots in base R, such as histograms, scatterplots, and boxplots
-- Use if/else statements, loops, and the `apply` family to automate repeated tasks
-- Write simple functions of your own
-- Install, load, and find help for R packages
+- Write basic R code using objects, operators, and functions
+- Work with vectors, data frames, and lists
+- Import, inspect, wrangle, and plot a dataset
+- Automate repeated tasks with if/else statements, loops, and your own functions
+- Install and use R packages
+- Find and fix errors in your code
 
 ::: {.callout-caution}
 ## Exercise 1: Think about the last time you analysed or plotted data
@@ -81,13 +79,13 @@ In R, we use `<-` to store a value in an object. Once stored, you can reuse the 
 #| label: object-assignment
 
 n_species <- 25
-n_species * 2
+n_species
 ```
 
 ::: {.callout-note}
-### R is case-sensitive
+## R is case-sensitive
 
-`n_species` and `N_Species` are different objects, so choose short, descriptive names without spaces.
+`n_species` and `N_Species` are different objects. Try to choose short, descriptive names without spaces when creating a new object.
 :::
 
 ### Vectors
@@ -104,20 +102,21 @@ ages
 Vectors can store more than numbers:
 
 ```{r}
+#| label: vectors-character
 
 # For instance, epochs within the Neogene
-Neogene <- c("Miocene","Pliocene")
-Neogene
+neogene <- c("Miocene", "Pliocene")
+neogene
 
 # They can even hold logical (true/false) values
-pre_burdigalian_ages <- ages > 20.44
-pre_burdigalian_ages
+is_fossil <- c(TRUE, FALSE, FALSE, TRUE)
+is_fossil
 ```
 
 ::: {.callout-note}
-### Comments
+## Comments
 
-Anything after `#` on the same line is a comment in R, so you can use them to explain your code.
+Anything after `#` on the same line is a comment in R, so you can use them to explain your code:
 
 ```{r}
 #| label: comments
@@ -127,9 +126,137 @@ age_ma <- 23.5
 ```
 :::
 
+### Operators
+
+Operators are symbols that tell R to do something with the values on either side of them. You have already met two kinds: arithmetic operators (`+`, `-`, `*`, `/`, `^`) and the assignment operator (`<-`). Two more kinds are essential for working with data: comparison operators and logical operators.
+
+#### Comparison operators
+
+Comparison operators ask a question about a value, and R answers with `TRUE` or `FALSE`:
+
+  | Operator | Meaning                  | Example  | Result  |
+  | :------- | :----------------------- | :------- | :------ |
+  | `==`     | equal to                 | `5 == 5` | `TRUE`  |
+  | `!=`     | not equal to             | `5 != 5` | `FALSE` |
+  | `<`      | less than                | `3 < 5`  | `TRUE`  |
+  | `>`      | greater than             | `3 > 5`  | `FALSE` |
+  | `<=`     | less than or equal to    | `5 <= 5` | `TRUE`  |
+  | `>=`     | greater than or equal to | `3 >= 5` | `FALSE` |
+
+When you use an operator on a vector, R compares every element and returns one `TRUE` or `FALSE` for each:
+
+```{r}
+#| label: comparison-operators
+
+ages
+ages > 20.44
+ages == 23.0
+neogene != "Miocene"
+```
+
+::: {.callout-warning}
+## `=` is not `==`
+
+A single `=` assigns a value (like `<-`), while a double `==` tests whether two values are equal. Mixing them up is one of the most common mistakes in R.
+:::
+
+#### Logical operators
+
+Logical operators combine or reverse `TRUE`/`FALSE` values, so you can ask more than one question at once:
+
+  | Operator | Meaning                                     | Example          | Result  |
+  | :------- | :------------------------------------------ | :--------------- | :------ |
+  | `&`      | and: `TRUE` only if both sides are `TRUE`   | `TRUE & FALSE`   | `FALSE` |
+  | `|`      | or: `TRUE` if either side is `TRUE`         | `TRUE | FALSE`   | `TRUE`  |
+  | `!`      | not: reverses `TRUE` and `FALSE`            | `!TRUE`          | `FALSE` |
+
+```{r}
+#| label: logical-operators
+
+# Ages between 10 and 30 Ma
+ages > 10 & ages < 30
+
+# Ages younger than 10 Ma or older than 30 Ma
+ages < 10 | ages > 30
+
+# Reverse the result
+!(ages > 20.44)
+```
+
+#### Matching several values with `%in%`
+
+To check whether values match any element of a set, use `%in%`. It is a shorter, clearer alternative to chaining several `==` tests with `|`:
+
+```{r}
+#| label: in-operator
+
+epochs <- c("Pleistocene", "Miocene", "Eocene", "Pliocene")
+
+# Long version
+epochs == "Miocene" | epochs == "Pliocene"
+
+# Short version
+epochs %in% neogene
+```
+
+::: {.callout-note}
+## Counting with `TRUE` and `FALSE`
+
+R treats `TRUE` as 1 and `FALSE` as 0, so `sum()` counts how many values meet a condition, and `mean()` gives the proportion that do:
+
+```{r}
+#| label: logical-sum
+
+sum(ages > 20.44)
+mean(ages > 20.44)
+```
+:::
+
+You will use these operators throughout the rest of this tutorial, particularly when subsetting data and writing if/else statements.
+
+### Indexing vectors
+
+To pull out particular elements of a vector, put their positions inside square brackets `[ ]`. R starts counting from 1, so the first element is `[1]`:
+
+```{r}
+#| label: index-position
+
+ages
+# The second element
+ages[2]
+# The first and third elements
+ages[c(1, 3)]
+# A range of elements
+ages[2:4]
+# A negative number drops that element
+ages[-1]
+```
+
+You can also index with a logical vector. R keeps the elements where the condition is `TRUE` and drops those where it is `FALSE`. Combined with the operators above, this lets you filter a vector by its values:
+
+```{r}
+#| label: index-logical
+
+# Ages older than the base of the Burdigalian
+ages[ages > 20.44]
+
+# Epochs that are not in the Neogene
+epochs[!epochs %in% neogene]
+```
+
+If you need the positions of the matching elements rather than their values, use `which()`:
+
+```{r}
+#| label: index-which
+
+which(ages > 20.44)
+```
+
+You will use exactly the same ideas to select rows and columns from data frames later on.
+
 ### Functions
 
-A function is a reusable set of instructions that takes an input, does something with it, and returns a result. You have already used one `c()` when creating a vector.
+A function is a reusable set of instructions that takes an input, does something with it, and returns a result. You have already used `c()` once when creating a vector.
 
 To use (or "call") a function, type its name followed by parentheses. The values you put inside the parentheses are its **arguments**, which are the inputs the function works on:
 
@@ -150,13 +277,13 @@ Here are a couple more examples:
 mean(c(5, 1, 9, 7, 6))
 
 # seq() generates sequences of numbers
-a <- seq(1, 10)
-a
+seq(1, 10)
+
 # Another way to specify the arguments, see ?seq
-a <- seq(from = 1, to = 10)
-a
+seq(from = 1, to = 10)
+
 # You can also generate a sequence using a colon
-a <- 1:10 
+a <- 1:10
 a
 
 # Other useful mathematical and statistical operations
@@ -172,15 +299,15 @@ quantile(a)
 
 Every object has a class in R, which tells R how to treat it. There are five key classes to be aware of for this tutorial but be aware that custom classes exist in many packages:
 
-| Class       | Example      | Used for                     |
-| :---------- | :----------- | :--------------------------- |
-| `numeric`   | `23.5`       | Measurements, ages           |
-| `integer`   | `5L`         | Counts                       |
-| `character` | `"Acropora"` | Names, labels                |
-| `logical`   | `TRUE`       | Yes/no conditions            |
-| `factor`    | `"reef"`     | Categories with fixed levels |
+  | Class       | Example          | Used for                     |
+  | :---------- | :--------------- | :--------------------------- |
+  | `numeric`   | `23.5`           | Measurements, ages           |
+  | `integer`   | `5L`             | Counts                       |
+  | `character` | `"Acropora"`     | Names, labels                |
+  | `logical`   | `TRUE`           | Yes/no conditions            |
+  | `factor`    | `factor("reef")` | Categories with fixed levels |
 
-You can evaluate a values class in R with `class()`:
+You can evaluate a value's class in R with `class()`:
 
 ```{r}
 #| label: classes
@@ -198,7 +325,7 @@ class(factor(c("reef-building", "non-reef-building")))
 ```
 
 ::: {.callout-note}
-## Mixing classes
+## Mixing classes in R
 
 Mixing classes in one vector forces R to convert everything to the most flexible class.
 
@@ -218,9 +345,11 @@ A **data frame** is a table where each column is a vector and all columns have t
 #| label: dataframe
 
 corals <- data.frame(
-  genus = c("Acropora", "Porites", "Pocillopora", "Caryophyllia", "Balanophyllia"),
-  age_ka = c(23.0, 15.9, 11.6, 5.3, 2.6),
-  n_specimens  = c(12L, 30L, 8L, 5L, 3L)
+  genus = c(
+    "Acropora", "Porites", "Pocillopora", "Caryophyllia", "Balanophyllia"
+  ),
+  age_ma = c(23.0, 15.9, 11.6, 5.3, 2.6),
+  n_specimens = c(12L, 30L, 8L, 5L, 3L)
 )
 corals
 class(corals)
@@ -236,7 +365,7 @@ corals[["genus"]]
 corals[[1]]
 ```
 
-Single square brackets `[ ]` also select columns, but what you get back depends on how you use them. With one index, you get a **data frame**. With a comma, you are using `[rows, columns]`, and leaving the rows blank returns every row:
+Single square brackets `[ ]` work as they do for vectors, but a data frame has two dimensions, so what you get back depends on how you use them. With one index, you get a **data frame**. With a comma, you are using `[rows, columns]`, and leaving the rows blank returns every row:
 
 ```{r}
 #| label: dataframe-single-brackets
@@ -245,7 +374,7 @@ corals["genus"]
 corals[1]
 corals[, "genus"]
 corals[, 1]
-corals[c("genus", "age_ka")]
+corals[c("genus", "age_ma")]
 ```
 
 ::: {.callout-caution}
@@ -255,30 +384,30 @@ Use single square brackets `[rows, columns]` with the `corals` data frame.
 
 1. Select the value in the second row of the `genus` column, first by column name and then by column position.
 2. Select the whole second row (all columns).
-3. Select the first three rows of the `genus` and `age_ka` columns.
+3. Select the first three rows of the `genus` and `age_ma` columns.
 :::
 
 ::: {.callout-tip collapse="true"}
-## Excerise 2: Solution
+## Exercise 2: Solution
 
 ```{r}
 #| label: exercise-2-solution
 
 # 1. Second row, genus column
 corals[2, "genus"]
-corals[2, 2 - 1]
+corals[2, 1]
 
 # 2. Whole second row
 corals[2, ]
 
 # 3. First three rows, two columns
-corals[1:3, c("genus", "age_ka")]
+corals[1:3, c("genus", "age_ma")]
 ```
 :::
 
 ### Lists
 
-A **list** can hold objects of different types and sizes, meaning elements within a list can be a different class and length, and can even be whole data frames. You can create a list with `list()` in R: 
+A **list** can hold objects of different types and sizes, meaning elements within a list can be a different class and length, and can even be whole data frames. You can create a list with `list()` in R:
 
 ```{r}
 #| label: list
@@ -287,8 +416,8 @@ A **list** can hold objects of different types and sizes, meaning elements withi
 coral_specimens <- list(
   institution = "Natural History Museum",
   collection = "Fossil Cnidaria",
+  genera = corals$genus,
   # Our data frame from earlier
-  genera = corals$genera,
   data = corals
 )
 coral_specimens
@@ -305,10 +434,12 @@ With lists, we use `$` or double square brackets `[[ ]]` to extract an element b
 coral_specimens$institution
 coral_specimens[["collection"]]
 coral_specimens[[4]]
-coral_specimens$data$age_ka
+coral_specimens$data$age_ma
 ```
 
 ::: {.callout-note}
+## Data frame vs. list
+
 A data frame is really just a list in which every element is a vector of the same length. You can check this with `is.list(corals)`.
 :::
 
@@ -323,7 +454,7 @@ str(coral_specimens)
 ::: {.callout-caution}
 ## Exercise 3: Add a new list element
 
-Add a new element called `recorder` to `coral_specimens`, holding your name. Then extract the `genus` column of the data frame stored inside the list.
+Add a new element called `observer` to `coral_specimens`, holding your name. Then extract the `genus` column of the data frame stored inside the list.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -332,7 +463,7 @@ Add a new element called `recorder` to `coral_specimens`, holding your name. The
 ```{r}
 #| label: list-answer
 
-coral_specimens$recorder <- "Your name"
+coral_specimens$observer <- "Your name"
 coral_specimens$data$genus
 ```
 :::
@@ -343,7 +474,7 @@ R represents missing data as `NA`. Most summary functions return `NA` if any val
 
 ```{r}
 #| label: missing-values
-#| 
+
 x <- c(1, 2, NA, 4)
 mean(x)
 mean(x, na.rm = TRUE)
@@ -364,7 +495,7 @@ data()
 And also load them by name:
 
 ```{r}
-#| label: interval-data
+#| label: iris-data
 
 data(iris)
 # View first five rows
@@ -379,11 +510,11 @@ In most cases, you are going to want to use your own dataset and you certainly d
 #| label: read-data
 #| eval: true
 
-reefs <- read.csv("R/reefs.csv")
+reefs <- read.csv("reefs.csv")
 ```
 
 ::: {.callout-note}
-`read.csv()` looks for files relative to your **working directory**. If you are working in an RStudio Project (more on this later), this is the project folder. You can check your current working directory with `getwd()`.
+`read.csv()` looks for files relative to your **working directory**. If you are working in an RStudio Project (see [Project Management with RStudio](project-management.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 :::
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
@@ -392,29 +523,31 @@ Similarly, we can also save files via R. Here, we pass the object we want to sav
 #| label: write-data
 #| eval: false
 
-write.csv(reefs, "R/reefs_updated.csv", row.names = FALSE)
+write.csv(reefs, "reefs_updated.csv", row.names = FALSE)
 ```
 
 ::: {.callout-warning}
 If a file with the same name already exists, R will often overwrite it without warning (depending on the function). Use a new file name (e.g. `reefs_updated.csv`) to avoid replacing your original data.
 :::
 
-Similar functions exist for other file formats. The table below lists some of the most common ones using base R. However, many other options exist when extending base R with packages (e.g. `.xlsx`, `.xls` formats).
+Similar functions exist for other file formats. The table below lists some of the most common ones using base R. Packages extend this to many other formats. For example, the `readxl` package reads Excel files (`.xlsx`, `.xls`) with `read_excel()`.
 
-| File type                                      | Read                  | Write                     |
-| :--------------------------------------------  | :-------------------- | :------------------------ |
-| Comma-separated (`.csv`)                       | `read.csv()`          | `write.csv()`             |
-| Semicolon-separated (`.csv`)                   | `read.csv2()`         | `write.csv2()`            |
-| Tab-separated (`.tsv`, `.txt`)                 | `read.delim()`        | `write.table(sep = "\t")` |
-| Any delimited text file                        | `read.table()`        | `write.table()`           |
-| R data file (`.rds`)                           | `readRDS()`           | `saveRDS()`               |
-| R workspace (`.RData`, `.rda`)                 | `load()`              | `save()`                  |
+  | File type                                      | Read                  | Write                     |
+  | :--------------------------------------------  | :-------------------- | :------------------------ |
+  | Comma-separated (`.csv`)                       | `read.csv()`          | `write.csv()`             |
+  | Semicolon-separated (`.csv`)                   | `read.csv2()`         | `write.csv2()`            |
+  | Tab-separated (`.tsv`, `.txt`)                 | `read.delim()`        | `write.table(sep = "\t")` |
+  | Any delimited text file                        | `read.table()`        | `write.table()`           |
+  | R data file (`.rds`)                           | `readRDS()`           | `saveRDS()`               |
+  | R workspace (`.RData`, `.rda`)                 | `load()`              | `save()`                  |
 
 ### Inspect structure and summaries
 
 Always inspect your data straight after importing it:
 
 ```{r}
+#| label: inspect-data
+
 head(reefs)
 tail(reefs)
 dim(reefs)
@@ -426,7 +559,7 @@ summary(reefs)
 In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer.
 
 ::: {.callout-caution}
-## Exercise 3: Practise syntax with a dataset
+## Exercise 4: Practise syntax with a dataset
 
 Load the built-in `iris` dataset and answer the following using the functions above.
 
@@ -437,7 +570,7 @@ Load the built-in `iris` dataset and answer the following using the functions ab
 :::
 
 ::: {.callout-tip collapse="true"}
-## Exercise 3: Solution
+## Exercise 4: Solution
 
 **1. How many rows and columns does it have?**
 
@@ -448,6 +581,8 @@ dim(iris)
 nrow(iris)
 ncol(iris)
 ```
+
+`iris` has 150 rows and 5 columns.
 
 **2. What are the column names, and what class is each column?**
 
@@ -460,6 +595,8 @@ names(iris)
 str(iris)
 ```
 
+The four measurement columns (`Sepal.Length`, `Sepal.Width`, `Petal.Length`, `Petal.Width`) are `numeric`, and `Species` is a `factor` with three levels.
+
 **3. What is the mean `Sepal.Length`?**
 
 ```{r}
@@ -467,6 +604,8 @@ str(iris)
 
 mean(iris$Sepal.Length)
 ```
+
+The mean sepal length is about 5.84 cm.
 
 **4. Does the dataset contain any missing values?**
 
@@ -478,6 +617,7 @@ sum(is.na(iris))
 colSums(is.na(iris))
 ```
 
+No. `anyNA()` returns `FALSE`, and there are no `NA` values in any column.
 :::
 
 ### Wrangle data
@@ -495,9 +635,10 @@ Or you might want to subset your data. One option is to use the `subset()` funct
 ```{r}
 #| label: reef-subset-age
 
-reefs_neogene <- subset(reefs,system == "Neogene")
-reefs_quaternary <- subset(reefs,system == "Quaternary")
-reefs_neo_quat <- subset(reefs,system == "Neogene" | system == "Quaternary")
+reefs_neogene <- subset(reefs, system == "Neogene")
+reefs_quaternary <- subset(reefs, system == "Quaternary")
+# %in% is a shorter way to match several values
+reefs_neo_quat <- subset(reefs, system %in% c("Neogene", "Quaternary"))
 ```
 
 You can also use brackets for indexing as introduced above. Let's look at just the coral reefs:
@@ -517,7 +658,15 @@ Maybe you're interested in a certain modern-day latitudinal range:
 reefs_lat <- reefs[reefs$lat < 23.5 & reefs$lat > -23.5, ]
 ```
 
-We could also subset this data frame further to just pull out the Holocene occurrences:
+*Consider: why might this approach be problematic when analysing fossil reefs?*
+
+::: {.callout-note collapse="true"}
+## Answer: modern latitude vs palaeolatitude
+
+The `lat` and `lng` columns are **present-day** coordinates. Plates have moved since these reefs formed, so a reef that sits in the tropics today may have formed far outside them, and vice versa. For questions about past environments, you need **palaeocoordinates**: where each reef was when it formed. The `palaeoverse` package can estimate these with `palaeorotate()`.
+:::
+
+We could also subset this data frame further to just pull out the Holocene occurrences. Here, `which()` returns the row numbers that match:
 
 ```{r}
 #| label: reef-subset-lat-age
@@ -525,23 +674,53 @@ We could also subset this data frame further to just pull out the Holocene occur
 reefs_lat[which(reefs_lat$series == "Holocene"), ]
 ```
 
-You might also want to sort your data. Note that you can also do this interaticely when viewing the dataset in RStudio, i.e. with `View()`:
+You might also want to sort your data. Note that you can also do this interactively when viewing the dataset in RStudio, i.e. with `View()`:
 
 ```{r}
 #| label: reef-sort
-#| output: false
 
 # Arrange reefs into descending order by citation year
-reefs[order(reefs$year, decreasing = TRUE), ]
+reefs_sorted <- reefs[order(reefs$year, decreasing = TRUE), ]
+head(reefs_sorted[, c("name", "system", "year")])
 ```
 
-You might want to combine datasets. `rbind()` combines rows. `cbind()` combines columns. `merge()` will join data frames. Let's recombine two of our subsets from above using `rbind()` as an example:
+You might want to combine datasets. There are three main ways to do this in base R.
+
+`rbind()` stacks data frames on top of each other. They must have the same columns. Let's recombine two of our subsets from above:
 
 ```{r}
-#| label: reef-combine
+#| label: reef-rbind
 
 # Combine reef datasets
 reefs_combined <- rbind(reefs_neogene, reefs_quaternary)
+nrow(reefs_combined)
+```
+
+`cbind()` adds columns side by side. The rows must already be in the same order:
+
+```{r}
+#| label: reef-cbind
+
+families <- c(
+  "Acroporidae", "Poritidae", "Pocilloporidae",
+  "Caryophylliidae", "Dendrophylliidae"
+)
+cbind(corals, family = families)
+```
+
+`merge()` joins two data frames by matching values in a shared column. This is safer than `cbind()` when the rows are not in the same order. For example, we can add the start age of each Cenozoic system to the matching reefs:
+
+```{r}
+#| label: reef-merge
+
+# Start ages of the Cenozoic systems (Ma)
+cenozoic <- data.frame(
+  system = c("Paleogene", "Neogene", "Quaternary"),
+  start_ma = c(66.0, 23.03, 2.58)
+)
+
+reefs_cenozoic <- merge(reefs, cenozoic, by = "system")
+head(reefs_cenozoic[, c("name", "system", "start_ma")])
 ```
 
 And you may want to tabulate the data. Let's look at how much data there are across the different intervals in the full reef dataset:
@@ -552,7 +731,6 @@ And you may want to tabulate the data. Let's look at how much data there are acr
 # Count reefs per system
 table(reefs$system)
 ```
-
 
 **REMOVE FOR NOW?**
 All of these operations can be done in base R as well as using tidyverse syntax. For additional practice manipulating data frames using `dplyr`, see the tidyverse module. For additional practice cleaning and preparing data for analysis, see the *Data cleaning* and *Data exploration* modules.
@@ -566,30 +744,58 @@ Let's first make a histogram of the latitudes present in the dataset:
 ```{r}
 #| label: plotting-hist
 
-hist(reefs$lat, breaks = 10)
+# Use the same 10-degree bins for every histogram
+lat_bins <- seq(-90, 90, by = 10)
 
-# Layering the reef occurrences on top of the full dataset...Does anything look odd to you?
-hist(reefs$lat,breaks = 10)
-hist(reefs_coral$lat, col = "orange", add = TRUE)
+hist(reefs$lat,
+  breaks = lat_bins,
+  main = "Reef latitudes", xlab = "Latitude (°)", col = "grey"
+)
 ```
 
-Let's also practice making a scatterplot. Here, we're going to generate a toy dataset using `rnorm()`so you can see how to do that:
+Now let's layer the coral reefs on top of the full dataset. *Does anything look odd to you?*
+
+```{r}
+#| label: plotting-hist-coral
+
+hist(reefs$lat,
+  breaks = lat_bins,
+  main = "Reef latitudes", xlab = "Latitude (°)", col = "grey"
+)
+hist(reefs_coral$lat, breaks = lat_bins, col = "orange", add = TRUE)
+legend("topleft",
+  legend = c("All reefs", "Coral reefs"),
+  fill = c("grey", "orange")
+)
+```
+
+::: {.callout-note collapse="true"}
+## Answer: coral reefs outside the tropics
+
+Today, coral reefs are mostly limited to the tropics (roughly 23.5°S to 23.5°N). In this dataset, however, many coral reefs plot well outside that band, some as far north as 80°N. This is the same issue as before: these are **present-day** coordinates, and many of these reefs formed somewhere else on a moving plate, often during times when the climate was warmer than today.
+:::
+
+Let's also practise making a scatterplot. Here, we're going to generate a toy dataset using `rnorm()` so you can see how to do that:
 
 ```{r}
 #| label: plotting-scatter
 
+# Set random seed
+set.seed(1)
 # rnorm() randomly generates data following a normal distribution
-x <- rnorm(20, mean = 2,sd = 1)
-y <- rnorm(20, mean = 5,sd = 2)
+x <- rnorm(20, mean = 2, sd = 1)
+y <- rnorm(20, mean = 5, sd = 2)
 
 # Plot
-plot(y~x, type = "p", cex = 1.5, pch = 21, 
-     col = "black", bg = "cornflowerblue", 
-     xlab = "x", ylab = "y")
+plot(y ~ x,
+  type = "p", cex = 1.5, pch = 21,
+  col = "black", bg = "cornflowerblue",
+  xlab = "x", ylab = "y"
+)
 ```
 
 ::: {.callout-caution}
-## Exercise 4: Practise wrangling and plotting data
+## Exercise 5: Practise wrangling and plotting data
 
 Now it's your turn. Use the `iris` dataset that you've already loaded to do the following:
 
@@ -600,22 +806,23 @@ Now it's your turn. Use the `iris` dataset that you've already loaded to do the 
 :::
 
 ::: {.callout-tip collapse="true"}
-## Exercise 4: Solution
+## Exercise 5: Solution
 
 **1. Subset the data to look at just the *setosa* and *versicolor* species.**
 
 ```{r}
 #| label: iris-subset
 
-iris_subset <- subset(iris, Species=="setosa" | Species=="versicolor")
+iris_subset <- subset(iris, Species == "setosa" | Species == "versicolor")
 ```
 
-**2. Plot the relationship between petal length and width. Color the points by species.**
+**2. Plot the relationship between petal length and width. Colour the points by species.**
 
 ```{r}
 #| label: iris-scatterplot
 
-# Hint: Drop levels prior to plotting; otherwise, you'll find a phantom species in your legend! 
+# Hint: Drop unused levels before plotting; otherwise, you'll find a
+# phantom species in your legend!
 iris_subset$Species <- droplevels(iris_subset$Species)
 levels(iris_subset$Species)
 
@@ -623,17 +830,19 @@ levels(iris_subset$Species)
 cols <- c("setosa" = "steelblue", "versicolor" = "orange")
 
 # Plot width~length
-plot(iris_subset$Petal.Width~iris_subset$Petal.Length,
-     col = cols[iris$Species],
-     pch = 19,
-     xlab = "Petal length (cm)",
-     ylab = "Petal width (cm)",
-     main = "Iris petal dimensions")
+plot(iris_subset$Petal.Width ~ iris_subset$Petal.Length,
+  col = cols[iris_subset$Species],
+  pch = 19,
+  xlab = "Petal length (cm)",
+  ylab = "Petal width (cm)",
+  main = "Iris petal dimensions"
+)
 
 legend("topleft",
-       legend = levels(iris_subset$Species),
-       col = cols[levels(iris_subset$Species)],
-       pch = 19)
+  legend = levels(iris_subset$Species),
+  col = cols[levels(iris_subset$Species)],
+  pch = 19
+)
 ```
 
 **3. Add a column that calculates the ratio of petal length to width.**
@@ -651,18 +860,22 @@ iris_subset$Petal.Ratio <- iris_subset$Petal.Length / iris_subset$Petal.Width
 #| label: iris-boxplot
 
 # Plot
-boxplot(Petal.Ratio ~ Species, data = iris_subset,
-        col = cols[levels(iris_subset$Species)],
-        xlab = "Species",
-        ylab = "Petal length / width ratio",
-        main = "Petal ratio by species")
+boxplot(Petal.Ratio ~ Species,
+  data = iris_subset,
+  col = cols[levels(iris_subset$Species)],
+  xlab = "Species",
+  ylab = "Petal length / width ratio",
+  main = "Petal ratio by species"
+)
 
 # Calculate mean ratio for each species
 setosa_mean <- mean(iris_subset$Petal.Ratio[iris_subset$Species == "setosa"])
-versicolor_mean <- mean(iris_subset$Petal.Ratio[iris_subset$Species == "versicolor"])
+versicolor_mean <- mean(
+  iris_subset$Petal.Ratio[iris_subset$Species == "versicolor"]
+)
 
 # Add means to the plot
-mean_ratio <- c(setosa_mean,versicolor_mean)
+mean_ratio <- c(setosa_mean, versicolor_mean)
 points(1:2, mean_ratio, pch = 18, cex = 2, col = "black")
 ```
 
@@ -680,11 +893,11 @@ If/else statements allow you to make conditional statements. In other words, R w
 
 # Run with one value
 x <- 4
-if(x > 3) print ("x is greater than 3") else print ("oh no!")
+if (x > 3) print("x is greater than 3") else print("oh no!")
 
 # Run with another value to show how the outcome changes
 x <- 2
-if(x > 3) print ("x is greater than 3") else print ("oh no!")
+if (x > 3) print("x is greater than 3") else print("oh no!")
 
 # ifelse() for simple logical tests
 y <- c(0, 1, 10, 12, 50, 0)
@@ -694,46 +907,81 @@ z
 
 ### For loops
 
-Loops are useful for repeated operations:
+A `for` loop repeats the same code once for each value in a vector. Here, `s` takes each value of `systems` in turn, and the code inside the curly brackets `{ }` runs once for each:
 
 ```{r}
 #| label: loops
 
-for (i in iris$Sepal.Length[1:5]){ # Uses the first 5 sepal length values as an example
-  Sepal.Length.mm <- i * 10 # Converts from cm to mm
-  print(Sepal.Length.mm) # Prints output
+# Count the number of reefs in three systems
+systems <- c("Triassic", "Jurassic", "Cretaceous")
+
+for (s in systems) {
+  n <- sum(reefs$system == s)
+  print(paste(s, "has", n, "reefs"))
 }
+```
+
+You can call the loop variable anything you like. `i` is a common choice when looping over positions.
+
+The loop above prints its results but does not keep them. To store the results, create an empty vector first and fill it in, one position at a time. `seq_along(systems)` gives the positions `1, 2, 3`:
+
+```{r}
+#| label: loops-store
+
+n_reefs <- numeric(length(systems)) # An empty numeric vector to fill
+for (i in seq_along(systems)) {
+  n_reefs[i] <- sum(reefs$system == systems[i])
+}
+n_reefs
 ```
 
 ### Apply
 
-This same task can be accomplished with the apply function. Here, we use `sapply()` since we're dealing with a vector:
+The `apply` family of functions does the same job as a loop in less code. `sapply()` applies a function to every element of a vector and collects the results for you:
 
 ```{r}
 #| label: sapply
 
-sapply(iris$Sepal.Length[1:5], function(x) x * 10)
+sapply(systems, function(s) sum(reefs$system == s))
 ```
 
-Here's another example using `apply()` to find the minimum sepal length and width in the `iris` dataset:
+`function(s) sum(reefs$system == s)` is an **anonymous function**: a small function written in place without giving it a name. `sapply()` passes each value of `systems` to it as `s`. We'll look at how functions are built in the next section.
+
+`apply()` works on the rows or columns of a data frame. The second argument says which: `1` for rows, `2` for columns. Here we find the range of the coordinates:
 
 ```{r}
 #| label: apply
 
-apply(iris[,1:2], 2, min)
+apply(reefs[, c("lng", "lat")], 2, range)
 ```
+
+::: {.callout-tip}
+## Do you need a loop at all?
+
+Most R operations are **vectorised**: they work on a whole vector at once. Before writing a loop, check whether a vectorised option already exists. It is usually shorter and faster:
+
+```{r}
+#| label: vectorised
+
+# Convert every age from Ma to ka in one step
+ages * 1000
+
+# Count the reefs in each system without a loop
+table(reefs$system)[systems]
+```
+:::
 
 ## Writing functions
 
-Today, we'll just dip our toes into the world of writing your own functions. To dive in deeper, check out the *Writing functions* module.
+For now, we'll just dip our toes into the world of writing your own functions. To dive in deeper, check out the *Writing functions* module.
 
 Let's write a basic function together to understand its structure. Palaeoverse team members Lewis and Erin are both avid runners (or at least try to be!) but are having trouble comparing how far they ran. Let's help them convert between miles and kilometres.
 
 ```{r}
 #| label: function-writing-mi-to-km
 
-# Simple version that converts from miles to kilometers
-mi_to_km <- function(mi){ # Specify function name and arguments
+# Simple version that converts from miles to kilometres
+mi_to_km <- function(mi) { # Specify function name and arguments
   km <- mi * 1.609344 # Body, which performs the operation
   return(km) # What gets returned
 }
@@ -742,9 +990,8 @@ mi_to_km <- function(mi){ # Specify function name and arguments
 mi_to_km(6)
 ```
 
-
-::: {.callout-warning}
-### Exercise 5: kilometres to miles
+::: {.callout-caution}
+## Exercise 6: kilometres to miles
 
 Now it's your turn! Write a function called `km_to_mi()` that converts kilometres into miles.
 
@@ -756,13 +1003,13 @@ Once it's written, use it to answer these:
 :::
 
 ::: {.callout-tip collapse="true"}
-### Exercise 5: Solution
+## Exercise 6: Solution
 
 ```{r}
 #| label: solution-km-to-mi
 
 # Convert from kilometres to miles
-km_to_mi <- function(km){ # Specify function name and arguments
+km_to_mi <- function(km) { # Specify function name and arguments
   mi <- km / 1.609344 # Body, which performs the operation
   return(mi) # What gets returned
 }
@@ -778,27 +1025,30 @@ km_to_mi(c(5, 10, 21.1))
 ```
 :::
 
-Let's make this function more interchangeable using an if/else statement:
+Let's make this function more flexible, so it can convert in either direction. The `from` argument says which units `distance` is in, and an if/else statement decides which conversion to apply:
 
 ```{r}
 #| label: function-writing-convert-distance
 
-convert_distance <- function(distance, units = c("mi", "km")) {
-  units <- match.arg(units) # Controls the input
+convert_distance <- function(distance, from = c("mi", "km")) {
+  from <- match.arg(from) # Check from is "mi" or "km"
 
-  if (units == "mi") {
-    distance * 1.609344   # miles to km
+  if (from == "mi") {
+    distance * 1.609344 # miles to km
   } else {
-    distance / 1.609344   # km to miles
+    distance / 1.609344 # km to miles
   }
 }
 
 # Test it out
-convert_distance(18,"km")
+convert_distance(18, from = "km")
+convert_distance(6, from = "mi")
 ```
 
+`match.arg()` checks that `from` is one of the allowed values and stops with an error if it is not, for example `convert_distance(6, from = "m")`. If you don't supply `from` at all, it uses the first option, `"mi"`.
+
 ::: {.callout-caution}
-## Exercise 6: Practise writing a function
+## Exercise 7: Practise writing a function
 
 Practise writing a function of your own! You can either be creative or attempt the following example:
 
@@ -806,16 +1056,18 @@ Practise writing a function of your own! You can either be creative or attempt t
 :::
 
 ::: {.callout-note collapse="true"}
-## Exercise 6: Solution
+## Exercise 7: Solution
 
-**1. Write a function that can place values (e.g., size measurements) into three groups (small, medium, large) based on user-specified threshold values.**
+**1. Write a function that can place values (e.g. size measurements) into three groups (small, medium, large) based on user-specified threshold values.**
 
 ```{r}
 #| label: function-solution-classify
 
-classify_size <- function(size, small = 10, large = 30) { # Providing some defaults
+# Providing some default thresholds
+classify_size <- function(size, small = 10, large = 30) {
   ifelse(size < small, "small",
-         ifelse(size < large, "medium", "large")) 
+    ifelse(size < large, "medium", "large")
+  )
 }
 
 # Test it out
@@ -829,7 +1081,7 @@ classify_size(32)
 
 Everything we've done so far in this tutorial has relied on functions that are available in base R. However, there's a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
 
-You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at at time. Note that you only need to install a package once; after that, it lives in your library.
+You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Note that you only need to install a package once; after that, it lives in your library.
 
 ```{r}
 #| label: install-packages
@@ -838,7 +1090,7 @@ You can tap into this world through packages. An R package bundles together code
 install.packages("palaeoverse")
 ```
 
-You have access to the tens of thousands of packages available on CRAN. Additionally, you can download packages directly from GitHub (i.e., development versions or packages that are not available on CRAN) using the `remotes` package.
+You have access to the tens of thousands of packages available on CRAN. Additionally, you can download packages directly from GitHub (i.e. development versions or packages that are not available on CRAN) using the `remotes` package.
 
 ```{r}
 #| label: install-remotes
@@ -856,20 +1108,204 @@ Prior to using any of the functions in a package, you'll need to load it. Then y
 library(palaeoverse)
 ```
 
-To access the documentation, type `?` and the package name.
+To open the help page for a function, type `?` followed by its name. Help pages describe each argument and usually end with examples you can run. For an overview of a package and its functions, use `help(package = ...)`:
 
 ```{r}
 #| label: documentation
 #| eval: false
 
-?palaeoverse
+# Help for a single function
+?mean
+?palaeorotate
+
+# Overview of a whole package
+help(package = "palaeoverse")
 ```
+
+See *Where to find help* in [Getting started with R and RStudio](r-rstudio.qmd) for more ways to get help.
 
 Are you feeling powerful yet?
 
 ## Debugging
 
-TO DO
+Everyone who writes code writes bugs. Experienced R users don't make fewer mistakes because they're better at typing; they're just faster at finding and fixing them. **Debugging** is the process of working out why your code doesn't do what you expected, and it's a skill you can learn like any other.
+
+### Errors, warnings, and messages
+
+R talks back to you in three ways, and they mean different things:
+
+  | Type        | What it means                                              | Does the code run? |
+  | :---------- | :--------------------------------------------------------- | :----------------- |
+  | **Error**   | Something is wrong, so R has stopped                       | No                 |
+  | **Warning** | R ran the code, but something may not be what you expected | Yes                |
+  | **Message** | Information only, such as a package loading                | Yes                |
+
+Errors are hard to miss, but warnings are easy to ignore and often more dangerous: your code still produces a result, but it may be the wrong one. Always read them.
+
+```{r}
+#| label: debug-warning
+#| warning: true
+
+as.numeric(c("5", "10", "five"))
+```
+
+Here, R converted what it could and replaced `"five"` with `NA`. If you hadn't read the warning, you might not notice that a value had gone missing.
+
+### Read the error message
+
+Error messages look intimidating at first, but they follow a pattern. Most tell you **where** the problem happened (the function call after `Error in`) and **what** went wrong (the text after the colon). Read them carefully before doing anything else: they usually point straight at the problem.
+
+Here are some of the most common errors you will meet, and what they usually mean.
+
+**`object '...' not found`**: R can't find an object with that name. Usually a typo, the wrong capitalisation, or code that created the object hasn't been run yet.
+
+```{r}
+#| label: debug-object-not-found
+#| error: true
+
+mean(Ages)
+```
+
+**`could not find function "..."`**: either the function name is misspelled, or it comes from a package that hasn't been loaded with `library()`.
+
+```{r}
+#| label: debug-no-function
+#| error: true
+
+means(ages)
+```
+
+**`non-numeric argument to binary operator`**: you tried to do maths on something that isn't a number. Check the class of your objects with `class()` or `str()`. A common cause is a column of numbers that was imported as `character`.
+
+```{r}
+#| label: debug-non-numeric
+#| error: true
+
+"23.0" + 1
+```
+
+**`cannot open file '...': No such file or directory`**: R can't find the file. Check the spelling of the file name and that the file is in your working directory (`getwd()`).
+
+```{r}
+#| label: debug-no-file
+#| error: true
+#| warning: true
+
+read.csv("reef.csv")
+```
+
+**`subscript out of bounds`**: you asked for an element that doesn't exist, such as the tenth element of a list that only has five.
+
+```{r}
+#| label: debug-out-of-bounds
+#| error: true
+
+coral_specimens[[10]]
+```
+
+**`unexpected symbol`, `unexpected numeric constant`, or `unexpected ')'`**: R can't understand how the code is written. This is a **syntax error**, usually caused by a missing comma, a missing or extra bracket, or a missing quotation mark. For example, this is missing a comma between the two values:
+
+```{r}
+#| label: debug-syntax
+#| eval: false
+
+c(5.3 11.6)
+```
+
+```
+Error:
+! Syntax error: unexpected numeric constant
+```
+
+::: {.callout-tip}
+## Stuck with a `+` in the console?
+
+If the console shows `+` instead of `>`, R thinks your code isn't finished yet, usually because a bracket or quotation mark hasn't been closed. Press **Esc** to cancel, then fix the code and run it again.
+:::
+
+### Bugs without errors
+
+The hardest bugs to find are the ones where R doesn't complain at all, or only gives a warning, but the result is wrong. For example, the `year` column contains some missing values, so this returns `NA` rather than a number:
+
+```{r}
+#| label: debug-silent-na
+
+mean(reefs$year)
+```
+
+Or, using `=` instead of `==` inside `subset()` doesn't filter anything. R warns that the argument is ignored and quietly returns the **whole** dataset:
+
+```{r}
+#| label: debug-silent-subset
+#| warning: true
+
+reefs_jurassic <- subset(reefs, system = "Jurassic")
+nrow(reefs_jurassic)
+nrow(reefs)
+```
+
+This is why it's worth checking your results as you go. Does the number of rows make sense? Are the values in a sensible range? Functions like `head()`, `nrow()`, `summary()`, and `table()` are quick ways to check.
+
+### A debugging strategy
+
+When something goes wrong, work through these steps:
+
+1. Read the error or warning message: What does it say went wrong, and where?
+2. Find the line that breaks: Run your code one line at a time until the problem appears
+3. Check your objects: Inspect the objects used on that line with `class()`, `str()`, or `head()`. Are they what you expected?
+4. Simplify: Strip the code back to the smallest example that still shows the problem. Often you'll spot the bug while doing this
+5. Start fresh: Restart R (in RStudio: *Session* > *Restart R*) and run your script from the top. Code that only works because of an object you created earlier in the console is a bug waiting to happen, and this is also the best test that your analysis is reproducible
+
+If an error happens deep inside a function, running `traceback()` straight afterwards shows the chain of function calls that led to it.
+
+### Getting help
+
+If you're still stuck:
+
+- Read the help page: `?function_name` explains what each argument expects, and the examples at the bottom show it working
+- Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (Claude, ChatGPT, ...) can also be helpful...
+- Explain it to someone else: Talking through what each line *should* do, even to a rubber duck, is surprisingly effective at revealing what it *actually* does
+- Ask with a reproducible example: When asking someone for help, include the smallest piece of code that shows the problem, using data that they can run too. The `reprex` package makes this easy.
+
+::: {.callout-caution}
+## Exercise 8: Find the bugs
+
+The code below is meant to subset the Jurassic reefs, calculate their mean publication year, and plot a histogram of their latitudes. It contains three bugs. Find and fix them.
+
+```{r}
+#| label: debug-exercise
+#| eval: false
+
+reefs_jurassic <- subset(reefs, system = "Jurassic")
+mean(reefs_jurassic$Year)
+hist(reefs_jurassic$lat breaks = lat_bins)
+```
+
+*Hint: run the code one line at a time, read any messages carefully, and check the result of each line.*
+:::
+
+::: {.callout-tip collapse="true"}
+## Exercise 8: Solution
+
+```{r}
+#| label: debug-exercise-solution
+
+# 1. Use == to test for equality, not =
+reefs_jurassic <- subset(reefs, system == "Jurassic")
+nrow(reefs_jurassic)
+
+# 2. The column is called year, not Year. Some years are missing,
+#    so we also need na.rm = TRUE
+mean(reefs_jurassic$year, na.rm = TRUE)
+
+# 3. Arguments must be separated by a comma
+hist(reefs_jurassic$lat, breaks = lat_bins)
+```
+
+1. `system = "Jurassic"` gives a warning that the argument will be disregarded, and returns all `r nrow(reefs)` reefs instead of `r sum(reefs$system == "Jurassic")`.
+2. `reefs_jurassic$Year` doesn't exist, so R returns `NULL`, and `mean()` warns that the argument is not numeric and returns `NA`. After fixing the name, the result is still `NA` until you add `na.rm = TRUE`, because some publication years are missing.
+3. The missing comma before `breaks` causes a syntax error (`unexpected symbol`).
+:::
 
 ## Resources
 
