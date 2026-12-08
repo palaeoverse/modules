@@ -1,9 +1,5 @@
 ---
 title: "Introduction to the palaeoverse R package"
-author:
-  - Lewis A. Jones
-  - Bethany J. Allen
-date: last-modified
 categories: [r, data-preparation, data-exploration, data-visualisation]
 difficulty: Beginner
 image: img/palaeoverse-logo.png
@@ -50,7 +46,10 @@ knitr::opts_chunk$set(par = TRUE)
 - Analyses rarely go straight from raw data to results
 - Routine but essential tasks come first: checking taxonomic names, binning occurrences, reconstructing palaeogeography
 - This code is often rewritten from scratch for every project
-- This leads to duplicated effort, lost time, and ad hoc workflows that can be hard to reproduce, share, or reuse (not [FAIR](https://doi.org/10.1038/sdata.2016.18))
+
+. . .
+
+→ duplicated effort, lost time, and ad hoc workflows that can be hard to reproduce, share, or reuse (not [FAIR](https://doi.org/10.1038/sdata.2016.18))
 
 ::: {.notes}
 Palaeobiological analyses rarely go straight from raw data to results. Most begin with routine but essential tasks, such as checking taxonomic names, binning occurrences in time or space, and reconstructing palaeogeographic distributions. The code to achieve such tasks is often rewritten from scratch for every project.
@@ -72,6 +71,10 @@ The **palaeoverse** R package aims to make such efforts more reusable, reproduci
 
 # Design
 
+## Design
+
+<br>
+
 Three design choices shape how **palaeoverse** functions look and behave:
 
 - Built around occurrence data
@@ -80,10 +83,13 @@ Three design choices shape how **palaeoverse** functions look and behave:
 
 ## Built around occurrence data
 
-- Most **palaeoverse** functions take an occurrence `data.frame` as input
+Most **palaeoverse** functions take an occurrence `data.frame` as input:
+
+::: {.incremental}
 - Each column is a different variable (e.g. identity, age, location, formation, reference)
 - Each row is a single record of something present at a particular place and time
 - That "something" is usually a taxon, but not always (in the `reefs` dataset, each row is a fossil reef)
+:::
 
 ::: {.notes}
 Most functions in **palaeoverse** take an occurrence `data.frame` as input, so they slot straight into the way many palaeobiologists already store their data.
@@ -102,7 +108,10 @@ Occurrence data typically include columns describing:
 
 ## Occurrence `data.frame`
 
-::: {style="font-size: 0.5em"}
+<br>
+<br>
+
+::: {style="font-size: 0.8em"}
 ```{r}
 #| label: occurrence
 #| echo: false
@@ -110,7 +119,8 @@ Occurrence data typically include columns describing:
 
 library(palaeoverse)
 library(knitr)
-tb <- head(reefs, n = 3)
+# Subset columns to avoid too much whitespace in each row
+tb <- head(reefs[, c("r_number", "name", "formation", "interval", "biota_main", "lng", "lat", "country")], n = 3)
 kable(tb)
 ```
 :::
@@ -128,7 +138,6 @@ Each function in **palaeoverse** does one job well. You can use one on its own, 
 #| eval: true
 #| output: false
 
-# Load library and data
 library(palaeoverse)
 data(tetrapods)
 # Get time bins
@@ -149,7 +158,7 @@ Each function in **palaeoverse** does one job well. You can use one on its own, 
 
 ## Flexible
 
-**palaeoverse** functions are not tied to a specific source (e.g. [Paleobiology Database](https://paleobiodb.org/#/)). Column names are provided as arguments, not fixed requirements:
+**palaeoverse** functions are not tied to a specific source (e.g. [Paleobiology Database](https://paleobiodb.org/#/)). Column names can be specified:
 
 ```{r}
 #| label: flexible
@@ -174,6 +183,10 @@ Functions in **palaeoverse** are not tied to a single source such as the [Paleob
 
 # Applications
 
+## Applications
+
+<br>
+
 - Exploring and summarising data
 - Cleaning and harmonising data
 - Preparing data for analyses
@@ -186,7 +199,7 @@ We'll be running through two tutorials today but here are just a few possible us
 
 ## Exploring and summarising data
 
-**palaeoverse** includes functions to help users explore and understand their data better, such as calculating temporal and geographic ranges:
+**palaeoverse** includes functions to explore and understand data better, e.g. calculating temporal ranges:
 
 ```{r}
 #| label: temporal-range
@@ -226,14 +239,13 @@ dat <- tax_range_time(tetrapods, name = "order", plot = TRUE)
 
 ## Cleaning and harmonising data
 
-**palaeoverse** includes functions to support the cleaning and harmonising of data such as removing duplicates and checking taxonomic names:
+**palaeoverse** includes functions to clean and harmonise data, e.g. checking taxonomic names:
 
 ```{r}
 #| label: check-names
 #| eval: true
 #| output: true
 
-# Load library and data
 library(palaeoverse)
 data(tetrapods)
 # Check for potential misspellings
@@ -246,13 +258,12 @@ tax_check(tetrapods, name = "genus")$synonyms
 
 ## Preparing data for analyses
 
-**palaeoverse** includes functions to prepare data for analyses, such as estimating palaeocoordinates and binning data:
+**palaeoverse** includes functions to prepare data for analyses, e.g. binning data:
 
 ```{r}
 #| label: bin-lat
 #| eval: true
 
-# Load library and data
 library(palaeoverse)
 data(reefs)
 # Generate equal-area latitudinal bins
@@ -278,6 +289,10 @@ Think of **palaeoverse** as the bridge between raw occurrence data and the analy
 
 # Getting help
 
+## Getting help
+
+<br>
+
 - Everyone gets stuck with new tools, and knowing where to look for help is a key skill
 - **palaeoverse** has several layers of support, from built-in documentation to community help
 
@@ -287,12 +302,15 @@ Everyone gets stuck with using new tools from time-to-time, and knowing where to
 
 ## Package website
 
+<br>
+
 [palaeoverse.palaeoverse.org](https://palaeoverse.palaeoverse.org) hosts:
 
 - documentation for every function
 - vignettes (tutorials) showing example applications
 - updates on new releases
-- Searchable, and often easier to navigate than R help pages
+
+Searchable, and often easier to navigate than R help pages
 
 ::: {.notes}
 The **palaeoverse** website ([https://palaeoverse.palaeoverse.org](https://palaeoverse.palaeoverse.org)) hosts documentation for every function available, as well as vignettes (tutorials) demonstrating possible applications, and updates on new releases. It is a searchable resource and can be easier to navigate than the help pages in R.
@@ -304,8 +322,15 @@ The **palaeoverse** website ([https://palaeoverse.palaeoverse.org](https://palae
 
 ## Still stuck?
 
-- **GitHub:** search existing [issues](https://github.com/palaeoverse/palaeoverse/issues) to see if your problem has been addressed
-- Can't find an answer? [Open an issue](https://github.com/palaeoverse/palaeoverse/issues) with a minimal reproducible example (see [reprex guidance](https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html))
+<br>
+
+- **GitHub:**
+
+  - Search existing [issues](https://github.com/palaeoverse/palaeoverse/issues) to see if your problem has been addressed
+  - Can't find an answer? [Open an issue](https://github.com/palaeoverse/palaeoverse/issues) with a minimal reproducible example (see [reprex guidance](https://reprex.tidyverse.org/articles/reprex-dos-and-donts.html))
+
+. . .
+
 - **Zulip:** new to GitHub? [Join our Zulip](https://palaeoverse.org/zulip/join-zulip/) and create a topic under "Help"
 
 ::: {.notes}
@@ -316,9 +341,13 @@ GitHub can be a daunting place if you have not used it before. You are welcome t
 
 ##
 
-![You can [join](https://palaeoverse.org/zulip/join-zulip/) **palaeoverse**'s Zulip and ask for help if you are still stuck after reading the package documentation.](img/zulip.png)
+![You can [join](https://palaeoverse.org/zulip/join-zulip/) Palaeoverse's Zulip and ask for help if you are still stuck after reading the package documentation.](img/zulip.png)
 
 # Now, let's get coding!
+
+## Now, let's get coding!
+
+<br>
 
 ...starting with installing **palaeoverse**:
 
@@ -328,6 +357,8 @@ GitHub can be a daunting place if you have not used it before. You are welcome t
 
 install.packages("palaeoverse")
 ```
+
+<br>
 
 - [**Tutorial 1: Phanerozoic reefs**](phanerozoic-reefs.qmd): Investigate latitudinal trends in Phanerozoic reefs.
 - [**Tutorial 2: Tetrapod biodiversity**](tetrapod-biodiversity.qmd): Explore alpha diversity and geographic range size in Carboniferous and Permian tetrapods.
