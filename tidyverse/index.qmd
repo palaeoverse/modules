@@ -80,17 +80,17 @@ library(palaeoverse)
 
 The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){target="_blank"}, including:
 
-  | package                                       | usage                                 | primary functions (examples)                                                   |
-  | :-------------------------------------        | :----------------------------------   | :--------------------------------------------------                            |
-  | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                      | ggplot()                                                                       |
-  | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                      | filter(), group_by(), mutate(), select(), summarize()                          |
-  | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                           | pivot_longer(), pivot_wider()                                                  |
-  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data             | read_csv()                                                                     |
-  | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                       | as_tibble(), tibble(), tribble()                                               |
-  | [stringr](https://stringr.tidyverse.org/)     | works with strings                    | str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace() |
-  | [forcats](https://forcats.tidyverse.org/)     | works with factors                    | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()                         |
-  | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times            | as_datetime(), date(), ymd()                                                   |
-  | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors      | map()                                                                          |
+  | package                                       | usage                               | primary functions (examples)                                                   |
+  | :-------------------------------------        | :---------------------------------- | :--------------------------------------------------                            |
+  | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                    | ggplot()                                                                       |
+  | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                    | filter(), group_by(), mutate(), select(), summarize()                          |
+  | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                         | pivot_longer(), pivot_wider()                                                  |
+  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data           | read_csv()                                                                     |
+  | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                     | as_tibble(), tibble(), tribble()                                               |
+  | [stringr](https://stringr.tidyverse.org/)     | works with strings                  | str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace() |
+  | [forcats](https://forcats.tidyverse.org/)     | works with factors                  | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()                         |
+  | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times          | as_datetime(), date(), ymd()                                                   |
+  | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors    | map()                                                                          |
 
 ## Introducing tibbles and piping
 
@@ -379,7 +379,7 @@ You can also create tables with all (or just the existing) combinations of varia
 ```{r}
 #| label: expand
 
-# first, I'll make a little summary table for us to work with
+# first, we'll make a little summary table to work with
 reefs_biota_summary <- reefs_working |> 
   mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
   group_by(era,system,biota_main) |> # grouping
@@ -467,7 +467,8 @@ reefs_working |>
     labs(x = "Count", y = "", title = "Reefs over time") +
     theme_minimal()
 ```
-We'll introduce just one more type of plot, which will set you up for the exercise. Let's look at how many reefs have coral as the main biota through time.
+
+We'll introduce just one more type of plot here, which will set you up for the exercise. Let's look at how many reefs have coral as the main biota through time.
 
 ```{r}
 #| label: boxplot
@@ -491,7 +492,7 @@ ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
 ::: {.callout-caution}
 ## Exercise 3
 
-Returning to the long-form `iris` dataset, plot petal length across the three species. 
+Returning to the long-form `iris` dataset, plot petal length across the three species.
 :::
 
 ::: {.callout-note collapse="true"}
