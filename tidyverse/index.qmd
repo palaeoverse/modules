@@ -5,7 +5,7 @@ author:
   - Erin M. Dillon
   - Bruna Farina
 date: "`r Sys.Date()`"
-categories: [r, tidyverse, dataviz]
+categories: [r, tidyverse, data-visualisation]
 difficulty: Beginner
 image: img/hex-tidyverse.png
 format:
@@ -18,6 +18,13 @@ format:
     slide-number: c/t
     include-in-header: style/header.html
     include-after-body: style/footer.html
+format-links: false
+other-links:
+  - text: "Slides"
+    href: index-slides.html
+    icon: easel
+language:
+  other-links-title: "Other Formats"
 execute:
   output-location: fragment
   echo: true
@@ -44,8 +51,7 @@ This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"},
 By the end of this module, you should be able to:
 
 - Recognize and use tidyverse syntax
-- Perform basic data transformations and wrangling with the tidyverse packages
-- Tidy up a dataset
+- Perform basic data transformations, wrangling, and tidying using packages in the tidyverse
 
 ## Prerequisites
 
@@ -63,7 +69,7 @@ For this module, you'll need to install `tidyverse`.
 install.packages("tidyverse")
 ```
 
-Let's load some packages, and then we'll be ready to get started.
+Let's load some packages and get started. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.
 
 ```{r}
 library(tidyverse)
@@ -78,8 +84,8 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
   | :-------------------------------------        | :----------------------------------   | :--------------------------------------------------                            |
   | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                      | ggplot()                                                                       |
   | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                      | filter(), group_by(), mutate(), select(), summarize()                          |
-  | [tidyr](https://tidyr.tidyverse.org/)         | transforms data to tidy format        | pivot_longer(), pivot_wider()                                                  |
-  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data (e.g., csv) | read_csv()                                                                     |
+  | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                           | pivot_longer(), pivot_wider()                                                  |
+  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data             | read_csv()                                                                     |
   | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                       | as_tibble(), tibble(), tribble()                                               |
   | [stringr](https://stringr.tidyverse.org/)     | works with strings                    | str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace() |
   | [forcats](https://forcats.tidyverse.org/)     | works with factors                    | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()                         |
@@ -88,11 +94,11 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
 
 ## Introducing tibbles and piping
 
-The suite of tidyverse packages use the same grammar and data structures. We'll introduce two key elements here: pipes and tibbles.
+The tidyverse packages use the same grammar and data structures. Let's take a look at two key elements: pipes and tibbles.
 
-**Pipes** are used to string together commands in R, which helps make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>` so we will follow suite here. See the *Piping* module to learn more.
+**Pipes** are used to string together commands in R to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the *Piping* module to learn more.
 
-`|>` passes the output from the left-hand side of the code to the next call.
+`|>` passes the output from the left-hand side of the code to the next call. Here's an example.
 
 ```{r}
 #| label: piping-example
@@ -111,9 +117,9 @@ as_tibble(reefs)
 
 ## Wrangling data with `dplyr`
 
-[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation, helping you get your data into the right form in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just to certain groups. You can even merge together different data frames or tibbles. We'll illustrate this functionality using the `tetrapods` dataset.
+[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation. You can use these functions to help get your data into the right format in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let's explore these functions using the `reefs` dataset.
 
-`glimpse()` is useful for looking at the structure of the dataset. Let's see what we're working with.
+`glimpse()` is useful for looking at a dataset's structure, similar to `str()`. Let's see what we're working with here.
 
 ```{r}
 #| label: glimpse
@@ -159,7 +165,7 @@ reefs_working <- reefs_working |>
   )
 
 # use with ifelse to use boolean logic
-# e.g., adding a column that flags the coral reefs
+# e.g., adding a column that flags coral reefs
 reefs_working <- reefs_working |> 
   mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
   relocate(coral_reef, .after=biota_combined)
@@ -175,7 +181,7 @@ reefs_working <- reefs_working |>
   rename(reef_name = name)
 ```
 
-`arrange()` will arrange the dataset by a specific variable.
+`arrange()` arranges the dataset by a specific variable.
 
 ```{r}
 #| label: arrange
@@ -207,7 +213,7 @@ head(reefs_ordered)
 ```{r}
 #| label: filter
 
-# keep just the coral reefs from the Cenozoic
+# keeping just the coral reefs from the Cenozoic
 reefs_filt_a <- reefs_working |>
   filter(coral_reef=="yes" & era == "Cenozoic")
 
@@ -217,7 +223,7 @@ reefs_filt_b <- reefs_working |>
   filter(system %in% c("Cretaceous","Paleogene")) # Cretaceous and Paleogene
 ```
 
-`pull()` extracts a single variable from a dataframe and saves it as a vector.
+`pull()` extracts a single variable from a data frame and saves it as a vector.
 
 ```{r}
 #| label: pull
@@ -290,9 +296,9 @@ head(reefs_ordered_joined)
 ::: {.callout-caution}
 ## Exercise 1
 
-Using the built-in "iris" dataset, do the following:
+Using the built-in `iris` dataset, do the following:
 
-1. Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.
+1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
 2. Filter the data to include just *setosa* and *virginica*.
 3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
 :::
@@ -300,7 +306,7 @@ Using the built-in "iris" dataset, do the following:
 ::: {.callout-note collapse="true"}
 ## Solution
 
-1. Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.
+1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
 ```{r}
 #| label: new-column
 
@@ -339,20 +345,99 @@ iris_summary
 
 ## Reshaping and tidying data with `tidyr`
 
+> “Tidy datasets are all alike, but every messy dataset is messy in its own way.”
+>     — Hadley Wickham
+
 [`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
 
-But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related.
+But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (e.g., merged using a key).
 
-Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using the packages in the tidyverse.
+Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
-> “Tidy datasets are all alike, but every messy dataset is messy in its own way.”
-> — Hadley Wickham
-
-Exercise 2
+One thing you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
 
 ```{r}
+#| label: reshaping
 
+# make the summary table wide-form
+reefs_summary_wide <- reefs_summary |> 
+  pivot_wider(names_from=era,
+              values_from=n)
+  
+reefs_summary_wide
+
+# return to long-form
+reefs_summary_long <- reefs_summary_wide |> 
+  pivot_longer(cols=1:4,names_to="era",
+              values_to="count")
+  
+reefs_summary_long
 ```
+
+You can also create tables with all (or just the existing) combinations of variables.
+
+```{r}
+#| label: expand
+
+# first, I'll make a little summary table for us to work with
+reefs_biota_summary <- reefs_working |> 
+  mutate(across(c(biota_main), ~ na_if(.x, ""))) |> #making blank cells NA
+  group_by(era,system,biota_main) |> #grouping
+  tally() |> #tallying numbers within groups
+  ungroup()
+
+reefs_biota_summary
+
+# let's pull out the existing combinations of system and biota_main
+reefs_biota_summary |> expand(nesting(system,biota_main))
+```
+
+Alternatively, you may wish to fill in the gaps, for instance assigning 0 to a biota when it's absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant combinations of era and system.
+
+```{r}
+#| label: complete
+
+reefs_biota_summary |> complete(nesting(era,system),biota_main,fill = list(n = 0))
+```
+
+Finally, you can handle missing values.
+
+```{r}
+#| label: missing-values
+
+# if you wish to drop them
+reefs_biota_summary |> drop_na(biota_main)
+
+# if you wish to replace them
+reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
+```
+
+::: {.callout-caution}
+## Exercise 2
+
+Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values. *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
+:::
+
+::: {.callout-note collapse="true"}
+## Solution
+
+Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values. *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
+```{r}
+#| label: wide-format
+
+# pivot
+iris_wide <- iris_working |> 
+  select(Species, Petal.Length) |> # selecting just the relevant columns
+  group_by(Species) |> 
+  mutate(id = row_number()) |> # adding ID numbers within species 
+  ungroup() |> 
+  pivot_wider(names_from=Species, #pivoting to wide format, new column names
+              values_from=Petal.Length) # values to fill them
+
+# take a look
+iris_wide
+```
+:::
 
 ## Teaser: Visualising data with `ggplot2`
 
