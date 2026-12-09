@@ -44,7 +44,7 @@ editor:
 
 This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis.
 
-*Duration: 2.5 hours*
+*Duration: 1.5-2 hours*
 
 ## Learning objectives
 
@@ -140,7 +140,7 @@ reefs_working <- reefs |>
   relocate(biota_combined, .after=biota_sec) # relocating the column
 
 # view
-reefs_working[,7:9]
+head(reefs_working[,7:9])
 
 # use with case_when to add a column based on existing observations
 # e.g., adding a column for era
@@ -218,13 +218,15 @@ head(reefs_ordered)
 
 # retaining reefs with coral as the main biota from the Cenozoic
 reefs_working |>
-  filter(coral_reef=="yes" & era == "Cenozoic")
+  filter(coral_reef=="yes" & era == "Cenozoic") |> 
+  head(5) # just showing the first 5 rows
 
 # retaining reefs with coral as either the main or secondary biota
 # from the Cretaceous and Paleogene
 reefs_working |>
   filter(biota_main=="Corals" | biota_sec=="Corals") |>  
-  filter(system %in% c("Cretaceous","Paleogene")) 
+  filter(system %in% c("Cretaceous","Paleogene")) |> 
+  head(5)
 ```
 
 `pull()` extracts a single variable from a data frame and saves it as a vector.
@@ -307,7 +309,7 @@ Using the built-in `iris` dataset, do the following:
 3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
 :::
 
-::: {.callout-note collapse="true"}
+::: {.callout-tip collapse="true"}
 ## Solution
 
 1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
@@ -427,7 +429,7 @@ Continuing with the `iris` dataset, make a wide format version with a column for
 *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
 :::
 
-::: {.callout-note collapse="true"}
+::: {.callout-tip collapse="true"}
 ## Solution
 
 ```{r}
@@ -502,7 +504,7 @@ ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
 Returning to the long-form `iris` dataset, plot petal length across the three species.
 :::
 
-::: {.callout-note collapse="true"}
+::: {.callout-tip collapse="true"}
 ## Solution
 
 ```{r}
@@ -531,20 +533,26 @@ series_vec <- reefs_working |>
   pull(series)
 
 # detect patterns
-str_detect(series_vec,"Upper")
+str_detect(series_vec,"Upper") |> 
+  head(10) # just looking at the first 10 entries
 
 # number of individual elements (often letters) 
-str_length(series_vec)
+str_length(series_vec) |> 
+  head(10) 
 
 # extract just the first five letters for each
-str_sub(series_vec,1,5)
+str_sub(series_vec,1,5)|> 
+  head(10) 
 
 # extract 2nd word
-word(series_vec,-1)
+word(series_vec,-1)|> 
+  head(10) 
 
 # clean
-str_to_lower(series_vec) # makes lower case
-str_trim(series_vec) # trims off whitespace
+str_to_lower(series_vec) |>  # makes lower case
+  head(10)
+str_trim(series_vec) |>  # trims off whitespace
+  head(10)
 ```
 
 `forcats` deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels can be quite helpful prior to visualising or analysing your data. To learn more, check out the [documentation](https://forcats.tidyverse.org/){target="_blank"}.
@@ -559,7 +567,7 @@ reefs_working_fct <- reefs_working |>
  
 levels(reefs_working_fct$biota_main)
 
-# reverse order
+# reverse order (from original alphabetical order)
 reefs_working_fct <- reefs_working |> 
   mutate(biota_main = fct_rev(biota_main)) 
 
@@ -588,10 +596,35 @@ levels(reefs_working_fct$biota_main)
 
 The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){target="_blank"}. This package is helpful when working with functions and vectors, allowing you to repeatedly perform the same action on different objects in lieu of using a loop.
 
+`map()` is the workhorse, which applies a function to each element of a list of vector. In this example, we'll pass a plotting call from `ggplot()` through `map()` to make a plot for each era in the `reefs` dataset. You could also use this function to model sections of the data, calculate summaries, and more.
 
 ```{r}
+#| label: map
 
+reef_plots <- reefs_working |> 
+  split(reefs_working$era) |> # divide the data by era
+  map(\(df){    # map across the groups
+    ggplot(df,aes(y=fct_infreq(factor(biota_main))))+ # make an ordered plot of biota counts for each
+      geom_bar()+
+      theme_minimal()
+  })
+
+# view the plots
+reef_plots
+
+# or just one (Cenozoic)
+reef_plots[[1]]
 ```
+
+That concludes the tidyverse tutorial---but your journey is just beginning. This syntax is best learned and internalized through practice, so we encourage you to test out these functions as you work with your own data.
+
+::: {.callout-caution}
+## Freeform practice (Optional)
+
+Load one of your own datasets and practice applying tools from the tidyverse to organise and plot a portion of the data.
+
+If you don't want to use your own data, you can alternatively select a dataset from [Tidy Tuesday](https://github.com/rfordatascience/tidytuesday/blob/main/README.md){target="_blank"}. Tidy and explore the data to see if you notice any interesting relationships, and then create a visualisation.
+:::
 
 ## Resources
 
