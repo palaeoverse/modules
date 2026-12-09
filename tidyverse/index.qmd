@@ -57,7 +57,7 @@ By the end of this module, you should be able to:
 
 ### Knowledge
 
-This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets into RStudio, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
+This module assumes some basic R programming knowledge, building from the *R, RStudio, and Project Management* module. You should be comfortable importing datasets, inspecting their structure, and using base R syntax to manipulate, summarise, and view the data. Here we will perform similar operations using the tidyverse.
 
 ### Installation
 
@@ -98,7 +98,7 @@ The tidyverse packages use the same grammar and data structures. Let's take a lo
 
 **Pipes** are used to string together commands in R to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the *Piping* module to learn more.
 
-`|>` passes the output from the left-hand side of the code to the next call. Here's an example.
+`|>` passes the output from the left-hand side of the code to the next call.
 
 ```{r}
 #| label: piping-example
@@ -117,7 +117,7 @@ as_tibble(reefs)
 
 ## Wrangling data with `dplyr`
 
-[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation. You can use these functions to help get your data into the right format in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let's explore these functions using the `reefs` dataset.
+[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation. You can use these functions to get your data into the right format for plotting and analysis. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let's explore these functions using the `reefs` dataset.
 
 `glimpse()` is useful for looking at a dataset's structure, similar to `str()`. Let's see what we're working with here.
 
@@ -138,6 +138,9 @@ glimpse(reefs)
 reefs_working <- reefs |> 
   mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # or `unite()`
   relocate(biota_combined, .after=biota_sec) # relocating the column
+
+# view
+reefs_working[,7:9]
 
 # use with case_when to add a column based on existing observations
 # e.g., adding a column for era
@@ -164,7 +167,7 @@ reefs_working <- reefs_working |>
     )
   )
 
-# use with ifelse to use boolean logic
+# use with ifelse to introduce boolean logic
 # e.g., adding a column that flags coral reefs
 reefs_working <- reefs_working |> 
   mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
@@ -213,14 +216,15 @@ head(reefs_ordered)
 ```{r}
 #| label: filter
 
-# keeping just the coral reefs from the Cenozoic
-reefs_filt_a <- reefs_working |>
+# retaining reefs with coral as the main biota from the Cenozoic
+reefs_working |>
   filter(coral_reef=="yes" & era == "Cenozoic")
 
-# one more example 
-reefs_filt_b <- reefs_working |>
-  filter(biota_main=="Corals" | biota_sec=="Corals") |>  # different logic
-  filter(system %in% c("Cretaceous","Paleogene")) # Cretaceous and Paleogene
+# retaining reefs with coral as either the main or secondary biota
+# from the Cretaceous and Paleogene
+reefs_working |>
+  filter(biota_main=="Corals" | biota_sec=="Corals") |>  
+  filter(system %in% c("Cretaceous","Paleogene")) 
 ```
 
 `pull()` extracts a single variable from a data frame and saves it as a vector.
@@ -272,7 +276,7 @@ reefs_working |> count(era)
 
 ### Merging
 
-There is also a group of functions that join together data frames based on shared variables (keys):
+There is also a group of functions that join together data frames based on shared variables (referred to as keys):
 
 - `left_join()`: keeps all rows from the first dataset and joins just the rows of the second that have keys in the first
 - `right_join()`: keeps all rows from the second dataset and joins just the rows of the first that have keys in the second
@@ -354,7 +358,7 @@ But first, you might be wondering...what are tidy data? When data are tidy, each
 
 Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
-One operation you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
+One action you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
 
 ```{r}
 #| label: reshaping
@@ -363,7 +367,8 @@ One operation you can do with `tidyr` is reshape data, which involves pivoting v
 reefs_summary_wide <- reefs_summary |> 
   pivot_wider(names_from=era,
               values_from=n)
-  
+
+# view  
 reefs_summary_wide
 
 # return to long-form
@@ -380,19 +385,21 @@ You can also create tables with all (or just the existing) combinations of varia
 #| label: expand
 
 # first, we'll make a little summary table to work with
+# let's tally the counts of main biota for each era and system
 reefs_biota_summary <- reefs_working |> 
   mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
   group_by(era,system,biota_main) |> # grouping
   tally() |> # tallying numbers within groups
   ungroup()
 
+# view
 reefs_biota_summary
 
 # let's pull out the existing combinations of system and biota_main
 reefs_biota_summary |> expand(nesting(system,biota_main))
 ```
 
-Alternatively, you may wish to fill in the gaps, for instance assigning 0 to a biota when it's absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant combinations of era and system.
+Alternatively, you may wish to fill in the gaps, for instance assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant paired combinations of era and system.
 
 ```{r}
 #| label: complete
@@ -449,13 +456,13 @@ Let's plot the number of reefs per system.
 ```{r}
 #| label: barplot
 
-# prepping levels
+# preparing levels so we can plot the reefs in chronological order
 reefs_working$system <- factor(reefs_working$system, levels = c("Proterozoic","Cryogenian","Ediacaran","Cambrian","Ordovician","Silurian","Silurian-Devonian","Devonian","Carboniferous","Carboniferous-Permian","Permian","Triassic","Jurassic","Cretaceous","Paleogene","Neogene","Quaternary"))
 
 # plotting
 ggplot(reefs_working,aes(y=system))+
-  geom_bar()+ # calculates summaries
-  labs(x = "Count", y = "", title = "Reefs over time") +
+  geom_bar()+ # calculates a summary
+  labs(x = "Count", y = "", title = "Fossil reef observations through time") +
   theme_minimal()
 
 # another way to plot (by counts in descending order)  
@@ -463,20 +470,20 @@ reefs_working |>
   group_by(system) |> 
   tally() |>  # tallying up the values
   ggplot(aes(y = reorder(system, -n), x = n))+ # now plotting the output
-    geom_col()+ # note that this pulls directly from the data frame
-    labs(x = "Count", y = "", title = "Reefs over time") +
+    geom_col()+ # pulls directly from the data frame (vs. calculating a summary)
+    labs(x = "Count", y = "", title = "Fossil reef observations through time") +
     theme_minimal()
 ```
 
-We'll introduce just one more type of plot here, which will set you up for the exercise. Let's look at how many reefs have coral as the main biota through time.
+We'll introduce just one more type of plot here, which will set you up for the exercise. Let's look at how many reefs have coral as their main biota through time.
 
 ```{r}
 #| label: boxplot
 
 # tally coral presence per era and system
 coral_prop_summary <- reefs_working |> 
-  group_by(era,system) |> 
-  summarise(n = n(), # total count
+  group_by(era,series) |> 
+  summarize(n = n(), # total count
             n_coral = sum(coral_reef == "yes", na.rm=TRUE), # coral count
             prop_coral = n_coral/n) # proportion
 
@@ -511,6 +518,71 @@ ggplot(iris_working, aes(x=Species,y=Petal.Length,fill=Species,color=Species))+
 :::
 
 ## Strings and factors
+
+As we near the end of the tutorial, we'll touch briefly on a couple of the other packages within the tidyverse. `stringr` and `forcats` are useful for working with specific classes of objects, namely strings and factors.
+
+To play around with strings, we'll use the `series` variable within the `reefs` dataset. To learn more about `stringr`, check out the [documentation](https://stringr.tidyverse.org/){target="_blank"}.
+
+```{r}
+#| label: strings
+
+# pull vector of strings
+series_vec <- reefs_working |> 
+  pull(series)
+
+# detect patterns
+str_detect(series_vec,"Upper")
+
+# number of individual elements (often letters) 
+str_length(series_vec)
+
+# extract just the first five letters for each
+str_sub(series_vec,1,5)
+
+# extract 2nd word
+word(series_vec,-1)
+
+# clean
+str_to_lower(series_vec) # makes lower case
+str_trim(series_vec) # trims off whitespace
+```
+
+`forcats` deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels can be quite helpful prior to visualising or analysing your data. To learn more, check out the [documentation](https://forcats.tidyverse.org/){target="_blank"}.
+
+```{r}
+#| label: factors
+
+# order levels by their frequency
+reefs_working_fct <- reefs_working |> 
+  mutate(biota_main = as_factor(biota_main), # making it a factor
+         biota_main = fct_infreq(biota_main)) 
+ 
+levels(reefs_working_fct$biota_main)
+
+# reverse order
+reefs_working_fct <- reefs_working |> 
+  mutate(biota_main = fct_rev(biota_main)) 
+
+levels(reefs_working_fct$biota_main)
+
+# order levels by median latitude
+reefs_working_fct <- reefs_working |> 
+  mutate(biota_main = fct_reorder(biota_main, lat, .fun=median))
+
+levels(reefs_working_fct$biota_main)
+
+# relevel manually
+reefs_working_fct <- reefs_working |> 
+  mutate(biota_main = fct_relevel(biota_main, "Corals")) # move "Corals" to the front
+
+levels(reefs_working_fct$biota_main)
+
+# lumping
+reefs_working_fct <- reefs_working |> 
+  mutate(biota_main = fct_lump_n(biota_main, 3)) # keep the 3 biggest, lump the others
+
+levels(reefs_working_fct$biota_main)
+```
 
 ## Mapping with purrr
 
