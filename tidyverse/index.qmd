@@ -345,16 +345,16 @@ iris_summary
 
 ## Reshaping and tidying data with `tidyr`
 
-> “Tidy datasets are all alike, but every messy dataset is messy in its own way.”
->     — Hadley Wickham
+> “Tidy datasets are all alike, but every messy dataset is messy in its own way.”\
+> — Hadley Wickham
 
 [`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
 
-But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (e.g., merged using a key).
+But first, you might be wondering...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (e.g., merged using a key).
 
 Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
-One thing you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
+One operation you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
 
 ```{r}
 #| label: reshaping
@@ -381,9 +381,9 @@ You can also create tables with all (or just the existing) combinations of varia
 
 # first, I'll make a little summary table for us to work with
 reefs_biota_summary <- reefs_working |> 
-  mutate(across(c(biota_main), ~ na_if(.x, ""))) |> #making blank cells NA
-  group_by(era,system,biota_main) |> #grouping
-  tally() |> #tallying numbers within groups
+  mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
+  group_by(era,system,biota_main) |> # grouping
+  tally() |> # tallying numbers within groups
   ungroup()
 
 reefs_biota_summary
@@ -415,13 +415,14 @@ reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
 ::: {.callout-caution}
 ## Exercise 2
 
-Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values. *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
+Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values.
+
+*Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
 :::
 
 ::: {.callout-note collapse="true"}
 ## Solution
 
-Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values. *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
 ```{r}
 #| label: wide-format
 
@@ -441,19 +442,72 @@ iris_wide
 
 ## Teaser: Visualising data with `ggplot2`
 
-The tidyverse contains the `ggplot2` package for making beautiful custom plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see *Plotting in R with ggplot2*).
+The tidyverse contains the `ggplot2` package for making beautiful customisable plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see *Plotting in R with ggplot2*).
 
-Let's plot XXXX.
-
-```{r}
-
-```
-
-Exercise 3
+Let's plot the number of reefs per system.
 
 ```{r}
+#| label: barplot
 
+# prepping levels
+reefs_working$system <- factor(reefs_working$system, levels = c("Proterozoic","Cryogenian","Ediacaran","Cambrian","Ordovician","Silurian","Silurian-Devonian","Devonian","Carboniferous","Carboniferous-Permian","Permian","Triassic","Jurassic","Cretaceous","Paleogene","Neogene","Quaternary"))
+
+# plotting
+ggplot(reefs_working,aes(y=system))+
+  geom_bar()+ # calculates summaries
+  labs(x = "Count", y = "", title = "Reefs over time") +
+  theme_minimal()
+
+# another way to plot (by counts in descending order)  
+reefs_working |> 
+  group_by(system) |> 
+  tally() |>  # tallying up the values
+  ggplot(aes(y = reorder(system, -n), x = n))+ # now plotting the output
+    geom_col()+ # note that this pulls directly from the data frame
+    labs(x = "Count", y = "", title = "Reefs over time") +
+    theme_minimal()
 ```
+We'll introduce just one more type of plot, which will set you up for the exercise. Let's look at how many reefs have coral as the main biota through time.
+
+```{r}
+#| label: boxplot
+
+# tally coral presence per era and system
+coral_prop_summary <- reefs_working |> 
+  group_by(era,system) |> 
+  summarise(n = n(), # total count
+            n_coral = sum(coral_reef == "yes", na.rm=TRUE), # coral count
+            prop_coral = n_coral/n) # proportion
+
+# make a boxplot
+ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
+  geom_boxplot(alpha = 0.3, outlier.shape = NA) + # this makes the boxplot
+  geom_jitter(width = 0.2, alpha = 0.6, size = 2) + # to add jittered points
+  labs(x = "Era", y = "Proportion of reefs with coral as main biota") +
+  theme_classic()+
+  theme(legend.position = "none") #removes the legend
+```
+
+::: {.callout-caution}
+## Exercise 3
+
+Returning to the long-form `iris` dataset, plot petal length across the three species. 
+:::
+
+::: {.callout-note collapse="true"}
+## Solution
+
+```{r}
+#| label: plotting-exercise
+
+ggplot(iris_working, aes(x=Species,y=Petal.Length,fill=Species,color=Species))+
+  geom_boxplot(alpha = 0.3, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.6, size = 2) +
+  labs(x = "Species", y = "Petal length (cm)") +
+  theme_classic()+
+  theme(legend.position = "none")
+```
+:::
 
 ## Strings and factors
 
