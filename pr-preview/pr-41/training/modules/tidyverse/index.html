@@ -8,7 +8,7 @@
 
 <meta name="author" content="Erin M. Dillon">
 <meta name="author" content="Bruna Farina">
-<meta name="dcterms.date" content="2026-12-04">
+<meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="Exploring, wrangling, and visualising data using tidyverse packages">
 
 <title>Intro to the tidyverse</title>
@@ -340,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#mapping-with-purrr" id="toc-mapping-with-purrr" class="nav-link" data-scroll-target="#mapping-with-purrr">Mapping with purrr</a></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
   </ul>
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+<div class="quarto-other-links"><h2>Other Formats</h2><ul><li><a href="index-slides.html"><i class="bi bi-easel"></i>Slides</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -351,7 +351,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="quarto-categories">
     <div class="quarto-category">r</div>
     <div class="quarto-category">tidyverse</div>
-    <div class="quarto-category">dataviz</div>
+    <div class="quarto-category">data-visualisation</div>
   </div>
   </div>
 
@@ -375,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 4, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -387,7 +387,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a href="https://github.com/palaeoverse/modules/blob/tidyverse/tidyverse/index.qmd" target="_blank" style="color: #90989f;"><i class="bi bi-github"></i> View source file</a></p>
+<div id="source-link" class="toc-actions"><ul><li><a href="https://github.com/palaeoverse/modules/edit/tidyverse/tidyverse/index.qmd" class="toc-action" target="_blank"><i class="bi bi-github"></i>Edit this page</a></li></ul></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("TOC")?.appendChild(document.getElementById("source-link"));
+  });
+</script>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -413,8 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>By the end of this module, you should be able to:</p>
 <ul>
 <li>Recognize and use tidyverse syntax</li>
-<li>Perform basic data transformations and wrangling with the tidyverse packages</li>
-<li>Tidy up a dataset</li>
+<li>Perform basic data transformations, wrangling, and tidying using packages in the tidyverse</li>
 </ul>
 </section>
 <section id="prerequisites" class="level2">
@@ -429,7 +433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Let’s load some packages, and then we’ll be ready to get started.</p>
+<p>Let’s load some packages and get started. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palaeoverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -460,12 +464,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://tidyr.tidyverse.org/">tidyr</a></td>
-<td style="text-align: left;">transforms data to tidy format</td>
+<td style="text-align: left;">tidies data</td>
 <td style="text-align: left;">pivot_longer(), pivot_wider()</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="https://readr.tidyverse.org/">readr</a></td>
-<td style="text-align: left;">reads in rectangular data (e.g., csv)</td>
+<td style="text-align: left;">reads in rectangular data</td>
 <td style="text-align: left;">read_csv()</td>
 </tr>
 <tr class="odd">
@@ -498,9 +502,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="introducing-tibbles-and-piping" class="level2">
 <h2 data-anchor-id="introducing-tibbles-and-piping">Introducing tibbles and piping</h2>
-<p>The suite of tidyverse packages use the same grammar and data structures. We’ll introduce two key elements here: pipes and tibbles.</p>
-<p><strong>Pipes</strong> are used to string together commands in R, which helps make your code more readable. There are two piping operators: <code>|&gt;</code> (base R, introduced in 2021) and <code>%&gt;%</code> (from the <code>magrittr</code> package). The <a href="https://style.tidyverse.org/" target="_blank">Tidyverse style guide</a> recommends using <code>|&gt;</code> so we will follow suite here. See the <em>Piping</em> module to learn more.</p>
-<p><code>|&gt;</code> passes the output from the left-hand side of the code to the next call.</p>
+<p>The tidyverse packages use the same grammar and data structures. Let’s take a look at two key elements: pipes and tibbles.</p>
+<p><strong>Pipes</strong> are used to string together commands in R to make your code more readable. There are two piping operators: <code>|&gt;</code> (base R, introduced in 2021) and <code>%&gt;%</code> (from the <code>magrittr</code> package). The <a href="https://style.tidyverse.org/" target="_blank">Tidyverse style guide</a> recommends using <code>|&gt;</code>, so we will follow suite here. See the <em>Piping</em> module to learn more.</p>
+<p><code>|&gt;</code> passes the output from the left-hand side of the code to the next call. Here’s an example.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="dv">100</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -533,8 +537,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wrangling-data-with-dplyr" class="level2">
 <h2 data-anchor-id="wrangling-data-with-dplyr">Wrangling data with <code>dplyr</code></h2>
-<p><a href="https://dplyr.tidyverse.org/" target="_blank"><code>dplyr</code></a> contains a multitude of handy functions for data manipulation, helping you get your data into the right form in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just to certain groups. You can even merge together different data frames or tibbles. We’ll illustrate this functionality using the <code>tetrapods</code> dataset.</p>
-<p><code>glimpse()</code> is useful for looking at the structure of the dataset. Let’s see what we’re working with.</p>
+<p><a href="https://dplyr.tidyverse.org/" target="_blank"><code>dplyr</code></a> contains a multitude of handy functions for data manipulation. You can use these functions to help get your data into the right format in order to plot and analyse them. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let’s explore these functions using the <code>reefs</code> dataset.</p>
+<p><code>glimpse()</code> is useful for looking at a dataset’s structure, similar to <code>str()</code>. Let’s see what we’re working with here.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(reefs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -591,7 +595,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="co"># use with ifelse to use boolean logic</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co"># e.g., adding a column that flags the coral reefs</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="co"># e.g., adding a column that flags coral reefs</span></span>
 <span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
 <span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">coral_reef =</span> <span class="fu">ifelse</span>(biota_main <span class="sc">==</span> <span class="st">"Corals"</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)) <span class="sc">|&gt;</span> </span>
 <span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(coral_reef, <span class="at">.after=</span>biota_combined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -602,7 +606,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>reefs_working <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">reef_name =</span> name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>arrange()</code> will arrange the dataset by a specific variable.</p>
+<p><code>arrange()</code> arranges the dataset by a specific variable.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ordering by publication year</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>reefs_ordered <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
@@ -632,7 +636,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 <p><code>filter()</code> retains specific observations within columns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># keep just the coral reefs from the Cenozoic</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># keeping just the coral reefs from the Cenozoic</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>reefs_filt_a <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(coral_reef<span class="sc">==</span><span class="st">"yes"</span> <span class="sc">&amp;</span> era <span class="sc">==</span> <span class="st">"Cenozoic"</span>)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -641,7 +645,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(biota_main<span class="sc">==</span><span class="st">"Corals"</span> <span class="sc">|</span> biota_sec<span class="sc">==</span><span class="st">"Corals"</span>) <span class="sc">|&gt;</span>  <span class="co"># different logic</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(system <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>)) <span class="co"># Cretaceous and Paleogene</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>pull()</code> extracts a single variable from a dataframe and saves it as a vector.</p>
+<p><code>pull()</code> extracts a single variable from a data frame and saves it as a vector.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pulling out the column "reef_name"</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>reef_names_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
@@ -741,9 +745,9 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Using the built-in “iris” dataset, do the following:</p>
+<p>Using the built-in <code>iris</code> dataset, do the following:</p>
 <ol type="1">
-<li>Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.</li>
+<li>Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.</li>
 <li>Filter the data to include just <em>setosa</em> and <em>virginica</em>.</li>
 <li>Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.</li>
 </ol>
@@ -762,7 +766,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Create two new columns that calculate i) the ratio of the sepal length to sepal width and ii) the ratio of the petal length to petal width.</li>
+<li>Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load data</span></span>
@@ -808,19 +812,309 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </section>
 <section id="reshaping-and-tidying-data-with-tidyr" class="level2">
 <h2 data-anchor-id="reshaping-and-tidying-data-with-tidyr">Reshaping and tidying data with <code>tidyr</code></h2>
-<p><a href="https://tidyr.tidyverse.org/" target="_blank"><code>tidyr</code></a> is useful for tidying data.</p>
-<p>But first, what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs.&nbsp;observations from each site) are recorded in different tables that can be related.</p>
-<p>Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using the packages in the tidyverse.</p>
 <blockquote class="blockquote">
-<p>“Tidy datasets are all alike, but every messy dataset is messy in its own way.” — Hadley Wickham</p>
+<p>“Tidy datasets are all alike, but every messy dataset is messy in its own way.”<br>
+— Hadley Wickham</p>
 </blockquote>
-<p>Exercise 2</p>
+<p><a href="https://tidyr.tidyverse.org/" target="_blank"><code>tidyr</code></a> is useful for tidying data.</p>
+<p>But first, you might be wondering…what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs.&nbsp;observations from each site) are recorded in different tables that can be related (e.g., merged using a key).</p>
+<p>Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using packages in the tidyverse.</p>
+<p>One operation you can do with <code>tidyr</code> is reshape data, which involves pivoting values into a new layout (i.e., short-form vs.&nbsp;long-form).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># make the summary table wide-form</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>reefs_summary_wide <span class="ot">&lt;-</span> reefs_summary <span class="sc">|&gt;</span> </span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>era,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from=</span>n)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>reefs_summary_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  Cenozoic Mesozoic Paleozoic PreCambrian
+     &lt;int&gt;    &lt;int&gt;     &lt;int&gt;       &lt;int&gt;
+1      970     1338      2027          28</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># return to long-form</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>reefs_summary_long <span class="ot">&lt;-</span> reefs_summary_wide <span class="sc">|&gt;</span> </span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="at">names_to=</span><span class="st">"era"</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_to=</span><span class="st">"count"</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>reefs_summary_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 2
+  era         count
+  &lt;chr&gt;       &lt;int&gt;
+1 Cenozoic      970
+2 Mesozoic     1338
+3 Paleozoic    2027
+4 PreCambrian    28</code></pre>
+</div>
+</div>
+<p>You can also create tables with all (or just the existing) combinations of variables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># first, we'll make a little summary table to work with</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 131 × 4
+   era      system    biota_main                      n
+   &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;                       &lt;int&gt;
+ 1 Cenozoic Neogene   Algae                          64
+ 2 Cenozoic Neogene   Bryozoans                      23
+ 3 Cenozoic Neogene   Corals                        496
+ 4 Cenozoic Neogene   Foraminifera                   15
+ 5 Cenozoic Neogene   Microbes                        6
+ 6 Cenozoic Neogene   Non-rudist bivalves            11
+ 7 Cenozoic Neogene   Serpulids, worms, vermetids     4
+ 8 Cenozoic Neogene   &lt;NA&gt;                           52
+ 9 Cenozoic Paleogene Algae                          38
+10 Cenozoic Paleogene Bryozoans                      16
+# ℹ 121 more rows</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># let's pull out the existing combinations of system and biota_main</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">expand</span>(<span class="fu">nesting</span>(system,biota_main))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 131 × 2
+   system        biota_main                 
+   &lt;chr&gt;         &lt;chr&gt;                      
+ 1 Cambrian      Archaeocyaths              
+ 2 Cambrian      Microbes                   
+ 3 Cambrian      Serpulids, worms, vermetids
+ 4 Cambrian      Siliceous sponges          
+ 5 Cambrian      &lt;NA&gt;                       
+ 6 Carboniferous Algae                      
+ 7 Carboniferous Brachiopods                
+ 8 Carboniferous Bryozoans                  
+ 9 Carboniferous Calcisponges               
+10 Carboniferous Corals                     
+# ℹ 121 more rows</code></pre>
+</div>
+</div>
+<p>Alternatively, you may wish to fill in the gaps, for instance assigning 0 to a biota when it’s absent. You can use <code>complete()</code> to do that. Note that <code>nesting()</code> retains the relevant combinations of era and system.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">complete</span>(<span class="fu">nesting</span>(era,system),biota_main,<span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 289 × 4
+   era      system  biota_main           n
+   &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt;            &lt;int&gt;
+ 1 Cenozoic Neogene Algae               64
+ 2 Cenozoic Neogene Archaeocyaths        0
+ 3 Cenozoic Neogene Brachiopods          0
+ 4 Cenozoic Neogene Bryozoans           23
+ 5 Cenozoic Neogene Calcisponges         0
+ 6 Cenozoic Neogene Corals             496
+ 7 Cenozoic Neogene Echinoderms          0
+ 8 Cenozoic Neogene Foraminifera        15
+ 9 Cenozoic Neogene Keratose Sponges     0
+10 Cenozoic Neogene Microbes             6
+# ℹ 279 more rows</code></pre>
+</div>
+</div>
+<p>Finally, you can handle missing values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if you wish to drop them</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">drop_na</span>(biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 119 × 4
+   era      system    biota_main                      n
+   &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;                       &lt;int&gt;
+ 1 Cenozoic Neogene   Algae                          64
+ 2 Cenozoic Neogene   Bryozoans                      23
+ 3 Cenozoic Neogene   Corals                        496
+ 4 Cenozoic Neogene   Foraminifera                   15
+ 5 Cenozoic Neogene   Microbes                        6
+ 6 Cenozoic Neogene   Non-rudist bivalves            11
+ 7 Cenozoic Neogene   Serpulids, worms, vermetids     4
+ 8 Cenozoic Paleogene Algae                          38
+ 9 Cenozoic Paleogene Bryozoans                      16
+10 Cenozoic Paleogene Calcisponges                    1
+# ℹ 109 more rows</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if you wish to replace them</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">replace_na</span>(<span class="fu">list</span>(<span class="at">biota_main =</span> <span class="st">"Unknown"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 131 × 4
+   era      system    biota_main                      n
+   &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;                       &lt;int&gt;
+ 1 Cenozoic Neogene   Algae                          64
+ 2 Cenozoic Neogene   Bryozoans                      23
+ 3 Cenozoic Neogene   Corals                        496
+ 4 Cenozoic Neogene   Foraminifera                   15
+ 5 Cenozoic Neogene   Microbes                        6
+ 6 Cenozoic Neogene   Non-rudist bivalves            11
+ 7 Cenozoic Neogene   Serpulids, worms, vermetids     4
+ 8 Cenozoic Neogene   Unknown                        52
+ 9 Cenozoic Paleogene Algae                          38
+10 Cenozoic Paleogene Bryozoans                      16
+# ℹ 121 more rows</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Continuing with the <code>iris</code> dataset, make a wide format version with a column for each species and the petal lengths as values.</p>
+<p><em>Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pivot</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>iris_wide <span class="ot">&lt;-</span> iris_working <span class="sc">|&gt;</span> </span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Species, Petal.Length) <span class="sc">|&gt;</span> <span class="co"># selecting just the relevant columns</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Species) <span class="sc">|&gt;</span> </span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span> <span class="co"># adding ID numbers within species </span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>Species, <span class="co">#pivoting to wide format, new column names</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from=</span>Petal.Length) <span class="co"># values to fill them</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a><span class="co"># take a look</span></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>iris_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 50 × 4
+      id setosa versicolor virginica
+   &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+ 1     1    1.4        4.7       6  
+ 2     2    1.4        4.5       5.1
+ 3     3    1.3        4.9       5.9
+ 4     4    1.5        4         5.6
+ 5     5    1.4        4.6       5.8
+ 6     6    1.7        4.5       6.6
+ 7     7    1.4        4.7       4.5
+ 8     8    1.5        3.3       6.3
+ 9     9    1.4        4.6       5.8
+10    10    1.5        3.9       6.1
+# ℹ 40 more rows</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="teaser-visualising-data-with-ggplot2" class="level2">
 <h2 data-anchor-id="teaser-visualising-data-with-ggplot2">Teaser: Visualising data with <code>ggplot2</code></h2>
-<p>The tidyverse contains the <code>ggplot2</code> package for making beautiful custom plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see <em>Plotting in R with ggplot2</em>).</p>
-<p>Let’s plot XXXX.</p>
-<p>Exercise 3</p>
+<p>The tidyverse contains the <code>ggplot2</code> package for making beautiful customisable plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see <em>Plotting in R with ggplot2</em>).</p>
+<p>Let’s plot the number of reefs per system.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prepping levels</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>reefs_working<span class="sc">$</span>system <span class="ot">&lt;-</span> <span class="fu">factor</span>(reefs_working<span class="sc">$</span>system, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Proterozoic"</span>,<span class="st">"Cryogenian"</span>,<span class="st">"Ediacaran"</span>,<span class="st">"Cambrian"</span>,<span class="st">"Ordovician"</span>,<span class="st">"Silurian"</span>,<span class="st">"Silurian-Devonian"</span>,<span class="st">"Devonian"</span>,<span class="st">"Carboniferous"</span>,<span class="st">"Carboniferous-Permian"</span>,<span class="st">"Permian"</span>,<span class="st">"Triassic"</span>,<span class="st">"Jurassic"</span>,<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>,<span class="st">"Neogene"</span>,<span class="st">"Quaternary"</span>))</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co"># plotting</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(reefs_working,<span class="fu">aes</span>(<span class="at">y=</span>system))<span class="sc">+</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()<span class="sc">+</span> <span class="co"># calculates summaries</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Reefs over time"</span>) <span class="sc">+</span></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/barplot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># another way to plot (by counts in descending order)  </span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(system) <span class="sc">|&gt;</span> </span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span>  <span class="co"># tallying up the values</span></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">reorder</span>(system, <span class="sc">-</span>n), <span class="at">x =</span> n))<span class="sc">+</span> <span class="co"># now plotting the output</span></span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>()<span class="sc">+</span> <span class="co"># note that this pulls directly from the data frame</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="at">title =</span> <span class="st">"Reefs over time"</span>) <span class="sc">+</span></span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/barplot-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We’ll introduce just one more type of plot here, which will set you up for the exercise. Let’s look at how many reefs have coral as the main biota through time.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># tally coral presence per era and system</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>coral_prop_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(era,system) <span class="sc">|&gt;</span> </span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="co"># total count</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">n_coral =</span> <span class="fu">sum</span>(coral_reef <span class="sc">==</span> <span class="st">"yes"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># coral count</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">prop_coral =</span> n_coral<span class="sc">/</span>n) <span class="co"># proportion</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="co"># make a boxplot</span></span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(coral_prop_summary,<span class="fu">aes</span>(<span class="at">x=</span>era, <span class="at">y=</span>prop_coral,<span class="at">fill=</span>era,<span class="at">color=</span>era))<span class="sc">+</span></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="co"># this makes the boxplot</span></span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># to add jittered points</span></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Era"</span>, <span class="at">y =</span> <span class="st">"Proportion of reefs with coral as main biota"</span>) <span class="sc">+</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="co">#removes the legend</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/boxplot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Exercise 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Returning to the long-form <code>iris</code> dataset, plot petal length across the three species.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(iris_working, <span class="fu">aes</span>(<span class="at">x=</span>Species,<span class="at">y=</span>Petal.Length,<span class="at">fill=</span>Species,<span class="at">color=</span>Species))<span class="sc">+</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Petal length (cm)"</span>) <span class="sc">+</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/plotting-exercise-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="strings-and-factors" class="level2">
 <h2 data-anchor-id="strings-and-factors">Strings and factors</h2>
@@ -850,7 +1144,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
  collate  C.UTF-8
  ctype    C.UTF-8
  tz       UTC
- date     2026-12-04
+ date     2026-12-09
  pandoc   3.7.0.2 @ /usr/bin/pandoc
  quarto   1.11.9 @ /usr/local/bin/quarto
 
@@ -921,7 +1215,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
    mime            0.13     2025-03-17 [1] RSPM
    modelr          0.1.11   2023-03-22 [1] RSPM
    nlme            3.1-171  2026-09-01 [2] CRAN (R 4.6.2)
-   openssl         2.6.0    2026-11-17 [1] RSPM
+   openssl         3.0.0    2026-12-07 [1] RSPM
    otel            0.3.0    2026-11-07 [1] RSPM
    palaeoverse     1.5.0    2026-06-11 [1] RSPM
    pbapply         1.7-5    2026-09-01 [1] RSPM
@@ -948,7 +1242,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
    rstudioapi      0.19.0   2026-06-11 [1] RSPM
    rvest           1.0.5    2025-08-29 [1] RSPM
    s2              1.1.13   2026-09-28 [1] RSPM
-   S7              1.0.0    2026-11-19 [1] RSPM
+   S7              1.0.1    2026-12-04 [1] RSPM
    sass            0.5.0    2026-11-20 [1] RSPM
    scales          1.4.0    2025-04-24 [1] RSPM
    selectr         0.8-1    2026-11-26 [1] RSPM
