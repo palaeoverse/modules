@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Etienne Bacher">
-<meta name="dcterms.date" content="2026-08-10">
+<meta name="dcterms.date" content="2026-12-10">
+<meta name="description" content="Build an R package: why and how.">
 
 <title>Package development</title>
 <style>
@@ -75,17 +76,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../_brand/logos/favicon.png" rel="icon" type="image/png">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-e5bcdb3a787ab268c756645007037576.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7bedbd96ab1891dc478082ef8f0195f3.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-e5bcdb3a787ab268c756645007037576.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-910b0c9c99883b2e35c5c024ee8da49f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-3d982f6e69c0adbd4c9e5267b9a48e05.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-d3fd0f4e0abb432a08b185359d6e380c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-3d982f6e69c0adbd4c9e5267b9a48e05.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-ea904f9840ec2d9e0d861b187412122d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-1229cc57356c2037a009ab1d5503f385.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-ea904f9840ec2d9e0d861b187412122d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -117,15 +119,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Palaeoverse">
 <meta property="og:description" content="A community-driven initiative advancing open science in palaeontology through shared tools, training, and resources.">
-<meta property="og:image" content="https://palaeoverse.github.io/modules/pr-preview/pr-9/training/modules/package_building/R_logo.png">
+<meta property="og:image" content="https://palaeoverse.github.io/modules/pr-preview/pr-9/_brand/logos/logo-opengraph.png">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
@@ -133,8 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../../../_brand/logos/logo-text.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -202,6 +205,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../../../training/lecture-series">
  <span class="dropdown-text">Lecture series</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../../training/mentorship-scheme">
+ <span class="dropdown-text">Mentorship Scheme</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -212,6 +219,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../../../events"> 
 <span class="menu-text">Events</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-contribute" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Contribute</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-contribute">    
+        <li>
+    <a class="dropdown-item" href="../../../contribute/general-guide">
+ <span class="dropdown-text">Contribute to Palaeoverse</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../contribute/detailed-tutorial">
+ <span class="dropdown-text">Contribute to our packages</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/palaeoverse" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -241,71 +263,77 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../training/modules/package_building/index.html">Package development</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../training/modules/package_building/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Package development</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Package development">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../training/modules/package_building/create.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Create</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../training/modules/package_building/test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Test</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../training/modules/package_building/develop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Develop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../training/modules/package_building/share.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Share</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../training/modules/package_building/ci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Continuous integration</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#should-you-create-a-package" id="toc-should-you-create-a-package" class="nav-link active" data-scroll-target="#should-you-create-a-package">Should you create a package?</a>
-  <ul class="collapse">
-  <li><a href="#pros" id="toc-pros" class="nav-link" data-scroll-target="#pros">Pros</a></li>
-  <li><a href="#cons" id="toc-cons" class="nav-link" data-scroll-target="#cons">Cons</a></li>
-  </ul></li>
-  <li><a href="#the-many-aspects-of-package-development" id="toc-the-many-aspects-of-package-development" class="nav-link" data-scroll-target="#the-many-aspects-of-package-development">The many aspects of package development</a></li>
-  <li><a href="#create-a-package" id="toc-create-a-package" class="nav-link" data-scroll-target="#create-a-package">Create a package</a>
-  <ul class="collapse">
-  <li><a href="#structure-of-a-package" id="toc-structure-of-a-package" class="nav-link" data-scroll-target="#structure-of-a-package">Structure of a package</a></li>
-  <li><a href="#practical-example" id="toc-practical-example" class="nav-link" data-scroll-target="#practical-example">Practical example</a></li>
-  <li><a href="#requirements" id="toc-requirements" class="nav-link" data-scroll-target="#requirements">Requirements</a></li>
-  <li><a href="#create-the-package" id="toc-create-the-package" class="nav-link" data-scroll-target="#create-the-package">Create the package</a></li>
-  <li><a href="#how-is-it-organized" id="toc-how-is-it-organized" class="nav-link" data-scroll-target="#how-is-it-organized">How is it organized?</a></li>
-  <li><a href="#add-our-functions" id="toc-add-our-functions" class="nav-link" data-scroll-target="#add-our-functions">Add our functions</a></li>
-  <li><a href="#add-our-functions-1" id="toc-add-our-functions-1" class="nav-link" data-scroll-target="#add-our-functions-1">Add our functions</a></li>
-  </ul></li>
-  <li><a href="#document-a-package" id="toc-document-a-package" class="nav-link" data-scroll-target="#document-a-package">Document a package</a>
-  <ul class="collapse">
-  <li><a href="#document-a-function" id="toc-document-a-function" class="nav-link" data-scroll-target="#document-a-function">Document a function</a></li>
-  </ul></li>
-  <li><a href="#test-a-package" id="toc-test-a-package" class="nav-link" data-scroll-target="#test-a-package">Test a package</a>
-  <ul class="collapse">
-  <li><a href="#test-a-function" id="toc-test-a-function" class="nav-link" data-scroll-target="#test-a-function">Test a function</a></li>
-  <li><a href="#structure-of-a-test" id="toc-structure-of-a-test" class="nav-link" data-scroll-target="#structure-of-a-test">Structure of a test</a></li>
-  <li><a href="#skip-some-tests" id="toc-skip-some-tests" class="nav-link" data-scroll-target="#skip-some-tests">Skip some tests</a></li>
-  <li><a href="#run-the-tests" id="toc-run-the-tests" class="nav-link" data-scroll-target="#run-the-tests">Run the tests</a></li>
-  <li><a href="#do-you-have-enough-tests" id="toc-do-you-have-enough-tests" class="nav-link" data-scroll-target="#do-you-have-enough-tests">Do you have enough tests?</a></li>
-  <li><a href="#check-a-package" id="toc-check-a-package" class="nav-link" data-scroll-target="#check-a-package">Check a package</a></li>
-  </ul></li>
-  <li><a href="#develop-a-package" id="toc-develop-a-package" class="nav-link" data-scroll-target="#develop-a-package">Develop a package</a>
-  <ul class="collapse">
-  <li><a href="#namespace" id="toc-namespace" class="nav-link" data-scroll-target="#namespace">Namespace</a></li>
-  <li><a href="#dependencies" id="toc-dependencies" class="nav-link" data-scroll-target="#dependencies">Dependencies</a></li>
-  </ul></li>
-  <li><a href="#share-a-package" id="toc-share-a-package" class="nav-link" data-scroll-target="#share-a-package">Share a package</a>
-  <ul class="collapse">
-  <li><a href="#github" id="toc-github" class="nav-link" data-scroll-target="#github">Github</a></li>
-  <li><a href="#cran" id="toc-cran" class="nav-link" data-scroll-target="#cran">CRAN</a></li>
-  <li><a href="#website" id="toc-website" class="nav-link" data-scroll-target="#website">Website</a>
-  <ul class="collapse">
-  <li><a href="#local-website" id="toc-local-website" class="nav-link" data-scroll-target="#local-website">Local website</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#advanced" id="toc-advanced" class="nav-link" data-scroll-target="#advanced">Advanced</a>
-  <ul class="collapse">
-  <li><a href="#github-actions" id="toc-github-actions" class="nav-link" data-scroll-target="#github-actions">Github actions</a></li>
-  <li><a href="#list-of-things-to-be-careful" id="toc-list-of-things-to-be-careful" class="nav-link" data-scroll-target="#list-of-things-to-be-careful">List of things to be careful</a></li>
-  </ul></li>
-  </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/palaeoverse/palaeoverse.github.io/edit/main/training/modules/package_building/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -316,6 +344,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
   </div>
 
+<div>
+  <div class="description">
+    Build an R package: why and how.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -330,7 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 10, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -342,528 +375,195 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="should-you-create-a-package" class="level1">
-<h1>Should you create a package?</h1>
-<section id="pros" class="level2">
-<h2 data-anchor-id="pros">Pros</h2>
+<div id="source-link" class="toc-actions"><ul><li><a href="https://github.com/palaeoverse/modules/edit/module-package-building/package_building/index.qmd" class="toc-action" target="_blank"><i class="bi bi-github"></i>Edit this page</a></li></ul></div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("TOC")?.appendChild(document.getElementById("source-link"));
+  });
+</script>
+<div class="callout callout-style-simple callout-none no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">None</span>Learning Objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this module, you will:</p>
 <ul>
-<li><p>You want to implement some statistical methods in R</p></li>
-<li><p>You want to share some data or functions that you think are useful</p></li>
+<li>Be able to convert standalone R functions to an R package</li>
+<li>Know how to document, test, and share your package</li>
+<li>Know how to set up continuous integration workflows to regularly test your package</li>
 </ul>
-</section>
-<section id="cons" class="level2">
-<h2 data-anchor-id="cons">Cons</h2>
-<ul>
-<li><p>Takes some time</p></li>
-<li><p>The statistical method may already be implemented (~ <em>24,000</em> packages on CRAN)</p></li>
-</ul>
-</section>
-</section>
-<section id="the-many-aspects-of-package-development" class="level1">
-<h1>The many aspects of package development</h1>
-<p>Developing an R package covers many aspects. There is an entire book on the topic (available for free <a href="https://r-pkgs.org/">here</a>).</p>
-<p>This module will cover three parts:</p>
+</div>
+</div>
+<p>An R package is a way to convert a collection of functions into a well-organised, documented, and ideally well-tested piece of software that other people can easily install and use. A lot of the work goes into the creation of functions (for which we have <a href="https://palaeoverse.org/modules/pr-preview/pr-3/training/modules-dev/writing_functions/index.html">a module</a>!).</p>
+<p>This module will show you the multiple steps of R package development, from having a single standalone function, to creating, documenting, testing, and sharing a package.</p>
+<p>It is easy to expand on many of these aspects, and we will cover the most important ones, but entire books are written on package development (and on software development in general). Therefore, we will purposely skip or not explore in depth some aspects of package development. This module is inspired by the <a href="https://r-pkgs.org/">“R Packages” book</a>, and we recommend exploring this book more if you want to dig deeper on the topic on general, or on specific aspects only.</p>
+<p>This module is divided in five parts:</p>
 <ol type="1">
-<li><p><strong>Create a package</strong>: implement, document, export, and test functions</p></li>
-<li><p><strong>Share a package</strong>: put your package on Github, CRAN, make a website</p></li>
-<li><p><strong>Maintain a package</strong>: fix bugs, use Continuous Integration (CI)</p></li>
+<li><p><a href="../../../training/modules/package_building/create.html"><strong>Create a package</strong></a>: how to create the minimal structure of an R package</p></li>
+<li><p><a href="../../../training/modules/package_building/test.html"><strong>Test a package</strong></a>: how to build a test suite.</p></li>
+<li><p><a href="../../../training/modules/package_building/develop.html"><strong>Develop a package</strong></a>: some good practices and considerations to keep in mind when developing an R package</p></li>
+<li><p><a href="../../../training/modules/package_building/share.html"><strong>Share a package</strong></a>: how to make your package installable by anyone</p></li>
+<li><p><a href="../../../training/modules/package_building/ci.html"><strong>Use continuous integration</strong></a>: how to use GitHub or other platforms to check your package on every change</p></li>
 </ol>
-</section>
-<section id="create-a-package" class="level1">
-<h1>Create a package</h1>
-<section id="structure-of-a-package" class="level2">
-<h2 data-anchor-id="structure-of-a-package">Structure of a package</h2>
-<p>At a minimum, a package <strong>must have</strong> two folders:</p>
-<ul>
-<li><p><code>R</code>: contains all the <code>.R</code> files where we will write our functions</p></li>
-<li><p><code>man</code>: short for “manual”. This will contain all the documentation that is accessible with <code>?</code> in R (for example <code>?factor</code>)</p></li>
-</ul>
-<p>It is recommended to have the following folders:</p>
-<ul>
-<li><p><code>tests</code>: contains all the tests for your package</p></li>
-<li><p><code>vignettes</code>: additional documentation that contains more extensive examples and tutorials for your package.</p></li>
-</ul>
-</section>
-<section id="practical-example" class="level2">
-<h2 data-anchor-id="practical-example">Practical example</h2>
-<p>The easiest way to learn how to make a package is to actually make one.</p>
-<p>Let’s say we want to create a package containing two functions.</p>
-<ol type="1">
-<li>A function to compute the logarithm that returns <code>NULL</code> if the input is not numeric:</li>
-</ol>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>safe_log <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.numeric</span>(x)) {</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">log</span>(x)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">warning</span>(<span class="st">"Can't compute the logarithm of a non-numeric input."</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cn">NULL</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="st">"a"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error in `log()`:
-! non-numeric argument to mathematical function</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">safe_log</span>(<span class="st">"a"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in safe_log("a"): Can't compute the logarithm of a non-numeric input.</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
-</div>
-</div>
-<ol start="2" type="1">
-<li>A function to count the number of unique elements in a vector:</li>
-</ol>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n_unique <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">unique</span>(x))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">n_unique</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 10</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_unique</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
-</div>
-</div>
-</section>
-<section id="requirements" class="level2">
-<h2 data-anchor-id="requirements">Requirements</h2>
-<p>Our three best friends for this job:</p>
+<p>Before we start, we recommend installing these three packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"devtools"</span>, <span class="st">"testthat"</span>, <span class="st">"usethis"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="columns center">
 <div class="column" style="width:33%;">
-<p><img src="devtools.svg" height="150"> <br> <code>devtools</code></p>
+<p><img src="img/devtools.svg" height="150"></p>
 </div><div class="column" style="width:33%;">
-<p><img src="usethis.png" height="150"> <br> <code>usethis</code></p>
+<p><img src="img/usethis.png" height="150"></p>
 </div><div class="column" style="width:33%;">
-<p><img src="testthat.png" height="150"> <br> <code>testthat</code></p>
+<p><img src="img/testthat.png" height="150"></p>
 </div>
 </div>
-<p><br></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if not already installed</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"devtools"</span>, <span class="st">"usethis"</span>, <span class="st">"testthat"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="create-the-package" class="level2">
-<h2 data-anchor-id="create-the-package">Create the package</h2>
-<p>Create a package called “my.pkg”:</p>
-<ul>
-<li>either with <code>devtools</code></li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">create</span>(<span class="st">"&lt;path&gt;/my.pkg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>or with RStudio: File &gt; New Project &gt; New Directory &gt; R Package &gt; Name it and choose its location</li>
-</ul>
-</section>
-<section id="how-is-it-organized" class="level2">
-<h2 data-anchor-id="how-is-it-organized">How is it organized?</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>.</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>├── DESCRIPTION</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>├── my.pkg.Rproj</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>├── NAMESPACE</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>├── R</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>│   └── hello.R</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>└── man</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    └── hello.Rd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We see the two mandatory folders: <code>R</code> and <code>man</code>.</p>
-<p>The <code>DESCRIPTION</code> file contains all the important information about our package:</p>
-<ul>
-<li>who built it?</li>
-<li>when?</li>
-<li>what is the goal of the package?</li>
-<li>what are its dependencies?</li>
-<li>what is its license?</li>
-<li>…</li>
-</ul>
-<p>The <code>NAMESPACE</code> file contains all the information about the functions that are imported and exported by our package.</p>
-</section>
-<section id="add-our-functions" class="level2">
-<h2 data-anchor-id="add-our-functions">Add our functions</h2>
-<ol type="1">
-<li><p>Remove <code>R/hello.R</code> and <code>man/hello.Rd</code></p></li>
-<li><p>Create two files in the folder <code>R</code>: <code>n_unique.R</code> and <code>safe_log.R</code>.</p></li>
-<li><p>Paste the functions we created in each of these files.</p></li>
-</ol>
-</section>
-<section id="add-our-functions-1" class="level2">
-<h2 data-anchor-id="add-our-functions-1">Add our functions</h2>
-<p>Run <code>devtools::load_all()</code> in the console.</p>
-<p>You should now be able to run our functions in the console!</p>
-<p>Next steps: <strong>documenting</strong> and <strong>testing</strong> our functions.</p>
-</section>
-</section>
-<section id="document-a-package" class="level1">
-<h1>Document a package</h1>
-<section id="document-a-function" class="level2">
-<h2 data-anchor-id="document-a-function">Document a function</h2>
-<p>The documentation of a function is done in the <code>.R</code> file: it will then automatically be converted to an <code>.Rd</code> file placed in the <code>man</code> folder.</p>
-<p>There is <em>no need</em> to create an <code>.Rd</code> file yourself!</p>
-<p>Writing the documentation is similar to writing comments, but you need to use <code>#'</code> (with an apostrophe) instead of <code>#</code>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>To automatically generate the documentation structure for a function, put your cursor inside the function, and press:</p>
-<p>Ctrl + Alt + Shift + R</p>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Title</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">#' @param x </span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#' @return</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#' @examples</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>n_unique <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">length</span>(<span class="fu">unique</span>(x))</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>@param</code> is the description of the expected input (there can be several <code>@param</code> tags).</p>
-<p><code>@return</code> is the description of what this function returns.</p>
-<p><code>@export</code> indicates whether this function should be exported, i.e be available to the user of this package.</p>
-<p><code>@examples</code> gives some examples that show how the function works.</p>
-<p>Let’s now run <code>devtools::document()</code> to create the <code>.Rd</code> file.</p>
-<p>You should have this message:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Skipping NAMESPACE</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>✖ It already exists and was not generated by roxygen2. </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Let’s delete the file <code>NAMESPACE</code> and re-run <code>devtools::document()</code>.</p>
-<p>You should then be able to access the documentation of our function with <code>?n_unique</code>.</p>
-<div style="text-align: center;">
-<p>TODO: update picture <!-- <img src="help.png" height=500> --></p>
-</div>
-<p>We have the minimal documentation but you can make it much bigger:</p>
-<ul>
-<li><p>You can write a longer description below the title;</p></li>
-<li><p>You can write long explanations about a statistical method or other things with the tag <code>@details</code> after the parameters.</p></li>
-<li><p>and <a href="https://roxygen2.r-lib.org/articles/rd.html">much more…</a></p></li>
-</ul>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The help page is the first thing users will check to learn about your functions.</p>
-<p>Give details and <em>examples</em>!</p>
-</div>
-</div>
-</section>
-</section>
-<section id="test-a-package" class="level1">
-<h1>Test a package</h1>
-<section id="test-a-function" class="level2">
-<h2 data-anchor-id="test-a-function">Test a function</h2>
-<p>Testing a package is <strong>crucial</strong>.</p>
-<p>Having tests reassures:</p>
-<ul>
-<li><p>the user: it shows that you (the developer) have checked that your function produces the correct results, at least in basic cases.</p></li>
-<li><p>yourself: it ensures you can add functionalities to your package or fix bugs without breaking your existing code.</p></li>
-</ul>
-<p>Testing is made much easier by the package <code>testthat</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
-<p>To start using this package, run:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_testthat</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>✔ Setting active project to <span class="st">'/home/etienne/Bureau/Git/misc/my.pkg'</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>✔ Adding <span class="st">'testthat'</span> to Suggests field <span class="cf">in</span> DESCRIPTION</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>✔ Setting Config<span class="sc">/</span>testthat<span class="sc">/</span>edition field <span class="cf">in</span> DESCRIPTION to <span class="st">'3'</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>✔ Creating <span class="st">'tests/testthat/'</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>✔ Writing <span class="st">'tests/testthat.R'</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>• Call <span class="st">`</span><span class="at">use_test()</span><span class="st">`</span> to initialize a basic test file and open it <span class="cf">for</span> editing.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This created a folder called <code>tests</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>tests</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>├── testthat</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>└── testthat.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We can now add tests files in <code>tests/testthat</code>.</p>
-<p>Go back to the file <code>n_unique.R</code> and run <code>usethis::use_test()</code>. This will create a file <code>test-n_unique.R</code> containing an example of test.</p>
-</section>
-<section id="structure-of-a-test" class="level2">
-<h2 data-anchor-id="structure-of-a-test">Structure of a test</h2>
-<p>Two main things:</p>
-<ul>
-<li><p><code>test_that()</code>: contains the title of the test and the code for the test</p></li>
-<li><p><code>expect_*()</code>: the expectations you have for the test.</p></li>
-</ul>
-<p>Example:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"n_unique works with all types of vector"</span>, {</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">n_unique</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>)), <span class="co"># the function we want to test</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">3</span>                           <span class="co"># our expectation</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">n_unique</span>(<span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>)),</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">3</span></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Try to make sure your function covers corner cases!</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"n_unique works with missing values"</span>, {</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">n_unique</span>(<span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">1</span>)), <span class="dv">2</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"n_unique works with empty vectors"</span>, {</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">n_unique</span>(<span class="fu">c</span>()), <span class="dv">0</span>)</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>There are many helper functions for your expectations:</p>
-<ul>
-<li><code>expect_length()</code></li>
-<li><code>expect_type()</code></li>
-<li><code>expect_named()</code></li>
-<li><code>expect_warning()</code></li>
-<li><code>expect_error()</code></li>
-<li>and <a href="https://testthat.r-lib.org/reference/index.html">more…</a></li>
-</ul>
-</section>
-<section id="skip-some-tests" class="level2">
-<h2 data-anchor-id="skip-some-tests">Skip some tests</h2>
-<p>Some tests shouldn’t be run all the time:</p>
-<ul>
-<li>they might depend on another package, so use <code>skip_if_not_installed()</code></li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"n_unique works with dataframes"</span>, {</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">skip_if_not_installed</span>(<span class="st">"dplyr"</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">&lt;-</span> dplyr<span class="sc">::</span>band_members</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">n_unique</span>(data<span class="sc">$</span>band, <span class="dv">2</span>))</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>they might require an Internet connection (e.g if you’re building a package wrapping an API), so use <code>skip_if_offline()</code></li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">"n_unique works"</span>, {</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">skip_if_offline</span>()</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">expect_equal</span>(<span class="fu">n_unique</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="dv">2</span>))</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="run-the-tests" class="level2">
-<h2 data-anchor-id="run-the-tests">Run the tests</h2>
-<p>Two options:</p>
-<ul>
-<li><code>devtools::test()</code></li>
-<li>Pane “Build” (next to “Environment”, “History”, etc.) &gt; button “Test”</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ℹ Testing my.pkg</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>✔ <span class="sc">|</span> F W S  OK <span class="sc">|</span> Context</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>✔ <span class="sc">|</span>         <span class="dv">4</span> <span class="sc">|</span> n_unique                                                                        </span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>══ Results ═════════════════════════════════════════════════════════════════════════════════════</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>Duration<span class="sc">:</span> <span class="fl">0.2</span> s</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>[ FAIL <span class="dv">0</span> <span class="sc">|</span> WARN <span class="dv">0</span> <span class="sc">|</span> SKIP <span class="dv">0</span> <span class="sc">|</span> PASS <span class="dv">4</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="do-you-have-enough-tests" class="level2">
-<h2 data-anchor-id="do-you-have-enough-tests">Do you have enough tests?</h2>
-<p>We now have some tests in our package, but do they cover all function arguments? All possible use cases?</p>
-<p>This is hard to know because users will always find new <del>annoying</del> interesting bugs.</p>
-<p>We can use the package <code>covr</code> to see how much of our package is covered by tests:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>covr<span class="sc">::</span><span class="fu">report</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="check-a-package" class="level2">
-<h2 data-anchor-id="check-a-package">Check a package</h2>
-<p>We have seen how to run tests, but we can now perform a more thorough check with <code>devtools::check()</code> (or the button “Check” in the “Build” pane).</p>
-<p>This will check that:</p>
-<ul>
-<li><p>you use all of your dependencies</p></li>
-<li><p>all of your examples can run</p></li>
-<li><p>all your tests pass</p></li>
-<li><p>and much more</p></li>
-</ul>
-</section>
-</section>
-<section id="develop-a-package" class="level1">
-<h1>Develop a package</h1>
-<p>We now know the basics of a package: how to create one, document it, and test it.</p>
-<p>But creating a package is not only that. There are plenty of choices to make, such as:</p>
-<ul>
-<li><p>how should I name my functions?</p></li>
-<li><p>what dependencies should my package have?</p></li>
-</ul>
-<section id="namespace" class="level2">
-<h2 data-anchor-id="namespace">Namespace</h2>
-<p>The <code>NAMESPACE</code> file contains the list of functions that your package exports.</p>
-<p>When someone loads your package with <code>library(my.pkg)</code>, all exported functions will be imported in the environment.</p>
-<p>In the (very likely) event where this person uses several packages, there can be a <strong>namespace conflict</strong> if two packages (or more) provide two functions with the same name.</p>
-<p>It is also possible that some of your functions have the same name as functions included by default in R.</p>
-<p>For example, <code>dplyr</code> overwrites several functions:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="do">## Attaching package: ‘dplyr’</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="do">## The following object are masked from ‘package:stats’:</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="do">##  </span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="do">##  filter, lag</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="do">##</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="do">## The following objects are masked from ‘package:base’:</span></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="do">##   </span></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="do">##  intersect, setdiff, setequal, union</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>While the user has some means to fix such conflicts (e.g see the package <a href="https://conflicted.r-lib.org/"><code>conflicted</code></a>), you should do your maximum to avoid them.</p>
-<p>In particular, be very careful that your functions don’t have the same names as other functions in popular packages (e.g <code>data.table</code>, <code>tidyverse</code> packages, etc.).</p>
-<p><strong>Advanced:</strong> S3 methods.</p>
-<p>Have you ever wondered how <code>summary()</code> worked with so many outputs? Or <code>print()</code>? Or <code>plot()</code>?</p>
-<p><code>summary()</code> is an <em>S3 method</em> that gets <em>dispatched</em> according to the class of its input.</p>
-<p><strong>EXPLAIN MORE ON S3 METHODS?</strong></p>
-</section>
-<section id="dependencies" class="level2">
-<h2 data-anchor-id="dependencies">Dependencies</h2>
-<div style="text-align: center;">
-<p><img src="dependencies.png" height="600"></p>
-</div>
-<p>When you develop your package, you can import other packages, either because they provide essential features or simply because they make the development easier.</p>
-<p>However, these dependencies have a <strong>cost</strong>:</p>
-<ul>
-<li><p>they make your package more fragile: changes in these dependencies also affect your package;</p></li>
-<li><p>they force users to have these dependencies [IS IT REALLY A COST?]</p></li>
-</ul>
-<p>Therefore, you have to find the right balance:</p>
-<ul>
-<li><p>dependencies are not a bad thing <em>per se</em></p></li>
-<li><p>but they increase the maintenance burden and the risk of failure in the long run.</p></li>
-</ul>
-<p>This might seem abstract, so let’s take an example. Suppose that for one reason or another, your package uses the function <code>select_vars()</code> from the package <code>dplyr</code>.</p>
-<p>This function was removed in <code>dplyr</code> v. 1.1.0.</p>
-<p>This has implications for the user of your package:</p>
-<ul>
-<li><p>if their version of <code>dplyr</code> is &lt; 1.1.0, it still works fine;</p></li>
-<li><p>if their version of <code>dplyr</code> is &gt;= 1.1.0, then the function in your package that uses <code>select_vars()</code> will error.</p></li>
-</ul>
-<p>Having dependencies forces you to stay aware of changes in these dependencies and this increase the maintenance burden.</p>
-</section>
-</section>
-<section id="share-a-package" class="level1">
-<h1>Share a package</h1>
-<p>Having a package is cool but it’s much less useful if you keep it for you<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
-<p>There are two main, non-exclusive ways to share your package to the world:</p>
-<ul>
-<li>put it on Github</li>
-<li>put it on CRAN</li>
-</ul>
-<section id="github" class="level2">
-<h2 data-anchor-id="github">Github</h2>
-<p>Git and Github are useful tools for code sharing, which means they’re perfect to share an R package.</p>
-<p>This is <em>not</em> a Git tutorial, I’ll “just” show how to connect Git and Github to RStudio.</p>
-<p>If this is already done, skip the next two slides.</p>
-<ol type="1">
-<li><p>Download and install <a href="https://git-scm.com/">Git</a>.</p></li>
-<li><p>Connect Git and RStudio:</p>
-<ul>
-<li><p>in RStudio: Tools &gt; Global Options &gt; Git/SVN &gt; Git executable &gt; Browse &gt; Find your installation of Git</p></li>
-<li><p>it should probably be similar to mine: “C:/Users/etienne/AppData/Local/Programs/Git/bin”</p></li>
-</ul></li>
-<li><p>If necessary, create an account on <a href="github.com/">Github</a>.</p></li>
-<li><p>In RStudio, run <code>usethis::use_git_config(user.name = "&lt;YOUR NAME&gt;", user.email = "&lt;YOUR EMAIL&gt;")</code> <a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p></li>
-<li><p>Now you need a token that will be stored in RStudio so that Github knows that RStudio has the right to push code to your repositories. You can create one with <code>usethis::create_github_token()</code> (you can also change the expiration date).</p></li>
-<li><p>Generate the token and store it in RStudio with <code>gitcreds::gitcreds_set()</code>.</p></li>
-<li><p>Restart RStudio.</p></li>
-</ol>
-<p>Doesn’t work? More info at <a href="https://happygitwithr.com">Happy Git with R</a>.</p>
-</section>
-<section id="cran" class="level2">
-<h2 data-anchor-id="cran">CRAN</h2>
-<div style="text-align: center; font-size: 2.3rem">
-<p>CRAN <br> <br> Comprehensive R Archive Network <br> <br> Where packages are stored (around 20,000 packages currently).</p>
-</div>
-<p>Put a package on CRAN:</p>
-<ul>
-<li>Pros:
-<ul>
-<li>More visibility</li>
-<li>Package is tested before being uploaded</li>
-<li>Package is tested with new versions of R or with new versions of its dependencies</li>
-</ul></li>
-<li>Cons:
-<ul>
-<li>Delay to fix a bug in your package can be short (2 weeks)</li>
-</ul></li>
-</ul>
-<p>CRAN has strict rules in terms of formatting or testing, but that shouldn’t worry you:</p>
-<ul>
-<li><p>there are some collaborative todo lists before submitting to CRAN, such as <a href="https://github.com/ThinkR-open/prepare-for-cran">this one</a></p></li>
-<li><p>there are a lot of packages to make your life easier (<a href="https://cran.r-project.org/web/packages/urlchecker/index.html">urlchecker</a>, <a href="https://cran.r-project.org/web/packages/spelling/index.html">spelling</a>, etc.)</p></li>
-</ul>
-</section>
-<section id="website" class="level2">
-<h2 data-anchor-id="website">Website</h2>
-<p>We could stop here, but we can add something more: a website!</p>
-<p>And no, it won’t (or rather shouldn’t) take long.</p>
-<div class="columns center">
-<div class="column" style="width:50%;">
-<p>We’re going to use an amazing package to build a package website in a few minutes: <code>pkgdown</code></p>
-</div><div class="column" style="width:50%;">
-<p><img src="pkgdown.png" height="150" style="margin-left: 5rem"></p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if not already installed</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pkgdown"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="local-website" class="level3">
-<h3 data-anchor-id="local-website">Local website</h3>
-<p>Before putting the website online, we can already create locally with <code>pkgdown::build_site()</code>.</p>
-<p>This takes care of everything:</p>
-<ul>
-<li>converting documentation</li>
-<li>create links to the Github repository</li>
-<li>create pages for license, authors, etc.</li>
-</ul>
-<p>Once you have a website, you can include it in the <code>DESCRIPTION</code> file.</p>
-</section>
-</section>
-</section>
-<section id="advanced" class="level1">
-<h1>Advanced</h1>
-<section id="github-actions" class="level2">
-<h2 data-anchor-id="github-actions">Github actions</h2>
-</section>
-<section id="list-of-things-to-be-careful" class="level2">
-<h2 data-anchor-id="list-of-things-to-be-careful">List of things to be careful</h2>
-<ul>
-<li><p>Check the name of your package: check that there’s not already a package with the same name with <code>available::available()</code></p></li>
-<li><p>Check the name of your functions: avoid name conflicts with functions from very popular packages</p></li>
-<li><p>Reduce the number of dependencies</p></li>
-<li><p><strong>Test your package</strong></p>
-<ul>
-<li>explain that CRAN tests the package 1) when you upload a new version, 2) if there’s a new version from a dependency</li>
-<li>linked to the dependencies topic</li>
-</ul></li>
-<li><p>If you have a statistical package, get peer-reviewed with <a href="https://ropensci.org/stat-software-review/">rOpenSci Statistical Software Peer Review</a></p></li>
-</ul>
 
 
-</section>
-</section>
+<hr><br><details>
+<summary>Session info</summary>
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.6.2 (2026-10-29)
+ os       Ubuntu 26.04.1 LTS
+ system   x86_64, linux-gnu
+ ui       X11
+ language (EN)
+ collate  C.UTF-8
+ ctype    C.UTF-8
+ tz       UTC
+ date     2026-12-10
+ pandoc   3.7.0.2 @ /usr/bin/pandoc
+ quarto   1.11.9 @ /usr/local/bin/quarto
 
+─ Packages ───────────────────────────────────────────────────────────────────
+ ! package      * version date (UTC) lib source
+   askpass        1.2.1   2024-10-04 [1] RSPM
+   backports      1.5.1   2026-04-03 [1] RSPM
+   base64enc      0.1-6   2026-02-02 [1] RSPM
+   bit            4.6.0   2025-03-06 [1] RSPM
+   bit64          4.8.6   2026-09-01 [1] RSPM
+   brew           1.0-10  2023-12-16 [1] RSPM
+   brio           1.1.5   2024-04-24 [1] RSPM
+   bslib          0.12.0  2026-08-04 [1] RSPM
+   cachem         1.1.0   2024-05-16 [1] RSPM
+   callr          3.8.0   2026-06-05 [1] RSPM
+   checkmate      2.3.4   2026-02-03 [1] RSPM
+   cli            3.6.6   2026-04-09 [1] RSPM
+   clipr          0.8.1   2026-05-25 [1] RSPM
+   codetools      0.2-20  2024-03-31 [2] CRAN (R 4.6.2)
+   commonmark     2.0.0   2025-07-07 [1] RSPM
+   covr           4.1.0   2026-12-01 [1] RSPM
+ R cpp11          &lt;NA&gt;    &lt;NA&gt;       [?] &lt;NA&gt;
+   crayon         1.5.3   2024-06-20 [1] RSPM
+   credentials    2.0.3   2025-09-12 [1] RSPM
+   curl           8.2.0   2026-11-23 [1] RSPM
+   cyclocomp      1.1.2   2026-03-11 [1] RSPM
+   desc           1.4.3   2023-12-10 [1] RSPM
+   diffobj        0.3.10  2026-11-10 [1] RSPM
+   digest         0.6.39  2025-11-19 [1] RSPM
+   dplyr          1.2.1   2026-04-03 [1] RSPM
+   evaluate       1.0.5   2025-08-27 [1] RSPM
+   fastmap        1.2.0   2024-05-15 [1] RSPM
+   fontawesome    0.5.3   2024-11-16 [1] RSPM
+   fs             2.1.0   2026-04-18 [1] RSPM
+   generics       0.1.4   2025-05-09 [1] RSPM
+   gert           2.5.0   2026-10-14 [1] RSPM
+   gh             1.6.1   2026-07-20 [1] RSPM
+   gitcreds       0.1.2   2022-09-08 [1] RSPM
+   glue           1.8.1   2026-04-17 [1] RSPM
+   goodpractice   1.2.0   2026-08-31 [1] RSPM
+   here           1.0.2   2025-09-15 [1] RSPM
+   highr          0.12    2026-03-06 [1] RSPM
+   hms            1.1.4   2025-10-17 [1] RSPM
+   htmltools      0.5.9   2025-12-04 [1] RSPM
+   httr           1.4.9   2026-09-01 [1] RSPM
+   httr2          1.3.0   2026-07-13 [1] RSPM
+   hunspell       3.0.6   2025-03-22 [1] RSPM
+   igraph         2.3.4   2026-09-30 [1] RSPM
+   ini            0.3.1   2018-05-20 [1] RSPM
+   jquerylib      0.1.4   2021-04-26 [1] RSPM
+   jsonlite       2.0.0   2025-03-27 [1] RSPM
+   knitr          1.52    2026-09-06 [1] RSPM
+   lattice        0.23-1  2026-08-12 [2] CRAN (R 4.6.2)
+   lifecycle      1.0.5   2026-01-08 [1] RSPM
+   lintr          3.4.0   2026-07-16 [1] RSPM
+   magrittr       2.0.5   2026-04-04 [1] RSPM
+   Matrix         1.7-6   2026-07-25 [2] CRAN (R 4.6.2)
+   memoise        2.0.1   2021-11-26 [1] RSPM
+   mime           0.13    2025-03-17 [1] RSPM
+   openssl        3.0.0   2026-12-07 [1] RSPM
+   otel           0.3.0   2026-11-07 [1] RSPM
+   pak            0.11.2  2026-11-07 [1] RSPM (R 4.6.0)
+   pillar         1.11.1  2025-09-17 [1] RSPM
+   pkgbuild       1.4.8   2025-05-26 [1] RSPM
+   pkgcheck       0.3.4   2026-10-13 [1] RSPM
+   pkgconfig      2.0.3   2019-09-22 [1] RSPM
+   pkgload        1.5.3   2026-06-15 [1] RSPM
+   pkgstats       0.2.5   2026-10-11 [1] RSPM
+   praise         1.0.0   2015-08-11 [1] RSPM
+   prettyunits    1.2.0   2023-09-24 [1] RSPM
+   processx       3.10.0  2026-11-19 [1] RSPM
+ R progress       &lt;NA&gt;    &lt;NA&gt;       [?] &lt;NA&gt;
+   ps             1.9.3   2026-04-20 [1] RSPM
+   purrr          1.2.2   2026-04-10 [1] RSPM
+   R6             2.6.1   2025-02-15 [1] RSPM
+   rappdirs       0.3.4   2026-01-17 [1] RSPM
+   rcmdcheck      1.4.0   2021-09-27 [1] RSPM
+   Rcpp           1.1.2   2026-07-05 [1] RSPM
+   rdtools        0.1.0   2026-07-16 [1] RSPM
+   readr          2.2.0   2026-02-19 [1] RSPM
+   remotes        2.5.0   2024-03-17 [1] RSPM
+   rex            1.2.2   2026-03-28 [1] RSPM
+   rlang          1.3.0   2026-07-05 [1] RSPM
+   rmarkdown      2.32    2026-09-01 [1] RSPM
+   roxygen2       8.1.2   2026-12-01 [1] RSPM
+   rprojroot      2.1.1   2025-08-26 [1] RSPM
+   rstudioapi     0.19.0  2026-06-11 [1] RSPM
+   rvest          1.0.5   2025-08-29 [1] RSPM
+   sass           0.5.0   2026-11-20 [1] RSPM
+   selectr        0.8-1   2026-11-26 [1] RSPM
+   sessioninfo    1.2.4   2026-06-04 [1] RSPM
+   sloop          1.0.1   2019-02-17 [1] RSPM
+   spelling       2.3.2   2025-08-18 [1] RSPM
+   srr            1.1.0   2026-11-03 [1] RSPM
+   sys            3.4.3   2024-10-04 [1] RSPM
+   testthat       3.3.2   2026-01-11 [1] RSPM
+   tibble         3.3.1   2026-01-11 [1] RSPM
+   tidyselect     1.2.1   2024-03-11 [1] RSPM
+   tinytex        0.62    2026-11-25 [1] RSPM
+   treesitter     0.3.2   2026-04-03 [1] RSPM
+   treesitter.r   1.3.0   2026-06-19 [1] RSPM
+   tzdb           0.5.0   2025-03-15 [1] RSPM
+   urlchecker     2.0.0   2026-07-08 [1] RSPM
+   usethis        3.2.2   2026-09-10 [1] RSPM
+   utf8           1.2.6   2025-06-08 [1] RSPM
+   vctrs          0.7.3   2026-04-11 [1] RSPM
+   vroom          1.7.1   2026-03-31 [1] RSPM
+   waldo          0.6.2   2025-07-11 [1] RSPM
+   whisker        0.4.1   2022-12-05 [1] RSPM
+   whoami         1.3.0   2019-03-19 [1] RSPM
+   withr          3.0.3   2026-06-19 [1] RSPM
+   xfun           0.63    2026-11-30 [1] RSPM
+   xml2           1.6.0   2026-06-22 [1] RSPM
+   xmlparsedata   1.0.5   2021-03-06 [1] RSPM
+   xopen          1.0.1   2024-04-25 [1] RSPM
+   yaml           2.3.12  2025-12-10 [1] RSPM
+   zip            3.0.2   2026-08-04 [1] RSPM
 
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+ [1] /home/runner/work/_temp/Library
+ [2] /opt/R/4.6.2/lib/R/library
 
-<ol>
-<li id="fn1"><p>You might also be interested in <a href="https://github.com/markvanderloo/tinytest/"><code>tinytest</code></a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Although it can be a fine practice.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Note that the email must be the same as the one used to create the Github account.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+ R ── Package was removed from disk.
+
+──────────────────────────────────────────────────────────────────────────────
+</code></pre>
+</details>
+
+</main> <!-- /main -->
 <script>
 // Quarto doesn't add an `active` class to the current page's navbar link in
 // this setup, so do it ourselves: match each top-level navbar link's path
@@ -917,42 +617,42 @@ https://goatcounter.com/help/domains
   // Shared behaviour for every module (included via _metadata.yml):
   //  1) a "back to the modules list" button at the top, and
   //  2) turning each category badge into a link that opens the list filtered by
-  //     that tag. Modules live at training/modules/<name>/index.html, so the
+  //     that tag. Modules live at training/modules-dev/<name>/index.html, so the
   //     listing page is always one level up.
   
-  // (function () {
-  //   function ready(fn) {
-  //     if (document.readyState !== "loading") {
-  //       fn();
-  //     } else {
-  //       document.addEventListener("DOMContentLoaded", fn);
-  //     }
-  //   }
+  (function () {
+    function ready(fn) {
+      if (document.readyState !== "loading") {
+        fn();
+      } else {
+        document.addEventListener("DOMContentLoaded", fn);
+      }
+    }
 
-  //   ready(function () {
-  //     // The metadata also applies to the listing page itself; skip it there.
-  //     if (document.querySelector(".modules-grid")) return;
+    ready(function () {
+      // The metadata also applies to the listing page itself; skip it there.
+      if (document.querySelector(".modules-grid")) return;
 
-  //     var header = document.getElementById("title-block-header");
-  //     if (header) {
-  //       var back = document.createElement("a");
-  //       back.className = "back-to-modules";
-  //       back.href = "../index.html";
-  //       back.innerHTML = '<i class="bi bi-arrow-left"></i> All modules';
-  //       header.parentNode.insertBefore(back, header);
-  //     }
+      var header = document.getElementById("title-block-header");
+      if (header) {
+        var back = document.createElement("a");
+        back.className = "back-to-modules";
+        back.href = "../index.html";
+        back.innerHTML = '<i class="bi bi-arrow-left"></i> All modules';
+        header.parentNode.insertBefore(back, header);
+      }
 
-  //     document.querySelectorAll(".quarto-category").forEach(function (el) {
-  //       var cat = el.textContent.trim();
-  //       var link = document.createElement("a");
-  //       link.className = "quarto-category module-category-link";
-  //       link.href =
-  //         "../index.html#category=" + encodeURIComponent(cat.toLowerCase());
-  //       link.textContent = cat;
-  //       el.replaceWith(link);
-  //     });
-  //   });
-  // })();
+      document.querySelectorAll(".quarto-category").forEach(function (el) {
+        var cat = el.textContent.trim();
+        var link = document.createElement("a");
+        link.className = "quarto-category module-category-link";
+        link.href =
+          "../index.html#category=" + encodeURIComponent(cat.toLowerCase());
+        link.textContent = cat;
+        el.replaceWith(link);
+      });
+    });
+  })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1025,7 +725,8 @@ https://goatcounter.com/help/domains
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1034,8 +735,69 @@ https://goatcounter.com/help/domains
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1049,6 +811,7 @@ https://goatcounter.com/help/domains
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1211,44 +974,54 @@ https://goatcounter.com/help/domains
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1347,6 +1120,9 @@ https://goatcounter.com/help/domains
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1355,7 +1131,8 @@ https://goatcounter.com/help/domains
     </div>   
     <div class="nav-footer-center">
 <p>Copyright 2026, Palaeoverse &nbsp; ·&nbsp; <a href="https://github.com/palaeoverse" target="_blank"><i class="bi bi-github"></i></a>&nbsp;&nbsp; <a href="https://bsky.app/profile/palaeoverse.bsky.social" target="_blank"><i class="bi bi-bluesky"></i></a>&nbsp;&nbsp; <a href="https://www.linkedin.com/company/palaeoverse" target="_blank"><i class="bi bi-linkedin"></i></a>&nbsp;&nbsp; <a href="https://www.instagram.com/palaeoverse/" target="_blank"><i class="bi bi-instagram"></i></a>&nbsp;&nbsp; <a href="https://www.youtube.com/@ThePalaeoverse" target="_blank"><i class="bi bi-youtube"></i></a>&nbsp;&nbsp; ·&nbsp; <a href="mailto:info@palaeoverse.org">Contact us</a></p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/palaeoverse/palaeoverse.github.io/edit/main/training/modules/package_building/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div>
+<p>Supported by the <a class="footer-sponsor" href="https://www.software.ac.uk/" target="_blank">Institute for Research Software</a> (2026–2028)</p>
+</div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
