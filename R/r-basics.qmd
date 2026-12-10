@@ -168,7 +168,7 @@ Most of your work in R will use a handful of ways to store data: vectors, data f
 
 ### Vectors and classes
 
-A vector is a collection of values of the same type. You can create one with the function `c()`, which combines values:
+A vector is a collection of values of the same kind. You can create one with the function `c()`, which combines values:
 
 ```{r}
 #| label: vectors
@@ -202,53 +202,63 @@ is_fossil <- c(TRUE, FALSE, FALSE, TRUE)
 is_fossil
 ```
 
-Every value in R has a **type**, which tells R what kind of data it is and how to store it. There are six basic types:
+Every object in R has a **class**, which tells R what kind of data it holds and how functions should treat it. These are the classes you'll meet most often:
 
-  | Type        | Example       | Used for                                     |
-  | :---------- | :-----------  | :------------------------------------------- |
-  | `double`    | `23.5`        | Numbers, such as measurements and ages       |
-  | `integer`   | `5L`          | Whole numbers, such as counts                |
-  | `character` | `"Acropora"`  | Names, labels, and other text                |
-  | `logical`   | `TRUE`        | Yes/no conditions                            |
-  | `complex`   | `2 + 3i`      | Numbers with an imaginary part (rarely used) |
-  | `raw`       | `as.raw(255)` | Raw bytes (rarely used)                      |
+  | Class       | Example                  | Used for                                         |
+  | :---------- | :----------------------- | :----------------------------------------------- |
+  | `numeric`   | `23.5`                   | Numbers, such as measurements, ages, and counts  |
+  | `character` | `"Acropora"`             | Names, labels, and other text                    |
+  | `logical`   | `TRUE`                   | Yes/no conditions                                |
+  | `factor`    | `factor("Acropora")`     | Categories, such as species or lithologies       |
 
-The `L` after a number tells R to store it as an integer. Without it, R stores numbers as doubles, even whole numbers like `5`. You can check the type of an object with `typeof()`:
-
-```{r}
-#| label: types
-
-typeof(ages)
-typeof(neogene)
-typeof(is_fossil)
-typeof(5L)
-```
-
-::: {.callout-note}
-## Mixing types in R
-
-Mixing types in one vector forces R to convert everything to the most flexible type.
-
-```{r}
-#| label: mixing-types
-
-# Everything becomes character
-typeof(c(1, "two", TRUE))
-```
-:::
-
-Some objects add extra behaviour on top of these types. The most common is a **factor**, which stores categories (e.g. species names) as whole numbers with labels attached. You'll meet one in the `iris` dataset later on. An object's **class** tells you what kind of object it is, and you can check it with `class()`:
+You can check the class of an object with `class()`:
 
 ```{r}
 #| label: classes
 
-species <- factor(c("Acropora", "Porites", "Acropora"))
-species
-typeof(species)
-class(species)
+class(23.06)
+class("Neogene")
+class(TRUE)
 ```
 
-For basic vectors, `class()` gives almost the same answer as `typeof()`, except that doubles are reported as `"numeric"`. You will see both names used.
+A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You'll meet one in the `iris` dataset later on:
+
+```{r}
+#| label: factors
+
+species <- factor(c("Acropora", "Porites", "Acropora"))
+species
+class(species)
+levels(species)
+```
+
+::: {.callout-note}
+## Mixing classes in R
+
+A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class.
+
+```{r}
+#| label: mixing-classes
+
+# Everything becomes character
+class(c(1, "two", TRUE))
+```
+:::
+
+::: {.callout-note collapse="true"}
+## Integers and the `L` suffix
+
+R can store whole numbers either as `numeric` (the default) or as `integer`. You may see an `L` after a number in other people's code (e.g. `5L`), which tells R to store it as an integer:
+
+```{r}
+#| label: integers
+
+class(5)
+class(5L)
+```
+
+You'll also see `int` (alongside `num` for numeric) when you inspect data with `str()`. In practice, you rarely need to worry about the difference: integers and numerics behave the same way in calculations, so you can simply write `5` in most cases.
+:::
 
 ### Operators
 
