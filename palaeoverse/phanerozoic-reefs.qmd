@@ -7,9 +7,29 @@ author:
 categories: [r, data, explore, prepare]
 difficulty: Beginner
 image: img/palaeoverse-logo.png
+engine: knitr
 format:
   html:
     toc: true
+    other-links:
+      - text: Interactive version (webR)
+        href: phanerozoic-reefs-webr.html
+  live-html:
+    toc: true
+    output-file: phanerozoic-reefs-webr.html
+    # flag for `when-meta` and _webr/mirror.lua
+    webr-version: true
+    # files copied into the browser's R session (see _webr/setup.R)
+    resources:
+      - _webr/setup.R
+      - _webr/h3jsr-stub.tar.gz
+      - _webr/reefs-palaeocoords.rds
+    other-links:
+      - text: Static version
+        href: phanerozoic-reefs.html
+webr:
+  cell-options:
+    autorun: true
 execute:
   output-location: fragment
   echo: true
@@ -18,6 +38,8 @@ execute:
   freeze: auto
 filters:
   - collapse-output
+  - at: pre-ast
+    path: _webr/mirror.lua
 editor:
   markdown:
     wrap: 72
@@ -26,6 +48,15 @@ required-packages: false
 
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
+
+{{< include _extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.content-visible when-meta="webr-version"}
+```{webr}
+#| include: false
+source("_webr/setup.R")
+```
+:::
 
 ```{r}
 #| label: setup
@@ -41,6 +72,7 @@ knitr::knit_hooks$set(par = function(before, options, envir) {
 })
 
 knitr::opts_chunk$set(par = TRUE)
+source("_webr/mirror.R")
 ```
 
 ## Preamble
@@ -129,6 +161,7 @@ Note the structure of the dataset: each row contains a unique occurrence and eac
 
 ```{r}
 #| label: reefs-help
+#| eval: false
 
 # Get dataset documentation
 help(reefs)
@@ -141,6 +174,14 @@ help(reefs)
 2. How many columns does `reefs` have?
 3. What does each row of `reefs` represent? Hint: `help("reefs")`
 4. True or false: the `reefs` dataset tells us how many species lived in each reef.
+
+::::: {.content-visible when-meta="webr-version"}
+```{webr}
+#| autorun: false
+# Scratchpad: try your code here
+
+```
+:::::
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -173,6 +214,14 @@ head(reef_counts)
 
 1. How many different interval names are there in `reefs`?
 2. Why is this a problem for counting reefs through time?
+
+::::: {.content-visible when-meta="webr-version"}
+```{webr}
+#| autorun: false
+# Scratchpad: try your code here
+
+```
+:::::
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -213,6 +262,14 @@ head(interval_key)
 
 1. What columns does `interval_key` contain?
 2. What is the source of `interval_key`?
+
+::::: {.content-visible when-meta="webr-version"}
+```{webr}
+#| autorun: false
+# Scratchpad: try your code here
+
+```
+:::::
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -393,6 +450,14 @@ peak_period <- periods$interval_name[periods$max_ma >= peak_mid &
 
 1. What is the largest number of reefs found in a single time bin?
 2. What geological stage does the peak fall in?
+
+::::: {.content-visible when-meta="webr-version"}
+```{webr}
+#| autorun: false
+# Scratchpad: try your code here
+
+```
+:::::
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -464,6 +529,7 @@ The `palaeorotate()` model allows us to call multiple models at once. In this tu
 
 ```{r}
 #| label: palaeorotate
+#| webr.mirror: false
 
 # Define the models
 models <- c("PALEOMAP", "GOLONKA", "MERDITH2021")
@@ -471,6 +537,28 @@ models <- c("PALEOMAP", "GOLONKA", "MERDITH2021")
 reefs <- palaeorotate(reefs, age = "bin_midpoint",
                       method = "grid", model = models)
 ```
+
+```{r}
+#| label: palaeorotate-save
+#| include: false
+
+# Palaeocoordinates for the webR version, where palaeorotate() can't download
+saveRDS(reefs[, grep("^p_(lng|lat)_", colnames(reefs))],
+        "_webr/reefs-palaeocoords.rds")
+```
+
+::: {.content-visible when-meta="webr-version"}
+::::: {.callout-warning}
+## Palaeocoordinates in the browser
+
+`palaeorotate()` needs to download files, which the browser version of R cannot do. Instead, the cell below adds palaeocoordinates computed in advance with the code above.
+:::::
+
+```{webr}
+# Add pre-computed palaeocoordinates
+reefs <- cbind(reefs, readRDS("_webr/reefs-palaeocoords.rds"))
+```
+:::
 
 Note, the first time we use `palaeorotate()` in each new session with `method = "grid"`, it will take a little longer as pre-generated palaeocoordinate grids need to be downloaded from [Zenodo](https://zenodo.org/records/13798790).
 
