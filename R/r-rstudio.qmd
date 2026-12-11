@@ -1,6 +1,6 @@
 ---
 title: "Getting started with R and RStudio"
-description: "What are R and RStudio, and why should you use them"
+description: "What R and RStudio are, and why you should use them"
 author:
   - Lewis A. Jones
   - Erin M. Dillon
@@ -26,36 +26,34 @@ editor:
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
 
-*Duration: 15--20 minutes*
-
 ## Let's get started
 
-The first part of this module will introduce you to R and RStudio. We'll start from the very beginning. By the end of this tutorial, you should be able to:
+This tutorial will introduce you to R and RStudio. We'll start from the very beginning. By the end of this tutorial, you should be able to:
 
 - Understand what R and RStudio are, and their respective roles
-- Explain what each panel does within the RStudio interface
-- Navigate and open files, view objects, and access help
+- Explain what each pane does within the RStudio interface
 - Distinguish between the console and a script
+- Explain what a working directory is and why relative file paths are better than absolute ones
+- Create and open an RStudio Project, and organise the files within it
 
-You'll then be ready to create a script and start coding in R.
+You'll then be ready to start coding in R.
 
 ## What is R?
 
-[R](https://www.r-project.org){target="_blank"} is a programming language designed for working with data. You can use it to import, clean, analyse, and visualise data, and to report your results, all by writing code.
+[R](https://www.r-project.org){target="_blank"} is a programming language originally designed for working with data. You can use it to import, clean, analyse, and visualise data, and to report your results, all by writing code.
 
 A few things worth knowing:
 
-- R is a language, not a program with menus -- you tell R what to do by typing commands, which you can save, edit, and rerun
-- R is free and open source -- anyone can download it, read how it works, and contribute to it
-- R was built by statisticians -- it grew out of the S language and was created in the 1990s at the University of Auckland (but is now maintained by a global community)
-- R is extended by packages -- researchers share tools for specialised tasks as add-on packages, from fossil range analysis to phylogenetics to running different types of models
+- R is a language, not a program with menus --- you tell R what to do by typing commands, which you can save, edit, and rerun
+- R is free and open source --- anyone can download it, read how it works, and contribute to it
+- R was built by statisticians --- it grew out of the S language and was created in the 1990s at the University of Auckland
+- R is extended by packages --- researchers share tools for specialised tasks as add-on packages, from fossil range analysis to phylogenetics to running different types of models
 
 ## Why use R?
 
 You may already analyse data in a spreadsheet. Spreadsheets are fine for storing and eyeballing small tables, but R offers several advantages for research.
 
-- Anyone can rerun your script and get exactly the same result. That includes future you, six months from now, trying to remember what on earth you did
-- Your code records every step you took with your data. Others can check your work, and mistakes are much easier to spot (before Reviewer 2 does)
+- Your script records every step you took with your data, so anyone can rerun it and get exactly the same result, check your work, and spot mistakes (before Reviewer 2 does). That includes future you, six months from now, trying to remember what on earth you did
 - Code written for one dataset works just as well on a hundred, so jobs that would eat your afternoon by hand are done before your tea finishes brewing
 - You're not limited to the options in someone else's menu: if you can describe it, you can probably code it
 - [CRAN](https://cran.r-project.org){target="_blank"} hosts over 25,000 packages, most methods in our fields are available in R, and help is easy to find. Not sure where to start? Check out [CRAN task views](https://cran.r-project.org/web/views/){target="_blank"}; there's even one for [palaeontology](https://cran.r-project.org/web/views/Paleontology.html){target="_blank"}!
@@ -82,9 +80,8 @@ With RStudio, you can:
 - Easily access data and objects
 - Preview plots and data in real time
 - Receive automated coding and debugging assistance (e.g. code completion and syntax highlighting)
-- Access documentation for packages and functions
 - Write code within scripts that can be formatted, saved, edited, and reused
-- Manage working directories using Projects (we'll get to this in a bit!)
+- Manage working directories using RStudio Projects (we'll get to this in a bit!)
 - Publish and share slides, reports, and apps
 
 ## Navigating the RStudio IDE
@@ -96,16 +93,16 @@ The RStudio interface has four main panes:
 3) **Environment**: shows objects created during the session
 4) **Output**: displays plots, tables, and other outputs generated from the code, in addition to files, packages, and help
 
-![RStudio interface (source: [Posit User Guide](https://docs.posit.co/ide/user/))](_img/rstudio-panes-labeled.jpeg)
+![The RStudio interface](_img/rstudio-panes-labeled.png){fig-alt="The RStudio window divided into four labelled panes: Source (top left) showing an R script, Console (bottom left) showing the code that has been run and its output, Environment (top right) listing a loaded dataset, and Output (bottom right) showing a plot."}
 
-Additionally, there are a variety of features available in the top toolbar. One in particular to explore is "Global Options" (**Tools** > **Global Options**). There, you can customise your RStudio interface and adjust other settings.
+The menus along the top hold many more features. One worth exploring is **Tools** > **Global Options**, where you can customise the RStudio interface and adjust other settings.
 
 The **Help** menu also contains useful resources such as Cheat Sheets. Click **Help** > **Cheat Sheets** to download a one-page overview of the RStudio IDE.
 
 ::: {.callout-tip}
 ## A reproducibility tip
 
-It's best to clear R's memory after each session so you start from a blank slate. This ensures that the scripts are self-contained and prevents old objects from being carried over into a new session, where they may silently (or sometimes not so silently) wreak havoc. You can turn this feature off in **Tools** > **Global Options** by unclicking "Restore .RData into Workspace at Startup" and choosing Never on the "Save workspace to .RData on exit".
+It's best to clear R's memory after each session so you start from a blank slate. This ensures that the scripts are self-contained and prevents old objects from being carried over into a new session, where they may silently (or sometimes not so silently) wreak havoc. To make RStudio do this automatically, go to **Tools** > **Global Options**, untick "Restore .RData into workspace at startup", and set "Save workspace to .RData on exit" to **Never**.
 :::
 
 To continue getting oriented with RStudio and its functionality, watch this video (~6 min):
@@ -114,54 +111,102 @@ To continue getting oriented with RStudio and its functionality, watch this vide
 
 ## Working with scripts and files
 
-Now that you've become acquainted with the RStudio workspace, we're ready to start baking. A good place to start is the recipe---you need to tell R which objects (ingredients) to use and what to do with them in an ordered way (steps) to produce your analysis or plot (a cake in this analogy). You'll want to develop this code in a script or as a Quarto or R Markdown document so you can save, edit, and share it with others. If you were to otherwise type directly into the console and then close R, you'd lose that code, which would be both sad and not reproducible!
+Now that you've become acquainted with the RStudio workspace, it's time to start writing code. Code is a bit like a recipe: you tell R which objects (the ingredients) to use and what to do with them, step by step, to produce your analysis or plot (the cake). And just like a recipe, it's worth writing down. You'll want to develop your code in a script or as a Quarto or R Markdown document so you can save, edit, and share it with others. If you were to otherwise type directly into the console and then close R, you'd lose that code, which would be both sad and not reproducible!
 
-To create a new script, click **File** > **New File** > **R Script** (or click on the icon below **File** showing a white square with a green plus sign). This will open a blank editable file within the Source panel. You'll notice there are a variety of document types to choose from under **New File**, including a Quarto Document (what this page is) and R Markdown document (precursor to Quarto). These two file types support Markdown syntax and allow you to interweave plain text with code chunks. They're helpful for creating nice-looking reports, presentations, or tutorials that can be rendered into HTML or PDF formats for easy sharing, or just as a way to record notes and keep your workflow organised.
+To create a new script, click **File** > **New File** > **R Script** (or click on the icon below **File** showing a white square with a green plus sign). This will open a blank editable file within the Source pane. You'll notice there are a variety of document types to choose from under **New File**, including a Quarto Document (what this page is) and R Markdown document (precursor to Quarto). These two file types support Markdown syntax and allow you to interweave plain text with code chunks. They're helpful for creating nice-looking reports, presentations, or tutorials that can be rendered into HTML or PDF formats for easy sharing, or just as a way to record notes and keep your workflow organised.
 
 ## Working directories
 
-Like any file, it's important to think about where you store your scripts, data, and other outputs so R can find them. The **working directory** is the folder that's treated as the default location for reading or writing files using R. This is the place where R is initialised (typically your computer's "home directory"). To see where R is looking right now, run `getwd()` in the console. The working directory can also be changed to be project specific using `setwd()`, which sets what's called an absolute path. We'll get to why this can cause problems in a second.
+Where you store your scripts, data, and other outputs matters, because R needs to be able to find them. The **working directory** is the folder that's treated as the default location for reading or writing files using R. By default, R starts in your computer's "home directory". To see where R is looking right now, run `getwd()` in the console. You can change the working directory with `setwd()`, but this usually means hard-coding the full path to a folder on your computer. We'll get to why this can cause problems in a second.
 
-Let's say you want to read in a file called 'fossil_data.csv'. If R's working directory is set to your home directory but that file is stored elsewhere on your computer, R will not be able to locate it and you will get the error "No such file or directory". This doesn't mean the file doesn't exist, just that R is looking for it in a different folder from the one you expected.
+Let's say you want to read in a file called `fossil_data.csv`. If R's working directory is set to your home directory but that file is stored elsewhere on your computer, R will not be able to locate it and you will get the error "No such file or directory". This doesn't mean the file doesn't exist, just that R is looking for it in a different folder from the one you expected.
 
-::: {.callout-note collapse = true}
+::: {.callout-note collapse="true"}
 ## Absolute vs. relative paths
 
-There are two ways to tell R where a file is: absolute paths and relative paths. Absolute paths give the full address, starting from the root of your computer. Relative paths give the address starting from the working directory.
+There are two ways to tell R where a file is. An **absolute path** gives the full address, starting from the root of your computer. A **relative path** gives the address starting from the working directory. Relative paths are almost always better, because they keep working when you share your script or move it to another computer.
 
-Relative paths are almost always better. An absolute path only works on the computer it was written on, because it contains your username and your folder layout. If you share the script with a collaborator, or move it to another machine, it breaks. A relative path works anywhere, as long as the files are arranged in the same way inside the working directory.
+Imagine your project folder looks like this:
 
-![](_img/file_paths.png)
+```
+my_project/
+├── my_project.Rproj
+├── analysis.R
+└── data_raw/
+    └── fossil_data.csv
+```
+
+With an absolute path:
+
+```r
+# Avoid: these folders don't exist on anyone else's computer
+setwd("/Users/yourname/Documents/my_project")
+fossils <- read.csv("/Users/yourname/Documents/my_project/data_raw/fossil_data.csv")
+```
+
+With a relative path:
+
+```r
+# Better: starts from the working directory (the project folder)
+fossils <- read.csv("data_raw/fossil_data.csv")
+```
 :::
 
-## RProjects
+## RStudio Projects
 
-The easiest way to keep files together and findable by R is to create an RProject. Opening a project (`.Rproj` file) sets the working directory automatically. Everything is self-contained and the file paths are relative, meaning that a whole project folder can be shared between people or machines.
+The easiest way to keep files together and findable by R is to create an RStudio Project. Opening a project (by double-clicking its `.Rproj` file) sets the working directory automatically. Everything stays together in one folder, so you can use relative file paths, and the whole project can be shared between people or computers.
 
-Let's create an RProject together. Go to **File** > **New project...** You'll have the option to either start a project in a new directory or use an existing directory. There are many different project types to choose from, including RProjects, R packages, Shiny applications, Quarto websites, and more. You'll also notice a version control option---we'll get to that later in the *Introduction to GitHub* module. For now, click on **Existing directory** and then locate the module's folder on your computer. This action will turn it into an RProject, which you'll now see indicated in the top right corner of the RStudio window.
+Let's create an RStudio Project together. Go to **File** > **New Project...** You'll have the option to start a project in a new directory or use an existing directory. You'll also notice a version control option --- we'll get to that later in the [*Introduction to GitHub*](https://palaeoverse.org/training/modules/){target="_blank"} module. For now, click on **New Directory**.
 
-![](_img/projects_new.png)
+![Step 1: choose where to create the project](_img/projects-new.png){fig-alt="The RStudio Create Project window, with options for New Directory, Existing Directory, and Version Control."}
 
-Later on, if you need to open an RProject, click **File** > **Open Project...**
+Next, you'll choose a project type. There are many to choose from, including standard RStudio Projects, R packages, Shiny applications, Quarto websites, and more. Click on **New Project**, give your project folder a name, choose where on your computer it should live, and click **Create Project**. RStudio will create the folder and open it as an RStudio Project, which you'll now see indicated in the top right corner of the RStudio window.
+
+![Step 2: choose a project type](_img/projects-new-choice.png){fig-alt="The RStudio Project Type window, listing New Project, R Package, Shiny Application, Quarto Project, Quarto Website, Quarto Blog, and Quarto Book."}
+
+Later on, if you need to open an RStudio Project, click **File** > **Open Project...**
 
 ## Organising your Project
 
-How you set up the folder structure within a project matters. A well-organised, predictable file structure helps keep your workflow organised and makes it easier for you and others to locate relevant files. Here's one example of how you might set up your project folder, with subfolders for:
+How you set up the folder structure within a project matters. A well-organised, predictable file structure helps keep your workflow organised and makes it easier for you and others to locate relevant files. Here's one example of how you might set up your project folder:
 
-- data_raw
-- data_processed
-- functions
-- outputs
-- reports
+```
+my_project/
+├── my_project.Rproj
+├── data_raw/          # original data, exactly as you received it
+├── data_processed/    # cleaned data, created by your scripts
+├── R/                 # your scripts
+│   ├── 01_clean_data.R
+│   └── 02_plot_ranges.R
+├── figures/
+├── results/
+└── reports/
+```
+
+Treat everything in `data_raw` as read-only: never edit those files by hand. If the data need cleaning, do it in a script and save the result to `data_processed`. That way you can always get back to the original data, and every change you made is recorded.
 
 Ultimately, you want to find a system that works for you. You'll also want to use clear, consistent file names like `01_clean_data.R` and `02_plot_ranges.R` to signal the workflow order. These simple conventions can save a lot of time down the road!
 
-## Resources
+## Wrap-up
 
-To learn more about RStudio's functionality, check out the [User Guide by Posit](https://docs.posit.co/ide/user/){target="_blank"} and [DataCamp tutorial](https://www.datacamp.com/tutorial/r-studio-tutorial){target="_blank"}.
+Hopefully you now feel a little more at home in R and RStudio.
+
+In this tutorial, you have:
+
+- Learned the difference between R (the language) and RStudio (the place you write it)
+- Toured the four panes of the RStudio interface: Source, Console, Environment, and Output
+- Discovered why your code belongs in a script, not typed straight into the console
+- Found out what a working directory is, and why relative paths are safer than absolute ones
+- Created an RStudio Project and planned how to organise the files inside it
+
+You're ready to start coding. Head to the *R basics* module, where you'll write your first lines of R.
+
+## Additional Resources
+
+To learn more about RStudio's functionality, check out the [User Guide by Posit](https://docs.posit.co/ide/user/){target="_blank"} and the [Workflow: scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html){target="_blank"} chapter of *R for Data Science*.
 
 ::: {.callout-note}
 ## Positron
 
-[Positron](https://positron.posit.co/){target="_blank"} is the next generation of IDE for data science created by Posit. We will teach in RStudio during palaeoverse workshops because it is widely used across the scientific community for running code; however, we encourage you to explore the new features offered by Positron.
+[Positron](https://positron.posit.co/){target="_blank"} is the next generation of IDE for data science created by Posit. We currently teach in RStudio during Palaeoverse workshops because it is widely used across the scientific community for running code; however, we encourage you to explore the new features offered by Positron.
 :::
