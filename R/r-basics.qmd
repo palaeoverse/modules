@@ -1277,6 +1277,16 @@ means(ages)
 "23.0" + 1
 ```
 
+**`object of type 'closure' is not subsettable`**: you tried to select part of a function as if it were data. This usually happens when you forget to create (or load) a data frame, and its name happens to also be the name of a function, such as `data` or `df`. "Closure" is R's technical name for a function:
+
+```{r}
+#| label: debug-closure
+#| error: true
+
+# We never created an object called "data", so R finds the data() function
+data[["column"]]
+```
+
 **`unexpected symbol`, `unexpected numeric constant`, or `unexpected ')'`**: R can't understand how the code is written. This is a **syntax error**, usually caused by a missing comma, a missing or extra bracket, or a missing quotation mark. For example, this is missing a comma between the two values:
 
 ```{r}
