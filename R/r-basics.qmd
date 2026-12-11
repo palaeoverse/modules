@@ -407,14 +407,32 @@ corals <- data.frame(
 corals
 ```
 
-With a data frame, you can use `$` to extract a single column as a vector:
+With a data frame, you can use `$` or double square brackets `[[ ]]` to extract a single column as a vector:
 
 ```{r}
 #| label: dataframe-access
 
 corals$genus
+corals[["genus"]]
 mean(corals$age_ma)
 ```
+
+`[[ ]]` is especially handy when the column name is stored in a variable (e.g. `col <- "genus"; corals[[col]]`), which `$` can't do.
+
+::: {.callout-warning}
+## `$` vs. `[[ ]]`: partial matching
+
+`$` will match the start of a column name if there is no exact match, whereas `[[ ]]` only accepts the full name. This means a typo or shortened name with `$` can silently return the wrong column:
+
+```{r}
+#| label: dataframe-partial-matching
+
+corals$gen       # partially matches "genus"
+corals[["gen"]]  # no exact match, returns NULL
+```
+
+If you want to be certain you're getting the column you asked for, use `[[ ]]`.
+:::
 
 To select rows and columns, use square brackets with a comma: `[rows, columns]`. This works just like indexing a vector, but in two dimensions. Leaving the rows or columns blank selects all of them:
 
