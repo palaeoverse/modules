@@ -323,50 +323,53 @@ It may be tempting to use indexing in these sorts of situations to specify certa
 ::: {.callout-caution}
 ## Exercise 1
 
-Using the built-in `penguins` dataset, do the following:
+Using the built-in [`penguins` dataset](https://allisonhorst.github.io/palmerpenguins/){target="_blank"}, do the following:
 
-1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
-2. Filter the data to include just *setosa* and *virginica*.
-3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
+1. Create two new columns that calculate i) the ratio of bill length to bill depth and ii) the ratio of body mass to flipper length.
+2. Filter the data to include just Adelie and Gentoo penguins.
+3. Calculate the mean bill aspect ratio and mean mass-to-flipper ratio for each species in the filtered dataset. Also tally the number of observations per species.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
-1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
+1. Create two new columns that calculate i) the ratio of bill length to bill depth and ii) the ratio of body mass to flipper length.
 ```{r}
 #| label: new-column
 
 # load data
 data(penguins)
 
+# inspect data
+str(penguins)
+
 # make new columns
-iris_working <- iris |> 
-  mutate(Sepal.Ratio = Sepal.Length/Sepal.Width,
-         Petal.Ratio = Petal.Length/Petal.Width)
+penguins_working <- penguins |> 
+  mutate(bill_ratio = bill_len/bill_dep,
+         mass_flipper_ratio = body_mass/flipper_len)
 ```
 
-2. Filter the data to include just *setosa* and *virginica*.
+2. Filter the data to include just *Adelie* and *Gentoo* penguin species.
 ```{r}
 #| label: filtering
 
 # filter
-iris_filt <- iris_working |> 
-  filter(Species %in% c("setosa", "virginica"))
+penguins_filt <- penguins_working |> 
+  filter(species %in% c("Adelie", "Gentoo"))
 ```
 
-3. Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.
+3. Calculate the mean bill aspect ratio and mean mass-to-flipper ratio for each species in the filtered dataset. Also tally the number of observations per species.
 ```{r}
 #| label: summary
 
 # group then summarise
-iris_summary <- iris_filt |> 
-  group_by(Species) |> 
-  summarize(mean_sepal_ratio = mean(Sepal.Ratio, na.rm=TRUE),
-            mean_petal_ratio = mean(Petal.Ratio, na.rm=TRUE),
+penguins_summary <- penguins_filt |> 
+  group_by(species) |> 
+  summarize(mean_bill_ratio = mean(bill_ratio, na.rm=TRUE),
+            mean_mass_flipper_ratio = mean(mass_flipper_ratio, na.rm=TRUE),
             n_obs = n())
 
-iris_summary
+penguins_summary
 ```
 :::
 
@@ -455,9 +458,7 @@ reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
 ::: {.callout-caution}
 ## Exercise 2
 
-Continuing with the `penguins` dataset, make a wide format version with a column for each species and the petal lengths as values.
-
-*Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
+Continuing with the `penguins` dataset, make a long format version that pivots the four measurement variables (`bill_len`, `bill_dep`, `flipper_len`, `body_mass`) into a `measurement` column and a `value` column.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -467,16 +468,15 @@ Continuing with the `penguins` dataset, make a wide format version with a column
 #| label: wide-format
 
 # pivot
-iris_wide <- iris_working |> 
-  select(Species, Petal.Length) |> # selecting just the relevant columns
-  group_by(Species) |> 
-  mutate(id = row_number()) |> # adding ID numbers within species 
-  ungroup() |> 
-  pivot_wider(names_from=Species, #pivoting to wide format, new column names
-              values_from=Petal.Length) # values to fill them
+penguins_long <- penguins |>
+  pivot_longer(
+    cols = c(bill_len, bill_dep, flipper_len, body_mass),
+    names_to = "measurement",
+    values_to = "value"
+  )
 
 # take a look
-iris_wide
+head(penguins_long)
 ```
 :::
 
@@ -537,21 +537,38 @@ ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
 ::: {.callout-caution}
 ## Exercise 3
 
-Returning to the long-form `penguins` dataset, plot petal length across the three species.
+1. Returning to the original `penguins` dataset, plot flipper length across the three species.
+
+2. **Challenge!** Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
+
+*Hint: to plot all of the panels together, you will need a new function called `facet_wrap()`. Type `?facet_wrap` into the console to read the documentation and find example code to adapt.*
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
+1. Returning to the original `penguins` dataset, plot flipper length across the three species.
 ```{r}
-#| label: plotting-exercise
+#| label: plotting-flippers
 
-ggplot(iris_working, aes(x=Species,y=Petal.Length,fill=Species,color=Species))+
+ggplot(penguins_working, aes(x=species, y=flipper_len, fill=species, color=species)) +
   geom_boxplot(alpha = 0.3, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.6, size = 2) +
-  labs(x = "Species", y = "Petal length (cm)") +
-  theme_classic()+
+  labs(x = "Species", y = "Flipper length (mm)",fill="Species",color="Species") +
+  theme_minimal()+
   theme(legend.position = "none")
+```
+
+2. **Challenge:** Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
+```{r}
+#| label: plotting-measurements
+
+ggplot(penguins_long, aes(x=species, y=value, fill=species, color=species)) +
+  geom_boxplot(alpha = 0.3, outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.6, size = 2) +
+  labs(x = "Species", y = "Measurement value",fill="Species",color="Species") +
+  theme_classic()+
+  facet_wrap(~ measurement, scales = "free_y") # scales allows the y-axis scale to vary freely across panels 
 ```
 :::
 
