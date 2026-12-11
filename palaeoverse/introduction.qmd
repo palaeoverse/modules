@@ -40,9 +40,11 @@ required-packages: false
 knitr::knit_hooks$set(par = function(before, options, envir) {
   if (before && isTRUE(options$par)) {
     # bottom, left, top, right (lines)
-    par(mar = c(4, 4, 2, 1),
-        # figure background
-        bg = "transparent")
+    par(
+      mar = c(4, 4, 2, 1),
+      # figure background
+      bg = "transparent"
+    )
   }
 })
 
@@ -130,8 +132,13 @@ library(palaeoverse)
 data(tetrapods)
 # Get unique species
 tetrapods |>
-  tax_unique(genus = "genus", family = "family", order = "order", 
-             class = "class", name = "accepted_name") |>
+  tax_unique(
+    genus = "genus",
+    family = "family",
+    order = "order",
+    class = "class",
+    name = "accepted_name"
+  ) |>
   # View first six rows
   head()
 ```
@@ -203,7 +210,7 @@ data(reefs)
 # Generate equal-area latitudinal bins
 bins <- lat_bins_area(n = 12, plot = TRUE)
 # Bin data
-reefs |> 
+reefs |>
   bin_lat(bins = bins) |>
   head()
 ```
