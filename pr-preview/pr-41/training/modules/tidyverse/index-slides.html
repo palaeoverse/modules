@@ -964,11 +964,11 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </section>
 <section class="slide level2" data-number="24">
 <h2><span class="header-section-number">24</span> Exercise 1</h2>
-<p>Using the built-in <code>penguins</code> dataset, do the following:</p>
+<p>Using the built-in <a href="https://allisonhorst.github.io/palmerpenguins/" target="_blank"><code>penguins</code> dataset</a>, do the following:</p>
 <ol type="1">
-<li>Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.</li>
-<li>Filter the data to include just <em>setosa</em> and <em>virginica</em>.</li>
-<li>Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.</li>
+<li>Create two new columns that calculate i) the ratio of bill length to bill depth and ii) the ratio of body mass to flipper length.</li>
+<li>Filter the data to include just Adelie and Gentoo penguins.</li>
+<li>Calculate the mean bill aspect ratio and mean mass-to-flipper ratio for each species in the filtered dataset. Also tally the number of observations per species.</li>
 </ol>
 </section>
 <section class="slide level2" data-number="25">
@@ -984,43 +984,56 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <div class="callout-content">
 <div class="fragment">
 <ol type="1">
-<li>Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.</li>
+<li>Create two new columns that calculate i) the ratio of bill length to bill depth and ii) the ratio of body mass to flipper length.</li>
 </ol>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a><span class="co"># load data</span></span>
 <span id="cb62-2"><a aria-label="2"></a><span class="fu">data</span>(penguins)</span>
 <span id="cb62-3"><a aria-label="3"></a></span>
-<span id="cb62-4"><a aria-label="4"></a><span class="co"># make new columns</span></span>
-<span id="cb62-5"><a aria-label="5"></a>iris_working <span class="ot">&lt;-</span> iris <span class="sc">|&gt;</span> </span>
-<span id="cb62-6"><a aria-label="6"></a>  <span class="fu">mutate</span>(<span class="at">Sepal.Ratio =</span> Sepal.Length<span class="sc">/</span>Sepal.Width,</span>
-<span id="cb62-7"><a aria-label="7"></a>         <span class="at">Petal.Ratio =</span> Petal.Length<span class="sc">/</span>Petal.Width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb62-4"><a aria-label="4"></a><span class="co"># inspect data</span></span>
+<span id="cb62-5"><a aria-label="5"></a><span class="fu">str</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   344 obs. of  8 variables:
+ $ species    : Factor w/ 3 levels "Adelie","Chinstrap",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ island     : Factor w/ 3 levels "Biscoe","Dream",..: 3 3 3 3 3 3 3 3 3 3 ...
+ $ bill_len   : num  39.1 39.5 40.3 NA 36.7 39.3 38.9 39.2 34.1 42 ...
+ $ bill_dep   : num  18.7 17.4 18 NA 19.3 20.6 17.8 19.6 18.1 20.2 ...
+ $ flipper_len: int  181 186 195 NA 193 190 181 195 193 190 ...
+ $ body_mass  : int  3750 3800 3250 NA 3450 3650 3625 4675 3475 4250 ...
+ $ sex        : Factor w/ 2 levels "female","male": 2 1 1 NA 1 2 1 2 NA NA ...
+ $ year       : int  2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a><span class="co"># make new columns</span></span>
+<span id="cb64-2"><a aria-label="2"></a>penguins_working <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span> </span>
+<span id="cb64-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">bill_ratio =</span> bill_len<span class="sc">/</span>bill_dep,</span>
+<span id="cb64-4"><a aria-label="4"></a>         <span class="at">mass_flipper_ratio =</span> body_mass<span class="sc">/</span>flipper_len)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="2" type="1">
-<li>Filter the data to include just <em>setosa</em> and <em>virginica</em>.</li>
+<li>Filter the data to include just <em>Adelie</em> and <em>Gentoo</em> penguin species.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a><span class="co"># filter</span></span>
-<span id="cb63-2"><a aria-label="2"></a>iris_filt <span class="ot">&lt;-</span> iris_working <span class="sc">|&gt;</span> </span>
-<span id="cb63-3"><a aria-label="3"></a>  <span class="fu">filter</span>(Species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"setosa"</span>, <span class="st">"virginica"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a><span class="co"># filter</span></span>
+<span id="cb65-2"><a aria-label="2"></a>penguins_filt <span class="ot">&lt;-</span> penguins_working <span class="sc">|&gt;</span> </span>
+<span id="cb65-3"><a aria-label="3"></a>  <span class="fu">filter</span>(species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Adelie"</span>, <span class="st">"Gentoo"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="3" type="1">
-<li>Calculate the mean sepal ratio and mean petal ratio for each species in the filtered dataset. Also tally the number of observations per species.</li>
+<li>Calculate the mean bill aspect ratio and mean mass-to-flipper ratio for each species in the filtered dataset. Also tally the number of observations per species.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a><span class="co"># group then summarise</span></span>
-<span id="cb64-2"><a aria-label="2"></a>iris_summary <span class="ot">&lt;-</span> iris_filt <span class="sc">|&gt;</span> </span>
-<span id="cb64-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(Species) <span class="sc">|&gt;</span> </span>
-<span id="cb64-4"><a aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">mean_sepal_ratio =</span> <span class="fu">mean</span>(Sepal.Ratio, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb64-5"><a aria-label="5"></a>            <span class="at">mean_petal_ratio =</span> <span class="fu">mean</span>(Petal.Ratio, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb64-6"><a aria-label="6"></a>            <span class="at">n_obs =</span> <span class="fu">n</span>())</span>
-<span id="cb64-7"><a aria-label="7"></a></span>
-<span id="cb64-8"><a aria-label="8"></a>iris_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a><span class="co"># group then summarise</span></span>
+<span id="cb66-2"><a aria-label="2"></a>penguins_summary <span class="ot">&lt;-</span> penguins_filt <span class="sc">|&gt;</span> </span>
+<span id="cb66-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(species) <span class="sc">|&gt;</span> </span>
+<span id="cb66-4"><a aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">mean_bill_ratio =</span> <span class="fu">mean</span>(bill_ratio, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb66-5"><a aria-label="5"></a>            <span class="at">mean_mass_flipper_ratio =</span> <span class="fu">mean</span>(mass_flipper_ratio, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb66-6"><a aria-label="6"></a>            <span class="at">n_obs =</span> <span class="fu">n</span>())</span>
+<span id="cb66-7"><a aria-label="7"></a></span>
+<span id="cb66-8"><a aria-label="8"></a>penguins_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
-  Species   mean_sepal_ratio mean_petal_ratio n_obs
-  &lt;fct&gt;                &lt;dbl&gt;            &lt;dbl&gt; &lt;int&gt;
-1 setosa                1.47             6.91    50
-2 virginica             2.23             2.78    50</code></pre>
+  species mean_bill_ratio mean_mass_flipper_ratio n_obs
+  &lt;fct&gt;             &lt;dbl&gt;                   &lt;dbl&gt; &lt;int&gt;
+1 Adelie             2.12                    19.5   152
+2 Gentoo             3.18                    23.3   124</code></pre>
 </div>
 </div>
 </div>
@@ -1042,25 +1055,25 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <h2><span class="header-section-number">27</span> Reshaping</h2>
 <p>One action you can do with <code>tidyr</code> is reshape data, which involves pivoting values into a new layout (short format vs.&nbsp;long format).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a><span class="co"># make the summary table wide-form</span></span>
-<span id="cb66-2"><a aria-label="2"></a>reefs_summary_wide <span class="ot">&lt;-</span> reefs_summary <span class="sc">|&gt;</span> </span>
-<span id="cb66-3"><a aria-label="3"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>era,</span>
-<span id="cb66-4"><a aria-label="4"></a>              <span class="at">values_from=</span>n)</span>
-<span id="cb66-5"><a aria-label="5"></a></span>
-<span id="cb66-6"><a aria-label="6"></a><span class="co"># view  </span></span>
-<span id="cb66-7"><a aria-label="7"></a>reefs_summary_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a><span class="co"># make the summary table wide-form</span></span>
+<span id="cb68-2"><a aria-label="2"></a>reefs_summary_wide <span class="ot">&lt;-</span> reefs_summary <span class="sc">|&gt;</span> </span>
+<span id="cb68-3"><a aria-label="3"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>era,</span>
+<span id="cb68-4"><a aria-label="4"></a>              <span class="at">values_from=</span>n)</span>
+<span id="cb68-5"><a aria-label="5"></a></span>
+<span id="cb68-6"><a aria-label="6"></a><span class="co"># view  </span></span>
+<span id="cb68-7"><a aria-label="7"></a>reefs_summary_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   Cenozoic Mesozoic Paleozoic PreCambrian
      &lt;int&gt;    &lt;int&gt;     &lt;int&gt;       &lt;int&gt;
 1      970     1338      2027          28</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a aria-label="1"></a><span class="co"># return to long-form</span></span>
-<span id="cb68-2"><a aria-label="2"></a>reefs_summary_long <span class="ot">&lt;-</span> reefs_summary_wide <span class="sc">|&gt;</span> </span>
-<span id="cb68-3"><a aria-label="3"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="at">names_to=</span><span class="st">"era"</span>,</span>
-<span id="cb68-4"><a aria-label="4"></a>              <span class="at">values_to=</span><span class="st">"count"</span>)</span>
-<span id="cb68-5"><a aria-label="5"></a>  </span>
-<span id="cb68-6"><a aria-label="6"></a>reefs_summary_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a aria-label="1"></a><span class="co"># return to long-form</span></span>
+<span id="cb70-2"><a aria-label="2"></a>reefs_summary_long <span class="ot">&lt;-</span> reefs_summary_wide <span class="sc">|&gt;</span> </span>
+<span id="cb70-3"><a aria-label="3"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,<span class="at">names_to=</span><span class="st">"era"</span>,</span>
+<span id="cb70-4"><a aria-label="4"></a>              <span class="at">values_to=</span><span class="st">"count"</span>)</span>
+<span id="cb70-5"><a aria-label="5"></a>  </span>
+<span id="cb70-6"><a aria-label="6"></a>reefs_summary_long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 2
   era         count
@@ -1075,15 +1088,15 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <section class="slide level2" data-auto-animate="true" data-number="28">
 <h2 data-id="quarto-animate-title"><span class="header-section-number">28</span> Expanding tables</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb70-1" class="hljs-ln-code"><a aria-label="1"></a><span class="co"># make summary table</span></span>
-<span id="cb70-2" class="hljs-ln-code"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb70-3" class="hljs-ln-code"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
-<span id="cb70-4" class="hljs-ln-code"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
-<span id="cb70-5" class="hljs-ln-code"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
-<span id="cb70-6" class="hljs-ln-code"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb70-7" class="hljs-ln-code"><a aria-label="7"></a></span>
-<span id="cb70-8" class="hljs-ln-code"><a aria-label="8"></a><span class="co"># view</span></span>
-<span id="cb70-9" class="hljs-ln-code"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb72-1" class="hljs-ln-code"><a aria-label="1"></a><span class="co"># make summary table</span></span>
+<span id="cb72-2" class="hljs-ln-code"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb72-3" class="hljs-ln-code"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
+<span id="cb72-4" class="hljs-ln-code"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
+<span id="cb72-5" class="hljs-ln-code"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
+<span id="cb72-6" class="hljs-ln-code"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb72-7" class="hljs-ln-code"><a aria-label="7"></a></span>
+<span id="cb72-8" class="hljs-ln-code"><a aria-label="8"></a><span class="co"># view</span></span>
+<span id="cb72-9" class="hljs-ln-code"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 4
    era      system    biota_main                      n
@@ -1106,15 +1119,15 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <section class="slide level2" data-auto-animate="true" data-number="29">
 <h2 data-id="quarto-animate-title"><span class="header-section-number">29</span> Expanding tables</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a aria-label="1"></a><span class="co"># make summary table</span></span>
-<span id="cb72-2"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb72-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
-<span id="cb72-4"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
-<span id="cb72-5"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
-<span id="cb72-6"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb72-7"><a aria-label="7"></a></span>
-<span id="cb72-8"><a aria-label="8"></a><span class="co"># view</span></span>
-<span id="cb72-9"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a><span class="co"># make summary table</span></span>
+<span id="cb74-2"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb74-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
+<span id="cb74-4"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
+<span id="cb74-5"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
+<span id="cb74-6"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb74-7"><a aria-label="7"></a></span>
+<span id="cb74-8"><a aria-label="8"></a><span class="co"># view</span></span>
+<span id="cb74-9"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 4
    era      system    biota_main                      n
@@ -1133,7 +1146,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">expand</span>(<span class="fu">nesting</span>(system,biota_main))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">expand</span>(<span class="fu">nesting</span>(system,biota_main))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 2
    system        biota_main                 
@@ -1156,15 +1169,15 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <section class="slide level2" data-auto-animate="true" data-number="30">
 <h2 data-id="quarto-animate-title"><span class="header-section-number">30</span> Expanding tables</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a aria-label="1"></a><span class="co"># make summary table</span></span>
-<span id="cb76-2"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb76-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
-<span id="cb76-4"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
-<span id="cb76-5"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
-<span id="cb76-6"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb76-7"><a aria-label="7"></a></span>
-<span id="cb76-8"><a aria-label="8"></a><span class="co"># view</span></span>
-<span id="cb76-9"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a><span class="co"># make summary table</span></span>
+<span id="cb78-2"><a aria-label="2"></a>reefs_biota_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb78-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(biota_main), <span class="sc">~</span> <span class="fu">na_if</span>(.x, <span class="st">""</span>))) <span class="sc">|&gt;</span> <span class="co"># making blank cells NA</span></span>
+<span id="cb78-4"><a aria-label="4"></a>  <span class="fu">group_by</span>(era,system,biota_main) <span class="sc">|&gt;</span> <span class="co"># grouping</span></span>
+<span id="cb78-5"><a aria-label="5"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span> <span class="co"># tallying numbers within groups</span></span>
+<span id="cb78-6"><a aria-label="6"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb78-7"><a aria-label="7"></a></span>
+<span id="cb78-8"><a aria-label="8"></a><span class="co"># view</span></span>
+<span id="cb78-9"><a aria-label="9"></a>reefs_biota_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 4
    era      system    biota_main                      n
@@ -1183,7 +1196,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">expand</span>(<span class="fu">nesting</span>(system,biota_main))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">expand</span>(<span class="fu">nesting</span>(system,biota_main))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 2
    system        biota_main                 
@@ -1202,7 +1215,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">complete</span>(<span class="fu">nesting</span>(era,system),biota_main,<span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a aria-label="1"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">complete</span>(<span class="fu">nesting</span>(era,system),biota_main,<span class="at">fill =</span> <span class="fu">list</span>(<span class="at">n =</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 289 × 4
    era      system  biota_main           n
@@ -1226,8 +1239,8 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <h2><span class="header-section-number">31</span> Handling missing values</h2>
 <p>Finally, you can deal with missing values using <code>drop_na()</code>, <code>replace_na()</code>, or <code>fill()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a aria-label="1"></a><span class="co"># if you wish to drop NAs</span></span>
-<span id="cb82-2"><a aria-label="2"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">drop_na</span>(biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a aria-label="1"></a><span class="co"># if you wish to drop NAs</span></span>
+<span id="cb84-2"><a aria-label="2"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">drop_na</span>(biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 119 × 4
    era      system    biota_main                      n
@@ -1244,8 +1257,8 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 10 Cenozoic Paleogene Calcisponges                    1
 # ℹ 109 more rows</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a aria-label="1"></a><span class="co"># if you wish to replace NAs</span></span>
-<span id="cb84-2"><a aria-label="2"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">replace_na</span>(<span class="fu">list</span>(<span class="at">biota_main =</span> <span class="st">"Unknown"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a aria-label="1"></a><span class="co"># if you wish to replace NAs</span></span>
+<span id="cb86-2"><a aria-label="2"></a>reefs_biota_summary <span class="sc">|&gt;</span> <span class="fu">replace_na</span>(<span class="fu">list</span>(<span class="at">biota_main =</span> <span class="st">"Unknown"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 131 × 4
    era      system    biota_main                      n
@@ -1266,8 +1279,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </section>
 <section class="slide level2" data-number="32">
 <h2><span class="header-section-number">32</span> Exercise 2</h2>
-<p>Continuing with the <code>penguins</code> dataset, make a wide format version with a column for each species and the petal lengths as values.</p>
-<p><em>Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.</em></p>
+<p>Continuing with the <code>penguins</code> dataset, make a long format version that pivots the four measurement variables (<code>bill_len</code>, <code>bill_dep</code>, <code>flipper_len</code>, <code>body_mass</code>) into a <code>measurement</code> column and a <code>value</code> column.</p>
 </section>
 <section class="slide level2" data-number="33">
 <h2><span class="header-section-number">33</span> Handling missing values</h2>
@@ -1282,32 +1294,26 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <div class="callout-content">
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a aria-label="1"></a><span class="co"># pivot</span></span>
-<span id="cb86-2"><a aria-label="2"></a>iris_wide <span class="ot">&lt;-</span> iris_working <span class="sc">|&gt;</span> </span>
-<span id="cb86-3"><a aria-label="3"></a>  <span class="fu">select</span>(Species, Petal.Length) <span class="sc">|&gt;</span> <span class="co"># selecting just the relevant columns</span></span>
-<span id="cb86-4"><a aria-label="4"></a>  <span class="fu">group_by</span>(Species) <span class="sc">|&gt;</span> </span>
-<span id="cb86-5"><a aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span> <span class="co"># adding ID numbers within species </span></span>
-<span id="cb86-6"><a aria-label="6"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb86-7"><a aria-label="7"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from=</span>Species, <span class="co">#pivoting to wide format, new column names</span></span>
-<span id="cb86-8"><a aria-label="8"></a>              <span class="at">values_from=</span>Petal.Length) <span class="co"># values to fill them</span></span>
-<span id="cb86-9"><a aria-label="9"></a></span>
-<span id="cb86-10"><a aria-label="10"></a><span class="co"># take a look</span></span>
-<span id="cb86-11"><a aria-label="11"></a>iris_wide</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a aria-label="1"></a><span class="co"># pivot</span></span>
+<span id="cb88-2"><a aria-label="2"></a>penguins_long <span class="ot">&lt;-</span> penguins <span class="sc">|&gt;</span></span>
+<span id="cb88-3"><a aria-label="3"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb88-4"><a aria-label="4"></a>    <span class="at">cols =</span> <span class="fu">c</span>(bill_len, bill_dep, flipper_len, body_mass),</span>
+<span id="cb88-5"><a aria-label="5"></a>    <span class="at">names_to =</span> <span class="st">"measurement"</span>,</span>
+<span id="cb88-6"><a aria-label="6"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb88-7"><a aria-label="7"></a>  )</span>
+<span id="cb88-8"><a aria-label="8"></a></span>
+<span id="cb88-9"><a aria-label="9"></a><span class="co"># take a look</span></span>
+<span id="cb88-10"><a aria-label="10"></a><span class="fu">head</span>(penguins_long)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 50 × 4
-      id setosa versicolor virginica
-   &lt;int&gt;  &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
- 1     1    1.4        4.7       6  
- 2     2    1.4        4.5       5.1
- 3     3    1.3        4.9       5.9
- 4     4    1.5        4         5.6
- 5     5    1.4        4.6       5.8
- 6     6    1.7        4.5       6.6
- 7     7    1.4        4.7       4.5
- 8     8    1.5        3.3       6.3
- 9     9    1.4        4.6       5.8
-10    10    1.5        3.9       6.1
-# ℹ 40 more rows</code></pre>
+<pre><code># A tibble: 6 × 6
+  species island    sex     year measurement  value
+  &lt;fct&gt;   &lt;fct&gt;     &lt;fct&gt;  &lt;int&gt; &lt;chr&gt;        &lt;dbl&gt;
+1 Adelie  Torgersen male    2007 bill_len      39.1
+2 Adelie  Torgersen male    2007 bill_dep      18.7
+3 Adelie  Torgersen male    2007 flipper_len  181  
+4 Adelie  Torgersen male    2007 body_mass   3750  
+5 Adelie  Torgersen female  2007 bill_len      39.5
+6 Adelie  Torgersen female  2007 bill_dep      17.4</code></pre>
 </div>
 </div>
 </div>
@@ -1320,18 +1326,18 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <p>The tidyverse contains the <code>ggplot2</code> package for making beautiful customisable plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see <em>Plotting in R with ggplot2</em>).</p>
 <p>Let’s plot the number of reefs per system.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a aria-label="1"></a><span class="co"># preparing levels to plot in chronological order based on the geological time scale</span></span>
-<span id="cb88-2"><a aria-label="2"></a>reefs_working<span class="sc">$</span>system <span class="ot">&lt;-</span> <span class="fu">factor</span>(reefs_working<span class="sc">$</span>system, <span class="at">levels =</span> <span class="fu">c</span>(</span>
-<span id="cb88-3"><a aria-label="3"></a>  <span class="st">"Proterozoic"</span>,<span class="st">"Cryogenian"</span>,<span class="st">"Ediacaran"</span>,<span class="st">"Cambrian"</span>,<span class="st">"Ordovician"</span>,<span class="st">"Silurian"</span>,</span>
-<span id="cb88-4"><a aria-label="4"></a>  <span class="st">"Silurian-Devonian"</span>,<span class="st">"Devonian"</span>,<span class="st">"Carboniferous"</span>,<span class="st">"Carboniferous-Permian"</span>,<span class="st">"Permian"</span>,</span>
-<span id="cb88-5"><a aria-label="5"></a>  <span class="st">"Triassic"</span>,<span class="st">"Jurassic"</span>,<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>,<span class="st">"Neogene"</span>,<span class="st">"Quaternary"</span>))</span>
-<span id="cb88-6"><a aria-label="6"></a></span>
-<span id="cb88-7"><a aria-label="7"></a><span class="co"># plotting</span></span>
-<span id="cb88-8"><a aria-label="8"></a><span class="fu">ggplot</span>(reefs_working,<span class="fu">aes</span>(<span class="at">y=</span>system))<span class="sc">+</span></span>
-<span id="cb88-9"><a aria-label="9"></a>  <span class="fu">geom_bar</span>()<span class="sc">+</span> <span class="co"># calculates and plots a summary</span></span>
-<span id="cb88-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="co">#axis labels</span></span>
-<span id="cb88-11"><a aria-label="11"></a>       <span class="at">title =</span> <span class="st">"Fossil reef occurrences through time"</span>) <span class="sc">+</span> <span class="co"># plot title</span></span>
-<span id="cb88-12"><a aria-label="12"></a>  <span class="fu">theme_minimal</span>() <span class="co"># changes the plot appearance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a aria-label="1"></a><span class="co"># preparing levels to plot in chronological order based on the geological time scale</span></span>
+<span id="cb90-2"><a aria-label="2"></a>reefs_working<span class="sc">$</span>system <span class="ot">&lt;-</span> <span class="fu">factor</span>(reefs_working<span class="sc">$</span>system, <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb90-3"><a aria-label="3"></a>  <span class="st">"Proterozoic"</span>,<span class="st">"Cryogenian"</span>,<span class="st">"Ediacaran"</span>,<span class="st">"Cambrian"</span>,<span class="st">"Ordovician"</span>,<span class="st">"Silurian"</span>,</span>
+<span id="cb90-4"><a aria-label="4"></a>  <span class="st">"Silurian-Devonian"</span>,<span class="st">"Devonian"</span>,<span class="st">"Carboniferous"</span>,<span class="st">"Carboniferous-Permian"</span>,<span class="st">"Permian"</span>,</span>
+<span id="cb90-5"><a aria-label="5"></a>  <span class="st">"Triassic"</span>,<span class="st">"Jurassic"</span>,<span class="st">"Cretaceous"</span>,<span class="st">"Paleogene"</span>,<span class="st">"Neogene"</span>,<span class="st">"Quaternary"</span>))</span>
+<span id="cb90-6"><a aria-label="6"></a></span>
+<span id="cb90-7"><a aria-label="7"></a><span class="co"># plotting</span></span>
+<span id="cb90-8"><a aria-label="8"></a><span class="fu">ggplot</span>(reefs_working,<span class="fu">aes</span>(<span class="at">y=</span>system))<span class="sc">+</span></span>
+<span id="cb90-9"><a aria-label="9"></a>  <span class="fu">geom_bar</span>()<span class="sc">+</span> <span class="co"># calculates and plots a summary</span></span>
+<span id="cb90-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="co">#axis labels</span></span>
+<span id="cb90-11"><a aria-label="11"></a>       <span class="at">title =</span> <span class="st">"Fossil reef occurrences through time"</span>) <span class="sc">+</span> <span class="co"># plot title</span></span>
+<span id="cb90-12"><a aria-label="12"></a>  <span class="fu">theme_minimal</span>() <span class="co"># changes the plot appearance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -1339,15 +1345,15 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a aria-label="1"></a><span class="co"># another way to plot (by counts in descending order)  </span></span>
-<span id="cb89-2"><a aria-label="2"></a>reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb89-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(system) <span class="sc">|&gt;</span> </span>
-<span id="cb89-4"><a aria-label="4"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span>  <span class="co"># tallying up the values</span></span>
-<span id="cb89-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">reorder</span>(system, <span class="sc">-</span>n), <span class="at">x =</span> n))<span class="sc">+</span> <span class="co"># reordering y axis by the tallies</span></span>
-<span id="cb89-6"><a aria-label="6"></a>    <span class="fu">geom_col</span>()<span class="sc">+</span> <span class="co"># pulls directly from the data frame instead of calculating a summary</span></span>
-<span id="cb89-7"><a aria-label="7"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="co"># axis labels</span></span>
-<span id="cb89-8"><a aria-label="8"></a>         <span class="at">title =</span> <span class="st">"Fossil reef occurrences through time"</span>) <span class="sc">+</span> <span class="co"># plot title</span></span>
-<span id="cb89-9"><a aria-label="9"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a aria-label="1"></a><span class="co"># another way to plot (by counts in descending order)  </span></span>
+<span id="cb91-2"><a aria-label="2"></a>reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb91-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(system) <span class="sc">|&gt;</span> </span>
+<span id="cb91-4"><a aria-label="4"></a>  <span class="fu">tally</span>() <span class="sc">|&gt;</span>  <span class="co"># tallying up the values</span></span>
+<span id="cb91-5"><a aria-label="5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">reorder</span>(system, <span class="sc">-</span>n), <span class="at">x =</span> n))<span class="sc">+</span> <span class="co"># reordering y axis by the tallies</span></span>
+<span id="cb91-6"><a aria-label="6"></a>    <span class="fu">geom_col</span>()<span class="sc">+</span> <span class="co"># pulls directly from the data frame instead of calculating a summary</span></span>
+<span id="cb91-7"><a aria-label="7"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Count"</span>, <span class="at">y =</span> <span class="st">""</span>, <span class="co"># axis labels</span></span>
+<span id="cb91-8"><a aria-label="8"></a>         <span class="at">title =</span> <span class="st">"Fossil reef occurrences through time"</span>) <span class="sc">+</span> <span class="co"># plot title</span></span>
+<span id="cb91-9"><a aria-label="9"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
@@ -1361,26 +1367,30 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <h2><span class="header-section-number">35</span> Teaser: Visualising data with <code>ggplot2</code></h2>
 <p>We’ll introduce just one more type of plot here, which will set you up for the exercise. Let’s look at how many reefs have coral as their main biota through time.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a aria-label="1"></a><span class="co"># tally coral presence per era and system</span></span>
-<span id="cb90-2"><a aria-label="2"></a>coral_prop_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb90-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(era,series) <span class="sc">|&gt;</span> <span class="co"># grouping by era and series</span></span>
-<span id="cb90-4"><a aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="co"># total count</span></span>
-<span id="cb90-5"><a aria-label="5"></a>            <span class="at">n_coral =</span> <span class="fu">sum</span>(coral_reef <span class="sc">==</span> <span class="st">"yes"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># coral count</span></span>
-<span id="cb90-6"><a aria-label="6"></a>            <span class="at">prop_coral =</span> n_coral<span class="sc">/</span>n) <span class="co"># proportion</span></span>
-<span id="cb90-7"><a aria-label="7"></a></span>
-<span id="cb90-8"><a aria-label="8"></a><span class="co"># make a boxplot, with the data colored by era</span></span>
-<span id="cb90-9"><a aria-label="9"></a><span class="fu">ggplot</span>(coral_prop_summary,<span class="fu">aes</span>(<span class="at">x=</span>era, <span class="at">y=</span>prop_coral,<span class="at">fill=</span>era,<span class="at">color=</span>era))<span class="sc">+</span> </span>
-<span id="cb90-10"><a aria-label="10"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="co"># makes the boxplot</span></span>
-<span id="cb90-11"><a aria-label="11"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># adds jittered points</span></span>
-<span id="cb90-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Era"</span>, <span class="at">y =</span> <span class="st">"Proportion of reefs with coral as main biota"</span>) <span class="sc">+</span> <span class="co"># axis labels</span></span>
-<span id="cb90-13"><a aria-label="13"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span> <span class="co"># changes the appearance</span></span>
-<span id="cb90-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="co">#removes the legend</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a aria-label="1"></a><span class="co"># tally coral presence per era and system</span></span>
+<span id="cb92-2"><a aria-label="2"></a>coral_prop_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb92-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(era,series) <span class="sc">|&gt;</span> <span class="co"># grouping by era and series</span></span>
+<span id="cb92-4"><a aria-label="4"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="co"># total count</span></span>
+<span id="cb92-5"><a aria-label="5"></a>            <span class="at">n_coral =</span> <span class="fu">sum</span>(coral_reef <span class="sc">==</span> <span class="st">"yes"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>), <span class="co"># coral count</span></span>
+<span id="cb92-6"><a aria-label="6"></a>            <span class="at">prop_coral =</span> n_coral<span class="sc">/</span>n) <span class="co"># proportion</span></span>
+<span id="cb92-7"><a aria-label="7"></a></span>
+<span id="cb92-8"><a aria-label="8"></a><span class="co"># make a boxplot, with the data colored by era</span></span>
+<span id="cb92-9"><a aria-label="9"></a><span class="fu">ggplot</span>(coral_prop_summary,<span class="fu">aes</span>(<span class="at">x=</span>era, <span class="at">y=</span>prop_coral,<span class="at">fill=</span>era,<span class="at">color=</span>era))<span class="sc">+</span> </span>
+<span id="cb92-10"><a aria-label="10"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="co"># makes the boxplot</span></span>
+<span id="cb92-11"><a aria-label="11"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># adds jittered points</span></span>
+<span id="cb92-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Era"</span>, <span class="at">y =</span> <span class="st">"Proportion of reefs with coral as main biota"</span>) <span class="sc">+</span> <span class="co"># axis labels</span></span>
+<span id="cb92-13"><a aria-label="13"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span> <span class="co"># changes the appearance</span></span>
+<span id="cb92-14"><a aria-label="14"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="co">#removes the legend</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="index_files/figure-html/boxplot-1.png" width="672" class="r-stretch"></section>
 <section class="slide level2" data-number="36">
 <h2><span class="header-section-number">36</span> Exercise 3</h2>
-<p>Returning to the long-form <code>penguins</code> dataset, plot petal length across the three species.</p>
+<ol type="1">
+<li><p>Returning to the original <code>penguins</code> dataset, plot flipper length across the three species.</p></li>
+<li><p><strong>Challenge!</strong> Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.</p></li>
+</ol>
+<p><em>Hint: to plot all of the panels together, you will need a new function called <code>facet_wrap()</code>. Type <code>?facet_wrap</code> into the console to read the documentation and find example code to adapt.</em></p>
 </section>
 <section class="slide level2" data-number="37">
 <h2><span class="header-section-number">37</span> Teaser: Visualising data with <code>ggplot2</code></h2>
@@ -1394,17 +1404,38 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 <div class="callout-content">
 <div class="fragment">
+<ol type="1">
+<li>Returning to the original <code>penguins</code> dataset, plot flipper length across the three species.</li>
+</ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a aria-label="1"></a><span class="fu">ggplot</span>(iris_working, <span class="fu">aes</span>(<span class="at">x=</span>Species,<span class="at">y=</span>Petal.Length,<span class="at">fill=</span>Species,<span class="at">color=</span>Species))<span class="sc">+</span></span>
-<span id="cb91-2"><a aria-label="2"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb91-3"><a aria-label="3"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb91-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Petal length (cm)"</span>) <span class="sc">+</span></span>
-<span id="cb91-5"><a aria-label="5"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span></span>
-<span id="cb91-6"><a aria-label="6"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a aria-label="1"></a><span class="fu">ggplot</span>(penguins_working, <span class="fu">aes</span>(<span class="at">x=</span>species, <span class="at">y=</span>flipper_len, <span class="at">fill=</span>species, <span class="at">color=</span>species)) <span class="sc">+</span></span>
+<span id="cb93-2"><a aria-label="2"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb93-3"><a aria-label="3"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb93-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Flipper length (mm)"</span>,<span class="at">fill=</span><span class="st">"Species"</span>,<span class="at">color=</span><span class="st">"Species"</span>) <span class="sc">+</span></span>
+<span id="cb93-5"><a aria-label="5"></a>  <span class="fu">theme_minimal</span>()<span class="sc">+</span></span>
+<span id="cb93-6"><a aria-label="6"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="index_files/figure-html/plotting-exercise-1.png" width="672"></p>
+<p><img data-src="index_files/figure-html/plotting-flippers-1.png" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<ol start="2" type="1">
+<li><strong>Challenge:</strong> Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a aria-label="1"></a><span class="fu">ggplot</span>(penguins_long, <span class="fu">aes</span>(<span class="at">x=</span>species, <span class="at">y=</span>value, <span class="at">fill=</span>species, <span class="at">color=</span>species)) <span class="sc">+</span></span>
+<span id="cb94-2"><a aria-label="2"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb94-3"><a aria-label="3"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb94-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>, <span class="at">y =</span> <span class="st">"Measurement value"</span>,<span class="at">fill=</span><span class="st">"Species"</span>,<span class="at">color=</span><span class="st">"Species"</span>) <span class="sc">+</span></span>
+<span id="cb94-5"><a aria-label="5"></a>  <span class="fu">theme_classic</span>()<span class="sc">+</span></span>
+<span id="cb94-6"><a aria-label="6"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> measurement, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="co"># scales allows the y-axis scale to vary freely across panels </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-html/plotting-measurements-1.png" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1417,53 +1448,53 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <section class="slide level2" data-auto-animate="true" data-number="38">
 <h2 data-id="quarto-animate-title"><span class="header-section-number">38</span> Strings and factors</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a aria-label="1"></a><span class="co"># extract vector</span></span>
-<span id="cb92-2"><a aria-label="2"></a>series_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb92-3"><a aria-label="3"></a>  <span class="fu">pull</span>(series)</span>
-<span id="cb92-4"><a aria-label="4"></a></span>
-<span id="cb92-5"><a aria-label="5"></a><span class="fu">head</span>(series_vec,<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a aria-label="1"></a><span class="co"># extract vector</span></span>
+<span id="cb95-2"><a aria-label="2"></a>series_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb95-3"><a aria-label="3"></a>  <span class="fu">pull</span>(series)</span>
+<span id="cb95-4"><a aria-label="4"></a></span>
+<span id="cb95-5"><a aria-label="5"></a><span class="fu">head</span>(series_vec,<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper Triassic" "Upper Triassic" "Holocene"       "Upper Triassic"
  [5] "Upper Triassic" "Upper Triassic" "Upper Triassic" "Upper Triassic"
  [9] "Upper Triassic" "Upper Triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a aria-label="1"></a><span class="co"># detect patterns: where does "Upper" appear?</span></span>
-<span id="cb94-2"><a aria-label="2"></a><span class="fu">str_detect</span>(series_vec,<span class="st">"Upper"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb94-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="co"># just looking at the first 10 entries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a aria-label="1"></a><span class="co"># detect patterns: where does "Upper" appear?</span></span>
+<span id="cb97-2"><a aria-label="2"></a><span class="fu">str_detect</span>(series_vec,<span class="st">"Upper"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb97-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="co"># just looking at the first 10 entries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1]  TRUE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a aria-label="1"></a><span class="co"># return number of individual elements (often letters) </span></span>
-<span id="cb96-2"><a aria-label="2"></a><span class="fu">str_length</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb96-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a aria-label="1"></a><span class="co"># return number of individual elements (often letters) </span></span>
+<span id="cb99-2"><a aria-label="2"></a><span class="fu">str_length</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb99-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 14 14  8 14 14 14 14 14 14 14</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a aria-label="1"></a><span class="co"># extract just the first five letters for each</span></span>
-<span id="cb98-2"><a aria-label="2"></a><span class="fu">str_sub</span>(series_vec,<span class="dv">1</span>,<span class="dv">5</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb98-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a aria-label="1"></a><span class="co"># extract just the first five letters for each</span></span>
+<span id="cb101-2"><a aria-label="2"></a><span class="fu">str_sub</span>(series_vec,<span class="dv">1</span>,<span class="dv">5</span>)<span class="sc">|&gt;</span> </span>
+<span id="cb101-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper" "Upper" "Holoc" "Upper" "Upper" "Upper" "Upper" "Upper" "Upper"
 [10] "Upper"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a aria-label="1"></a><span class="co"># extract the 2nd word for each</span></span>
-<span id="cb100-2"><a aria-label="2"></a><span class="fu">word</span>(series_vec,<span class="sc">-</span><span class="dv">1</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb100-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a aria-label="1"></a><span class="co"># extract the 2nd word for each</span></span>
+<span id="cb103-2"><a aria-label="2"></a><span class="fu">word</span>(series_vec,<span class="sc">-</span><span class="dv">1</span>)<span class="sc">|&gt;</span> </span>
+<span id="cb103-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Triassic" "Triassic" "Holocene" "Triassic" "Triassic" "Triassic"
  [7] "Triassic" "Triassic" "Triassic" "Triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a aria-label="1"></a><span class="co"># make lower case</span></span>
-<span id="cb102-2"><a aria-label="2"></a><span class="fu">str_to_lower</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb102-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a aria-label="1"></a><span class="co"># make lower case</span></span>
+<span id="cb105-2"><a aria-label="2"></a><span class="fu">str_to_lower</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb105-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "upper triassic" "upper triassic" "holocene"       "upper triassic"
  [5] "upper triassic" "upper triassic" "upper triassic" "upper triassic"
  [9] "upper triassic" "upper triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a aria-label="1"></a><span class="co"># trim off whitespace</span></span>
-<span id="cb104-2"><a aria-label="2"></a><span class="fu">str_trim</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb104-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a aria-label="1"></a><span class="co"># trim off whitespace</span></span>
+<span id="cb107-2"><a aria-label="2"></a><span class="fu">str_trim</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb107-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper Triassic" "Upper Triassic" "Holocene"       "Upper Triassic"
  [5] "Upper Triassic" "Upper Triassic" "Upper Triassic" "Upper Triassic"
@@ -1476,53 +1507,53 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <section class="slide level2" data-auto-animate="true" data-number="39">
 <h2 data-id="quarto-animate-title"><span class="header-section-number">39</span> Strings and factors</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a aria-label="1"></a><span class="co"># extract vector</span></span>
-<span id="cb106-2"><a aria-label="2"></a>series_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb106-3"><a aria-label="3"></a>  <span class="fu">pull</span>(series)</span>
-<span id="cb106-4"><a aria-label="4"></a></span>
-<span id="cb106-5"><a aria-label="5"></a><span class="fu">head</span>(series_vec,<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a aria-label="1"></a><span class="co"># extract vector</span></span>
+<span id="cb109-2"><a aria-label="2"></a>series_vec <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb109-3"><a aria-label="3"></a>  <span class="fu">pull</span>(series)</span>
+<span id="cb109-4"><a aria-label="4"></a></span>
+<span id="cb109-5"><a aria-label="5"></a><span class="fu">head</span>(series_vec,<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper Triassic" "Upper Triassic" "Holocene"       "Upper Triassic"
  [5] "Upper Triassic" "Upper Triassic" "Upper Triassic" "Upper Triassic"
  [9] "Upper Triassic" "Upper Triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a aria-label="1"></a><span class="co"># detect patterns: where does "Upper" appear?</span></span>
-<span id="cb108-2"><a aria-label="2"></a><span class="fu">str_detect</span>(series_vec,<span class="st">"Upper"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb108-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="co"># just looking at the first 10 entries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a aria-label="1"></a><span class="co"># detect patterns: where does "Upper" appear?</span></span>
+<span id="cb111-2"><a aria-label="2"></a><span class="fu">str_detect</span>(series_vec,<span class="st">"Upper"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb111-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="co"># just looking at the first 10 entries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1]  TRUE  TRUE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a aria-label="1"></a><span class="co"># return number of individual elements (often letters) </span></span>
-<span id="cb110-2"><a aria-label="2"></a><span class="fu">str_length</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb110-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a aria-label="1"></a><span class="co"># return number of individual elements (often letters) </span></span>
+<span id="cb113-2"><a aria-label="2"></a><span class="fu">str_length</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb113-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 14 14  8 14 14 14 14 14 14 14</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a aria-label="1"></a><span class="co"># extract just the first five letters for each</span></span>
-<span id="cb112-2"><a aria-label="2"></a><span class="fu">str_sub</span>(series_vec,<span class="dv">1</span>,<span class="dv">5</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb112-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a aria-label="1"></a><span class="co"># extract just the first five letters for each</span></span>
+<span id="cb115-2"><a aria-label="2"></a><span class="fu">str_sub</span>(series_vec,<span class="dv">1</span>,<span class="dv">5</span>)<span class="sc">|&gt;</span> </span>
+<span id="cb115-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper" "Upper" "Holoc" "Upper" "Upper" "Upper" "Upper" "Upper" "Upper"
 [10] "Upper"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a aria-label="1"></a><span class="co"># extract the 2nd word for each</span></span>
-<span id="cb114-2"><a aria-label="2"></a><span class="fu">word</span>(series_vec,<span class="sc">-</span><span class="dv">1</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb114-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a aria-label="1"></a><span class="co"># extract the 2nd word for each</span></span>
+<span id="cb117-2"><a aria-label="2"></a><span class="fu">word</span>(series_vec,<span class="sc">-</span><span class="dv">1</span>)<span class="sc">|&gt;</span> </span>
+<span id="cb117-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Triassic" "Triassic" "Holocene" "Triassic" "Triassic" "Triassic"
  [7] "Triassic" "Triassic" "Triassic" "Triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a aria-label="1"></a><span class="co"># make lower case</span></span>
-<span id="cb116-2"><a aria-label="2"></a><span class="fu">str_to_lower</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb116-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a aria-label="1"></a><span class="co"># make lower case</span></span>
+<span id="cb119-2"><a aria-label="2"></a><span class="fu">str_to_lower</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb119-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "upper triassic" "upper triassic" "holocene"       "upper triassic"
  [5] "upper triassic" "upper triassic" "upper triassic" "upper triassic"
  [9] "upper triassic" "upper triassic"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a aria-label="1"></a><span class="co"># trim off whitespace</span></span>
-<span id="cb118-2"><a aria-label="2"></a><span class="fu">str_trim</span>(series_vec) <span class="sc">|&gt;</span> </span>
-<span id="cb118-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a aria-label="1"></a><span class="co"># trim off whitespace</span></span>
+<span id="cb121-2"><a aria-label="2"></a><span class="fu">str_trim</span>(series_vec) <span class="sc">|&gt;</span> </span>
+<span id="cb121-3"><a aria-label="3"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Upper Triassic" "Upper Triassic" "Holocene"       "Upper Triassic"
  [5] "Upper Triassic" "Upper Triassic" "Upper Triassic" "Upper Triassic"
@@ -1530,12 +1561,12 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a aria-label="1"></a><span class="co"># order levels by their frequency</span></span>
-<span id="cb120-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb120-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">as_factor</span>(biota_main), <span class="co"># making it a factor</span></span>
-<span id="cb120-4"><a aria-label="4"></a>         <span class="at">biota_main =</span> <span class="fu">fct_infreq</span>(biota_main)) </span>
-<span id="cb120-5"><a aria-label="5"></a> </span>
-<span id="cb120-6"><a aria-label="6"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a aria-label="1"></a><span class="co"># order levels by their frequency</span></span>
+<span id="cb123-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb123-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">as_factor</span>(biota_main), <span class="co"># making it a factor</span></span>
+<span id="cb123-4"><a aria-label="4"></a>         <span class="at">biota_main =</span> <span class="fu">fct_infreq</span>(biota_main)) </span>
+<span id="cb123-5"><a aria-label="5"></a> </span>
+<span id="cb123-6"><a aria-label="6"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Corals"                      "Microbes"                   
  [3] "Stromatoporoids"             "Algae"                      
@@ -1547,11 +1578,11 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 [15] "Echinoderms"                 "Brachiopods"                
 [17] "Keratose Sponges"           </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a aria-label="1"></a><span class="co"># reverse order (from original alphabetical order)</span></span>
-<span id="cb122-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb122-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_rev</span>(biota_main)) </span>
-<span id="cb122-4"><a aria-label="4"></a></span>
-<span id="cb122-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a aria-label="1"></a><span class="co"># reverse order (from original alphabetical order)</span></span>
+<span id="cb125-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb125-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_rev</span>(biota_main)) </span>
+<span id="cb125-4"><a aria-label="4"></a></span>
+<span id="cb125-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Tubiphytes"                  "Stromatoporoids"            
  [3] "Siliceous sponges"           "Serpulids, worms, vermetids"
@@ -1563,11 +1594,11 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 [15] "Archaeocyaths"               "Algae"                      
 [17] ""                           </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a aria-label="1"></a><span class="co"># order levels by median latitude</span></span>
-<span id="cb124-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb124-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_reorder</span>(biota_main, lat, <span class="at">.fun=</span>median))</span>
-<span id="cb124-4"><a aria-label="4"></a></span>
-<span id="cb124-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a aria-label="1"></a><span class="co"># order levels by median latitude</span></span>
+<span id="cb127-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb127-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_reorder</span>(biota_main, lat, <span class="at">.fun=</span>median))</span>
+<span id="cb127-4"><a aria-label="4"></a></span>
+<span id="cb127-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Foraminifera"                "Rudists"                    
  [3] "Calcisponges"                "Non-rudist bivalves"        
@@ -1579,11 +1610,11 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 [15] "Microbes"                    "Keratose Sponges"           
 [17] "Stromatoporoids"            </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a aria-label="1"></a><span class="co"># relevel manually, moving "Corals" to the front</span></span>
-<span id="cb126-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb126-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_relevel</span>(biota_main, <span class="st">"Corals"</span>))</span>
-<span id="cb126-4"><a aria-label="4"></a></span>
-<span id="cb126-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a aria-label="1"></a><span class="co"># relevel manually, moving "Corals" to the front</span></span>
+<span id="cb129-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb129-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_relevel</span>(biota_main, <span class="st">"Corals"</span>))</span>
+<span id="cb129-4"><a aria-label="4"></a></span>
+<span id="cb129-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "Corals"                      ""                           
  [3] "Algae"                       "Archaeocyaths"              
@@ -1595,11 +1626,11 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 [15] "Siliceous sponges"           "Stromatoporoids"            
 [17] "Tubiphytes"                 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a aria-label="1"></a><span class="co"># lumping (keeping the 3 most common and lumping the others)</span></span>
-<span id="cb128-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb128-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_lump_n</span>(biota_main, <span class="dv">3</span>))</span>
-<span id="cb128-4"><a aria-label="4"></a></span>
-<span id="cb128-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb131-1"><a aria-label="1"></a><span class="co"># lumping (keeping the 3 most common and lumping the others)</span></span>
+<span id="cb131-2"><a aria-label="2"></a>reefs_working_fct <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb131-3"><a aria-label="3"></a>  <span class="fu">mutate</span>(<span class="at">biota_main =</span> <span class="fu">fct_lump_n</span>(biota_main, <span class="dv">3</span>))</span>
+<span id="cb131-4"><a aria-label="4"></a></span>
+<span id="cb131-5"><a aria-label="5"></a><span class="fu">levels</span>(reefs_working_fct<span class="sc">$</span>biota_main)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Corals"          "Microbes"        "Stromatoporoids" "Other"          </code></pre>
 </div>
@@ -1611,16 +1642,16 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <p>The last package we’ll introduce is <a href="https://purrr.tidyverse.org/" target="_blank"><code>purrr</code></a>. This package is helpful when working with functions and vectors, allowing you to repeatedly perform the same action on different objects instead of using a loop.</p>
 <p><code>map()</code> is the workhorse, which applies a function to each element of a list of vector. In this example, we’ll pass a plotting call from <code>ggplot()</code> through <code>map()</code> to make a plot for each era in the <code>reefs</code> dataset. You can also use this function to model sections of the data, calculate summaries, and more.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a aria-label="1"></a>reef_plots <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
-<span id="cb130-2"><a aria-label="2"></a>  <span class="fu">split</span>(reefs_working<span class="sc">$</span>era) <span class="sc">|&gt;</span> <span class="co"># divide the data by era</span></span>
-<span id="cb130-3"><a aria-label="3"></a>  <span class="fu">map</span>(\(df){    <span class="co"># map across the groups</span></span>
-<span id="cb130-4"><a aria-label="4"></a>    <span class="fu">ggplot</span>(df,<span class="fu">aes</span>(<span class="at">y=</span><span class="fu">fct_infreq</span>(<span class="fu">factor</span>(biota_main))))<span class="sc">+</span> <span class="co"># ordered by biota counts</span></span>
-<span id="cb130-5"><a aria-label="5"></a>      <span class="fu">geom_bar</span>()<span class="sc">+</span> <span class="co"># make a barplot</span></span>
-<span id="cb130-6"><a aria-label="6"></a>      <span class="fu">theme_minimal</span>() <span class="co"># change the appearance</span></span>
-<span id="cb130-7"><a aria-label="7"></a>  })</span>
-<span id="cb130-8"><a aria-label="8"></a></span>
-<span id="cb130-9"><a aria-label="9"></a><span class="co"># view the plots</span></span>
-<span id="cb130-10"><a aria-label="10"></a>reef_plots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a aria-label="1"></a>reef_plots <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span> </span>
+<span id="cb133-2"><a aria-label="2"></a>  <span class="fu">split</span>(reefs_working<span class="sc">$</span>era) <span class="sc">|&gt;</span> <span class="co"># divide the data by era</span></span>
+<span id="cb133-3"><a aria-label="3"></a>  <span class="fu">map</span>(\(df){    <span class="co"># map across the groups</span></span>
+<span id="cb133-4"><a aria-label="4"></a>    <span class="fu">ggplot</span>(df,<span class="fu">aes</span>(<span class="at">y=</span><span class="fu">fct_infreq</span>(<span class="fu">factor</span>(biota_main))))<span class="sc">+</span> <span class="co"># ordered by biota counts</span></span>
+<span id="cb133-5"><a aria-label="5"></a>      <span class="fu">geom_bar</span>()<span class="sc">+</span> <span class="co"># make a barplot</span></span>
+<span id="cb133-6"><a aria-label="6"></a>      <span class="fu">theme_minimal</span>() <span class="co"># change the appearance</span></span>
+<span id="cb133-7"><a aria-label="7"></a>  })</span>
+<span id="cb133-8"><a aria-label="8"></a></span>
+<span id="cb133-9"><a aria-label="9"></a><span class="co"># view the plots</span></span>
+<span id="cb133-10"><a aria-label="10"></a>reef_plots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$Cenozoic</code></pre>
 </div>
@@ -1664,8 +1695,8 @@ $PreCambrian</code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a aria-label="1"></a><span class="co"># or just one (Cenozoic)</span></span>
-<span id="cb135-2"><a aria-label="2"></a>reef_plots[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a aria-label="1"></a><span class="co"># or just one (Cenozoic)</span></span>
+<span id="cb138-2"><a aria-label="2"></a>reef_plots[[<span class="dv">1</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure>
