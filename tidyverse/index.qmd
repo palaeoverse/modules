@@ -1,6 +1,6 @@
 ---
 title: "Intro to the tidyverse"
-description: "Exploring, wrangling, and visualising data using tidyverse packages"
+description: "Exploring, wrangling, and visualising data using the tidyverse"
 author:
   - Erin M. Dillon
   - Bruna Farina
@@ -8,6 +8,7 @@ date: "`r Sys.Date()`"
 categories: [r, tidyverse, data-visualisation]
 difficulty: Beginner
 image: img/hex-tidyverse.png
+number-sections: true
 format:
   html:
     toc: true
@@ -42,7 +43,7 @@ editor:
 <!-- ENSURE THAT THIS DOCUMENT FOLLOWS THE MODULE STRUCTURE DESCRIBED IN THE GUIDELINES -->
 <!-- https://docs.google.com/document/d/16cxSA2bA1MnrnpzmN2yzJNCwJVO7Hm5ceyz10sCmnzY/edit?tab=t.0 -->
 
-This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data as you prepare them for analysis.
+This module introduces the [tidyverse](https://tidyverse.org/){target="_blank"}, a collection of R packages designed for data science that share a common philosophy, grammar, and structure. We'll take a look at how these packages can be used to explore, transform, and visualise paleobiological data.
 
 *Duration: 1.5-2 hours*
 
@@ -69,7 +70,7 @@ For this module, you'll need to install `tidyverse`.
 install.packages("tidyverse")
 ```
 
-Let's load some packages and get started. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.
+Let's load a couple of packages and get started. In the future, you may wish to just load the specific packages within the tidyverse that you plan to use.
 
 ```{r}
 library(tidyverse)
@@ -87,16 +88,16 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
   | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                         | pivot_longer(), pivot_wider()                                                  |
   | [readr](https://readr.tidyverse.org/)         | reads in rectangular data           | read_csv()                                                                     |
   | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                     | as_tibble(), tibble(), tribble()                                               |
-  | [stringr](https://stringr.tidyverse.org/)     | works with strings                  | str_detect, str_count, str_subset(), str_extract(), str_match(), str_replace() |
+  | [stringr](https://stringr.tidyverse.org/)     | works with strings                  | str_detect, str_sub(), str_extract(), str_match(), str_replace() |
   | [forcats](https://forcats.tidyverse.org/)     | works with factors                  | fct_reorder(), fct_infreq(), fct_relevel(), fct_lump()                         |
   | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times          | as_datetime(), date(), ymd()                                                   |
   | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors    | map()                                                                          |
 
 ## Introducing tibbles and piping
 
-The tidyverse packages use the same grammar and data structures. Let's take a look at two key elements: pipes and tibbles.
+The tidyverse packages share grammar and data structures. Let's take a look at two key elements: pipes and tibbles.
 
-**Pipes** are used to string together commands in R to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the *Piping* module to learn more.
+**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the *Piping* module to learn more.
 
 `|>` passes the output from the left-hand side of the code to the next call.
 
@@ -106,7 +107,7 @@ The tidyverse packages use the same grammar and data structures. Let's take a lo
 log(100) |> round(2)
 ```
 
-**Tibbles** are simple modernised data frames that serve as a core component of the tidyverse. They play by slightly different rules than R's traditional `data.frame`. For instance, they don't change the types of inputs or the names of variables, and they don't create row names. They also just print the first 10 rows and the columns that fit to the screen by default, so you can easily view your data. Let's take a look using one of the built-in datasets in the `palaeoverse` package.
+**Tibbles** are simple modernised data frames that serve as a core component of the tidyverse. They play by slightly different rules than R's traditional `data.frame`. For instance, they don't change the types of inputs or variable names, and they don't create row names. They also just print the first 10 rows and the columns that fit to the screen by default, so you can easily view your data. Let's take a look using one of the built-in datasets in the `palaeoverse` package.
 
 ```{r}
 #| label: tibbles
@@ -117,7 +118,7 @@ as_tibble(reefs)
 
 ## Wrangling data with `dplyr`
 
-[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation. You can use these functions to get your data into the right format for plotting and analysis. This includes adding new variables, renaming variables, selecting variables of interest, filtering, and creating summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let's explore these functions using the `reefs` dataset.
+[`dplyr`](https://dplyr.tidyverse.org/){target="_blank"} contains a multitude of handy functions for data manipulation. You can use these functions to get your data into the right format for plotting and analysis. For example, you can add new variables, rename variables, select variables of interest, filter, and create summaries. You can perform these operations on the whole dataset or just within certain groups. You can even merge together different data frames or tibbles. Let's explore these functions using the `reefs` dataset.
 
 `glimpse()` is useful for looking at a dataset's structure, similar to `str()`. Let's see what we're working with here.
 
@@ -127,23 +128,33 @@ as_tibble(reefs)
 glimpse(reefs)
 ```
 
+::: {.callout-note title="The `reefs` dataset`"}
+This dataset contains a subset of Phanerozoic reef occurrences from the [PaleoReefs Database](https://www.paleo-reefs.pal.uni-erlangen.de/){target="_blank"}. Each row is a fossil reef, with information about its geological context, biota, location, and the associated publication.
+:::
+
 ### Creating and manipulating variables
 
-`mutate()` makes new variables.
+`mutate()` makes new variables. For example, let's make a new column that combines the primary and secondary biota names.
 
 ```{r}
 #| label: mutate
 
-# creating a new variable
 reefs_working <- reefs |> 
-  mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # or `unite()`
+  mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # creating a new variable
   relocate(biota_combined, .after=biota_sec) # relocating the column
 
-# view
+# view the relevant columns
 head(reefs_working[,7:9])
 
-# use with case_when to add a column based on existing observations
-# e.g., adding a column for era
+```
+
+For pasting together two columns, you can alternatively use `unite()`.
+
+You can use `mutate()` in conjunction with `case_when()` to add a column based on existing observations. For example, we'll add a column that assigns each system to its corresponding era, based on our knowledge of the [geological time scale](https://rock.geosociety.org/net/documents/gsa/timescale/timescl.pdf){target="_blank"}.
+
+```{r}
+#| label: mutate-casewhen
+
 reefs_working <- reefs_working |> 
   mutate(
     era = case_when(
@@ -166,32 +177,34 @@ reefs_working <- reefs_working |>
       system == "Ediacaran" ~ "PreCambrian"
     )
   )
+```
 
-# use with ifelse to introduce boolean logic
-# e.g., adding a column that flags coral reefs
+One final trick using `mutate()`. You can use it in conjunction with `ifelse()` to introduce boolean logic. Here, we'll create a new variable that flags the coral reefs, which for the purpose of this exercise we'll define as a reef with coral as the main biota.
+
+```{r}
+#| label: mutate-ifelse
+
 reefs_working <- reefs_working |> 
   mutate(coral_reef = ifelse(biota_main == "Corals", "yes", "no")) |> 
   relocate(coral_reef, .after=biota_combined)
 ```
 
-`rename()` changes a variable name.
+`rename()` changes a variable name. Let's say we want to rename `name` to `reef_name`.
 
 ```{r}
 #| label: rename
 
-# renaming "name" to "reef_name"
 reefs_working <- reefs_working |> 
   rename(reef_name = name)
 ```
 
-`arrange()` arranges the dataset by a specific variable.
+`arrange()` orders the dataset by a specific variable. For instance, let's make a new version of the dataset ordered by publication year. You could alternatively use `arrange(desc(year))` to flip the order.
 
 ```{r}
 #| label: arrange
 
-# ordering by publication year
 reefs_ordered <- reefs_working |>
-  arrange(year) #or use `arrange(desc(year))` to flip the order
+  arrange(year)
 ```
 
 ### Selecting and filtering
@@ -203,7 +216,7 @@ What if you only want to work with part of the dataset?
 ```{r}
 #| label: select
 
-# select columns of interest
+# selecting three columns of interest
 reefs_ordered <- reefs_ordered |>
   select(r_number,reef_name,year)
 
@@ -216,34 +229,34 @@ head(reefs_ordered)
 ```{r}
 #| label: filter
 
-# retaining reefs with coral as the main biota from the Cenozoic
+# retaining Cenozoic reefs with coral as the main biota
 reefs_working |>
   filter(coral_reef=="yes" & era == "Cenozoic") |> 
-  head(5) # just showing the first 5 rows
+  as_tibble() # view as tibble
 
-# retaining reefs with coral as either the main or secondary biota
-# from the Cretaceous and Paleogene
+# retaining Cretaceous and Paleogene reefs with coral as the main or secondary biota
 reefs_working |>
   filter(biota_main=="Corals" | biota_sec=="Corals") |>  
   filter(system %in% c("Cretaceous","Paleogene")) |> 
-  head(5)
+  as_tibble()
 ```
 
-`pull()` extracts a single variable from a data frame and saves it as a vector.
+`pull()` extracts a single variable from a data frame and saves it as a vector. For example, let's pull the column with reef names.
 
 ```{r}
 #| label: pull
 
-# pulling out the column "reef_name"
+# extracting "reef_name"
 reef_names_vec <- reefs_working |> 
   pull(reef_name)
 
+# take a look
 head(reef_names_vec,10)
 ```
 
 ### Grouping and summarising
 
-`group_by()` allows you to group the data by a variable. This is particularly useful when paired with `summarize()` (or `summarise()`) for creating group-level summaries.
+`group_by()` allows you to group the data by one or more variables. This is particularly useful when paired with `summarize()` (or `summarise()`) for creating group-level summaries. Let's look at the number of coral reefs and their mean latitude in comparison with other types of reefs. 
 
 ```{r}
 #| label: group-summary
@@ -261,6 +274,7 @@ coral_reefs_summary
 ```{r}
 #| label: tally
 
+#tally of reefs by era
 reefs_summary <- reefs_working |> 
   group_by(era) |> 
   tally()
@@ -280,29 +294,33 @@ reefs_working |> count(era)
 
 There is also a group of functions that join together data frames based on shared variables (referred to as keys):
 
-- `left_join()`: keeps all rows from the first dataset and joins just the rows of the second that have keys in the first
-- `right_join()`: keeps all rows from the second dataset and joins just the rows of the first that have keys in the second
+- `left_join()`: keeps all rows from the first dataset and joins just the rows from the second that have keys in the first
+- `right_join()`: keeps all rows from the second dataset and joins just the rows from the first that have keys in the second
 - `inner_join()`: keeps only the rows with keys in both datasets
 - `full_join()`: keeps all rows in both datasets
 - There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`)
 
-Here's an example using `left_join()`.
+Here's an example using `left_join()`. Let's merge some information from the original data frame with `reef_ordered`.
 
 ```{r}
 #| label: joining
 
-# joining `reef_ordered` with part of the original dataset
 reefs_ordered_joined <- reefs_ordered |> 
-  left_join(reefs_working[,c(1,2,4,13)]) # caution: why might indexing cause issues?
+  left_join(reefs_working[,c(1,2,4,13)])
 
 # view
 head(reefs_ordered_joined)
 ```
 
+::: {.callout-note collapse = true}
+## Why might indexing cause issues?
+It may be tempting to use indexing in these sorts of situations to specify certain columns, for instance if you don't want to join the entire dataset. However, this can cause issues if you modify the data frame upstream by adding or subtracting columns. Those numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly specify which columns you want to join.
+:::
+
 ::: {.callout-caution}
 ## Exercise 1
 
-Using the built-in `iris` dataset, do the following:
+Using the built-in `penguins` dataset, do the following:
 
 1. Create two new columns that calculate i) the ratio of sepal length to sepal width and ii) the ratio of petal length to petal width.
 2. Filter the data to include just *setosa* and *virginica*.
@@ -317,7 +335,7 @@ Using the built-in `iris` dataset, do the following:
 #| label: new-column
 
 # load data
-data(iris)
+data(penguins)
 
 # make new columns
 iris_working <- iris |> 
@@ -356,11 +374,13 @@ iris_summary
 
 [`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
 
-But first, you might be wondering...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (e.g., merged using a key).
+But first...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (i.e., merged using a key).
 
-Tidying involves structuring datasets in a consistent way to facilitate analysis. This makes the data easier to work with, especially using packages in the tidyverse.
+Tidying involves structuring datasets in a consistent way to facilitate visualisation and analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
-One action you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (i.e., short-form vs. long-form).
+### Reshaping
+
+One action you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (short format vs. long format).
 
 ```{r}
 #| label: reshaping
@@ -381,13 +401,14 @@ reefs_summary_long <- reefs_summary_wide |>
 reefs_summary_long
 ```
 
-You can also create tables with all (or just the existing) combinations of variables.
+### Expanding tables
+
+You can also create tables with all (or just the existing) combinations of variables. To demonstrate this functionality, we'll make a little summary table that tallies the counts of the main biota for each era and system.
 
 ```{r}
-#| label: expand
+#| label: expand-prep
 
-# first, we'll make a little summary table to work with
-# let's tally the counts of main biota for each era and system
+# summary table
 reefs_biota_summary <- reefs_working |> 
   mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
   group_by(era,system,biota_main) |> # grouping
@@ -396,12 +417,17 @@ reefs_biota_summary <- reefs_working |>
 
 # view
 reefs_biota_summary
+```
 
-# let's pull out the existing combinations of system and biota_main
+Then we'll pull out the current combinations of `system` and `biota_main` using `expand()`.
+
+```{r}
+#| label: expand
+
 reefs_biota_summary |> expand(nesting(system,biota_main))
 ```
 
-Alternatively, you may wish to fill in the gaps, for instance assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant paired combinations of era and system.
+Alternatively, you may wish to fill in the gaps, for instance assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant paired combinations of `era` and `system`.
 
 ```{r}
 #| label: complete
@@ -409,7 +435,9 @@ Alternatively, you may wish to fill in the gaps, for instance assigning a count 
 reefs_biota_summary |> complete(nesting(era,system),biota_main,fill = list(n = 0))
 ```
 
-Finally, you can handle missing values.
+### Handling missing values
+
+Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or `fill()`.
 
 ```{r}
 #| label: missing-values
@@ -424,7 +452,7 @@ reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
 ::: {.callout-caution}
 ## Exercise 2
 
-Continuing with the `iris` dataset, make a wide format version with a column for each species and the petal lengths as values.
+Continuing with the `penguins` dataset, make a wide format version with a column for each species and the petal lengths as values.
 
 *Hint: Because the dataset does not assign unique IDs to the observations, you will need to number the rows.*
 :::
@@ -458,22 +486,22 @@ Let's plot the number of reefs per system.
 ```{r}
 #| label: barplot
 
-# preparing levels so we can plot the reefs in chronological order
+# preparing levels so we can plot the reefs in chronological order based on the geological time scale
 reefs_working$system <- factor(reefs_working$system, levels = c("Proterozoic","Cryogenian","Ediacaran","Cambrian","Ordovician","Silurian","Silurian-Devonian","Devonian","Carboniferous","Carboniferous-Permian","Permian","Triassic","Jurassic","Cretaceous","Paleogene","Neogene","Quaternary"))
 
 # plotting
 ggplot(reefs_working,aes(y=system))+
-  geom_bar()+ # calculates a summary
-  labs(x = "Count", y = "", title = "Fossil reef observations through time") +
-  theme_minimal()
+  geom_bar()+ # calculates and plots a summary
+  labs(x = "Count", y = "", title = "Fossil reef occurrences through time") + # labeling axes and adding a title
+  theme_minimal() # changes the appearance of the plot
 
 # another way to plot (by counts in descending order)  
 reefs_working |> 
   group_by(system) |> 
   tally() |>  # tallying up the values
-  ggplot(aes(y = reorder(system, -n), x = n))+ # now plotting the output
-    geom_col()+ # pulls directly from the data frame (vs. calculating a summary)
-    labs(x = "Count", y = "", title = "Fossil reef observations through time") +
+  ggplot(aes(y = reorder(system, -n), x = n))+ # now plotting the output, reordered by the tallies
+    geom_col()+ # pulls directly from the data frame instead of calculating a summary
+    labs(x = "Count", y = "", title = "Fossil reef occurrences through time") + # labels
     theme_minimal()
 ```
 
@@ -484,24 +512,24 @@ We'll introduce just one more type of plot here, which will set you up for the e
 
 # tally coral presence per era and system
 coral_prop_summary <- reefs_working |> 
-  group_by(era,series) |> 
+  group_by(era,series) |> # grouping by era and series
   summarize(n = n(), # total count
             n_coral = sum(coral_reef == "yes", na.rm=TRUE), # coral count
             prop_coral = n_coral/n) # proportion
 
 # make a boxplot
-ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
-  geom_boxplot(alpha = 0.3, outlier.shape = NA) + # this makes the boxplot
-  geom_jitter(width = 0.2, alpha = 0.6, size = 2) + # to add jittered points
-  labs(x = "Era", y = "Proportion of reefs with coral as main biota") +
-  theme_classic()+
+ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+ # we'll also color the data by era 
+  geom_boxplot(alpha = 0.3, outlier.shape = NA) + # makes the boxplot
+  geom_jitter(width = 0.2, alpha = 0.6, size = 2) + # adds jittered points
+  labs(x = "Era", y = "Proportion of reefs with coral as main biota") + # labels
+  theme_classic()+ # changes the appearance
   theme(legend.position = "none") #removes the legend
 ```
 
 ::: {.callout-caution}
 ## Exercise 3
 
-Returning to the long-form `iris` dataset, plot petal length across the three species.
+Returning to the long-form `penguins` dataset, plot petal length across the three species.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -521,22 +549,24 @@ ggplot(iris_working, aes(x=Species,y=Petal.Length,fill=Species,color=Species))+
 
 ## Strings and factors
 
-As we near the end of the tutorial, we'll touch briefly on a couple of the other packages within the tidyverse. `stringr` and `forcats` are useful for working with specific classes of objects, namely strings and factors.
+As we near the end of the tutorial, we'll touch briefly on a couple of the other packages within the tidyverse. `stringr` and `forcats` are useful for working with strings and factors, respectively.
 
-To play around with strings, we'll use the `series` variable within the `reefs` dataset. To learn more about `stringr`, check out the [documentation](https://stringr.tidyverse.org/){target="_blank"}.
+A string is an element of a character vector. To play around with strings, we'll use the `series` column within the `reefs` dataset. This is a vector of character values that specify the stratigraphic system to which the fossil reef belongs.
 
 ```{r}
 #| label: strings
 
-# pull vector of strings
+# extract vector
 series_vec <- reefs_working |> 
   pull(series)
 
-# detect patterns
+head(series_vec,10)
+
+# detect patterns: where does "Upper" appear?
 str_detect(series_vec,"Upper") |> 
   head(10) # just looking at the first 10 entries
 
-# number of individual elements (often letters) 
+# return number of individual elements (often letters) 
 str_length(series_vec) |> 
   head(10) 
 
@@ -544,18 +574,22 @@ str_length(series_vec) |>
 str_sub(series_vec,1,5)|> 
   head(10) 
 
-# extract 2nd word
+# extract the 2nd word for each
 word(series_vec,-1)|> 
   head(10) 
 
-# clean
-str_to_lower(series_vec) |>  # makes lower case
+# make lower case
+str_to_lower(series_vec) |> 
   head(10)
-str_trim(series_vec) |>  # trims off whitespace
+
+# trim off whitespace
+str_trim(series_vec) |> 
   head(10)
 ```
 
-`forcats` deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels can be quite helpful prior to visualising or analysing your data. To learn more, check out the [documentation](https://forcats.tidyverse.org/){target="_blank"}.
+To learn more about `stringr`, check out the [documentation](https://stringr.tidyverse.org/){target="_blank"}.
+
+`forcats` deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels of a factor can be quite helpful prior to visualising or analysing your data, so let's explore that functionality.
 
 ```{r}
 #| label: factors
@@ -579,22 +613,24 @@ reefs_working_fct <- reefs_working |>
 
 levels(reefs_working_fct$biota_main)
 
-# relevel manually
+# relevel manually, moving "Corals" to the front
 reefs_working_fct <- reefs_working |> 
-  mutate(biota_main = fct_relevel(biota_main, "Corals")) # move "Corals" to the front
+  mutate(biota_main = fct_relevel(biota_main, "Corals"))
 
 levels(reefs_working_fct$biota_main)
 
-# lumping
+# lumping (keep the 3 most common and lump the others)
 reefs_working_fct <- reefs_working |> 
-  mutate(biota_main = fct_lump_n(biota_main, 3)) # keep the 3 biggest, lump the others
+  mutate(biota_main = fct_lump_n(biota_main, 3))
 
 levels(reefs_working_fct$biota_main)
 ```
 
+To learn more, check out the [documentation](https://forcats.tidyverse.org/){target="_blank"}.
+
 ## Mapping with purrr
 
-The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){target="_blank"}. This package is helpful when working with functions and vectors, allowing you to repeatedly perform the same action on different objects in lieu of using a loop.
+The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){target="_blank"}. This package is helpful when working with functions and vectors, allowing you to repeatedly perform the same action on different objects instead of using a loop.
 
 `map()` is the workhorse, which applies a function to each element of a list of vector. In this example, we'll pass a plotting call from `ggplot()` through `map()` to make a plot for each era in the `reefs` dataset. You could also use this function to model sections of the data, calculate summaries, and more.
 
@@ -604,9 +640,9 @@ The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){targ
 reef_plots <- reefs_working |> 
   split(reefs_working$era) |> # divide the data by era
   map(\(df){    # map across the groups
-    ggplot(df,aes(y=fct_infreq(factor(biota_main))))+ # make an ordered plot of biota counts for each
-      geom_bar()+
-      theme_minimal()
+    ggplot(df,aes(y=fct_infreq(factor(biota_main))))+ # make a plot of ordered biota counts
+      geom_bar()+ # plot type
+      theme_minimal() # plot appearance
   })
 
 # view the plots
@@ -616,14 +652,14 @@ reef_plots
 reef_plots[[1]]
 ```
 
-That concludes the tidyverse tutorial---but your journey is just beginning. This syntax is best learned and internalized through practice, so we encourage you to test out these functions as you work with your own data.
+That concludes the tidyverse tutorial---but your journey is just beginning. This syntax is best learned and internalized through practice, so we encourage you to play around with these functions as you work with your own data.
 
 ::: {.callout-caution}
 ## Freeform practice (Optional)
 
-Load one of your own datasets and practice applying tools from the tidyverse to organise and plot a portion of the data.
+Load one of your own datasets and practice applying tools from the tidyverse to organise and visualise a portion of the data.
 
-If you don't want to use your own data, you can alternatively select a dataset from [Tidy Tuesday](https://github.com/rfordatascience/tidytuesday/blob/main/README.md){target="_blank"}. Tidy and explore the data to see if you notice any interesting relationships, and then create a visualisation.
+If you'd prefer not to use your own data, you can alternatively select a dataset from [Tidy Tuesday](https://github.com/rfordatascience/tidytuesday/blob/main/README.md){target="_blank"}. Tidy and explore the data to see if you notice any interesting relationships, and then create a visualisation.
 :::
 
 ## Resources
