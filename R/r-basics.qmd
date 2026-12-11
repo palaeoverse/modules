@@ -239,15 +239,27 @@ levels(species)
 ```
 
 ::: {.callout-note}
-## Mixing classes in R
+## Mixing classes in R: type coercion
 
-A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class.
+A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class, in the order: logical -> numeric -> character. This automatic conversion is called **type coercion**, a term you'll often see in R documentation and error messages.
 
 ```{r}
 #| label: mixing-classes
 
 # Everything becomes character
-class(c(1, "two", TRUE))
+c(1, "two", TRUE)
+
+# TRUE and FALSE become 1 and 0
+c(1, TRUE, FALSE)
+```
+
+You can also coerce values yourself with the `as.*()` functions. If a value can't be converted, R returns `NA` with the warning `NAs introduced by coercion`:
+
+```{r}
+#| label: explicit-coercion
+
+as.numeric(c("1", "2.5", "three"))
+as.character(23.06)
 ```
 :::
 
