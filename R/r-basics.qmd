@@ -990,23 +990,43 @@ So far, we've run code one line at a time. In this section, we'll look at the bu
 
 ### If/else statements
 
-If/else statements allow you to make conditional statements. In other words, R will do something only under certain conditions:
+If/else statements allow you to make conditional statements. In other words, R will do something only under certain conditions. The condition goes inside the parentheses `( )` after `if`. If it is `TRUE`, R runs the code inside the first set of curly brackets `{ }`; otherwise, it runs the code inside the curly brackets after `else`:
 
 ```{r}
 #| label: if-else
 
-# Run with one value
 x <- 4
-if (x > 3) print("x is greater than 3") else print("x is NOT greater than 3")
+if (x > 3) {
+  print("x is greater than 3")
+} else {
+  print("x is NOT greater than 3")
+}
+```
 
-# Run with another value to show how the outcome changes
-x <- 2
-if (x > 3) print("x is greater than 3") else print("x is NOT greater than 3")
+Change `x` to `2` and run it again to see the outcome change.
 
-# ifelse() for simple logical tests
+Each set of curly brackets can hold as many lines of code as you like:
+
+```{r}
+#| label: if-else-multiple-lines
+
+age <- 15.9
+if (age <= 23.03) {
+  period <- "Neogene or younger"
+  print(paste(age, "Ma is", period))
+} else {
+  period <- "older than the Neogene"
+  print(paste(age, "Ma is", period))
+}
+```
+
+`if` only works with a single `TRUE` or `FALSE`. To test every value in a vector at once, use `ifelse()`, which returns one result per value:
+
+```{r}
+#| label: ifelse
+
 y <- c(0, 1, 10, 12, 50, 0)
-z <- ifelse(y > 0, 1, 0)
-z
+ifelse(y > 0, "present", "absent")
 ```
 
 ### Writing functions
