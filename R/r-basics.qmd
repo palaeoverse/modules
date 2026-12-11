@@ -147,7 +147,15 @@ seq(1, 10, 2)
 round(3.14159, digits = 2)
 ```
 
-To find out which arguments a function takes, you can open its help page with `?` (or `help()`), for example `?seq` (`help(seq)`).
+Many arguments have a **default value**, which is used if you do not supply one. For example, `digits` in `round()` defaults to `0`, so leaving it out rounds to a whole number:
+
+```{r}
+#| label: function-defaults
+
+round(3.14159)
+```
+
+To find out which arguments a function takes, and what their default values are, you can open its help page with `?` (or `help()`), for example `?seq` (`help(seq)`).
 
 R comes with thousands of built-in functions, and many more are available in packages written by other users. We will cover these in the [R packages](#r-packages) section.
 
@@ -361,7 +369,7 @@ You can also index with a logical vector. R keeps the elements where the conditi
 ```{r}
 #| label: index-logical
 
-# Ages older than the base of the Burdigalian
+# Ages older than the Burdigalian
 ages[ages > 20.44]
 
 # Epochs that are not in the Neogene
@@ -376,7 +384,7 @@ If you need the positions of the matching elements rather than their values, use
 which(ages > 20.44)
 ```
 
-You will use exactly the same ideas to select rows and columns from data frames later on.
+Later on, you will use the same approach to select rows and columns from data frames.
 
 ### Missing values
 
@@ -429,14 +437,16 @@ mean(corals$age_ma)
 ```{r}
 #| label: dataframe-partial-matching
 
-corals$gen       # partially matches "genus"
-corals[["gen"]]  # no exact match, returns NULL
+# partially matches "genus"
+corals$gen
+# no exact match, returns NULL
+corals[["gen"]]
 ```
 
 If you want to be certain you are getting the column you asked for, use `[[ ]]`.
 :::
 
-To select rows and columns, use square brackets with a comma: `[rows, columns]`. This works just like indexing a vector, but in two dimensions. Leaving the rows or columns blank selects all of them:
+To select rows and columns, use single square brackets with a comma: `[rows, columns]`. This works just like indexing a vector, but in two dimensions. Leaving the rows or columns blank selects all of them:
 
 ```{r}
 #| label: dataframe-single-brackets
@@ -489,7 +499,8 @@ A list can hold objects of different classes and lengths, including whole data f
 coral_specimens <- list(
   institution = "Natural History Museum",
   collection = "Fossil Cnidaria",
-  data = corals # Our data frame from earlier
+  # Our data frame from earlier
+  data = corals
 )
 coral_specimens
 ```
@@ -567,7 +578,7 @@ In most cases, you are going to want to use your own dataset and you certainly d
 reefs <- read.csv("reefs.csv")
 ```
 
-`read.csv()` looks for files relative to your **working directory**, so `"reefs.csv"` must be saved there for this to work. If you are working in an RStudio Project (see [Getting started with R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
+`read.csv()` looks for files relative to your **working directory**, so "reefs.csv" must be saved there for this to work. If you are working in an RStudio Project (see [Introduction to R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
 
@@ -581,10 +592,10 @@ write.csv(reefs, "reefs_updated.csv", row.names = FALSE)
 ::: {.callout-warning}
 ## Overwriting files
 
-If a file with the same name already exists, R will often overwrite it without warning (depending on the function). Use a new file name (e.g. `reefs_updated.csv`) to avoid replacing your original data.
+If a file with the same name already exists, R will often overwrite it without warning (depending on the function). Use a new file name (e.g. `reefs_updated.csv`) or location to avoid replacing your original data.
 :::
 
-Similar functions exist for other file formats. The table below lists some of the most common ones using base R. Packages extend this to many other formats. For example, the `readxl` package reads Excel files (`.xlsx`, `.xls`) with `read_excel()`.
+Similar functions exist for other file formats. The table below lists some of the most common ones using base R. Packages extend this to many other formats. For example, the [readxl](https://readxl.tidyverse.org) package reads Excel files (`.xlsx`, `.xls`) with `read_excel()`.
 
   | File type                                     | Read                  | Write                     |
   | :-------------------------------------------- | :-------------------- | :------------------------ |
@@ -615,7 +626,7 @@ str(reefs)
 summary(reefs)
 ```
 
-Notice that `summary()` reports `r sum(is.na(reefs$year))` `NA`s in the `year` column: some reefs have no publication year. Keep this in mind when you calculate summaries (see [Missing values](#missing-values)).
+Notice that `summary()` reports `r sum(is.na(reefs$year))` `NA`s in the `year` column: some reefs have no publication year. Keep this in mind when you calculate summaries (see [missing values](#missing-values)).
 
 ::: {.callout-caution}
 ## Exercise 3: Practise syntax with a dataset
@@ -631,7 +642,7 @@ Using the built-in `penguins` dataset you loaded above, answer the following wit
 ::: {.callout-tip collapse="true"}
 ## Exercise 3: Solution
 
-**1. How many rows and columns does it have?**
+1. How many rows and columns does it have?
 
 ```{r}
 #| label: penguins-dim
@@ -643,7 +654,7 @@ ncol(penguins)
 
 `penguins` has 344 rows and 8 columns.
 
-**2. What are the column names, and what class is each column?**
+2. What are the column names, and what class is each column?
 
 ```{r}
 #| label: penguins-names-class
@@ -656,7 +667,7 @@ str(penguins)
 
 `species`, `island`, and `sex` are `factor`s. The measurement columns (`bill_len`, `bill_dep`, `flipper_len`, `body_mass`) and `year` are numbers: `str()` shows them as `num` or `int` (integer).
 
-**3. What is the mean `body_mass`?**
+3. What is the mean `body_mass`?
 
 ```{r}
 #| label: penguins-mean
@@ -667,7 +678,7 @@ mean(penguins$body_mass, na.rm = TRUE)
 
 `mean()` returns `NA` because some values are missing. With `na.rm = TRUE`, the mean body mass is about 4,202 g.
 
-**4. Does the dataset contain any missing values?**
+4. Does the dataset contain any missing values?
 
 ```{r}
 #| label: penguins-na
@@ -691,7 +702,7 @@ To add a column, assign a vector to a new column name with `$`. Here, we add a l
 ```{r}
 #| label: reef-column
 
-reefs$is_coral <- reefs$biota_main == "Corals"
+reefs$is_coral_reef <- reefs$biota_main == "Corals"
 ```
 
 ### Subset
@@ -710,10 +721,10 @@ You can also use square brackets, as introduced above. Here, we look at just the
 ```{r}
 #| label: reef-subset-coral
 
-reefs_coral <- reefs[reefs$biota_main == "Corals", ]
+coral_reefs <- reefs[reefs$is_coral_reef == TRUE, ]
 ```
 
-You may also want to subset the data to a certain latitudinal range, for example the tropics:
+You may also want to subset the data to a certain range, for example the latitudinal range of the tropics:
 
 ```{r}
 #| label: reef-subset-lat
@@ -722,7 +733,7 @@ reefs_tropics <- reefs[reefs$lat < 23.5 & reefs$lat > -23.5, ]
 ```
 
 ::: {.callout-note collapse="true"}
-## Why might this be misleading when analysing fossil reefs?
+## Why might this be problematic when analysing fossil reefs?
 
 The `lat` and `lng` columns are **present-day** coordinates. Plates have moved since these reefs formed, so a reef that sits in the tropics today may have formed far outside them, and vice versa. For questions about past environments, you need **palaeocoordinates**: where each reef was when it formed. The `palaeoverse` package can estimate these with `palaeorotate()`.
 :::
@@ -748,7 +759,7 @@ reefs_sorted <- sort_by(reefs, ~ system + year)
 head(reefs_sorted[, c("name", "system", "year")])
 ```
 
-You will come across formulas again when we start making plots. You can also sort interactively by clicking the column headers in the `View()` window.
+You can also sort interactively by clicking the column headers in the `View()` window.
 
 ::: {.callout-note collapse="true"}
 ## Sorting with `order()`
@@ -817,7 +828,7 @@ table(reefs$system)
 
 ## Plot data
 
-Finally, you may want to plot your data. We will cover the basics here in base R. For a more in-depth treatment of plotting, see the *ggplot2* and *Data visualisation* modules.
+Finally, you may want to plot your data. We will cover the basics here in base R. For a more in-depth treatment of plotting, check out our *ggplot2* and *Data visualisation* [modules](https://palaeoverse.org/training/modules/).
 
 ### Histograms
 
@@ -833,7 +844,7 @@ hist(reefs$lat,
   breaks = lat_bins, col = "grey",
   main = "Reef latitudes", xlab = "Latitude (°)"
 )
-hist(reefs_coral$lat, breaks = lat_bins, col = "orange", add = TRUE)
+hist(coral_reefs$lat, breaks = lat_bins, col = "orange", add = TRUE)
 legend("topleft",
   legend = c("All reefs", "Coral reefs"),
   fill = c("grey", "orange")
@@ -845,7 +856,7 @@ legend("topleft",
 ::: {.callout-note collapse="true"}
 ## Coral reefs outside the tropics
 
-Today, coral reefs are mostly limited to the (sub-)tropics (roughly 30°S to 30°N). In this dataset, however, many coral reefs, and reefs more broadly (e.g. sponge reefs), plot well outside that band, some as far north as 80°N. This is the same issue as before: these are **present-day** coordinates, and many of these reefs formed somewhere else on a moving plate, often during times when the climate was warmer than today.
+Today, coral reefs are mostly limited to the (sub-)tropics (roughly 30°S to 30°N). In this dataset, many reefs plot well outside that band, some as far north as 80°N. This is because 1) the reefs dataset includes both warm-water and cold-water coral reefs, as well as reefs built by other organisms (e.g. sponges), and 2) we are plotting the **present-day** coordinates, and many of these reefs formed somewhere else on a moving plate, often during times when the climate was warmer than today.
 :::
 
 ### Scatterplots
@@ -856,13 +867,15 @@ Scatterplots show the relationship between two variables. Plotting longitude aga
 #| label: plotting-map
 
 plot(lat ~ lng,
-  data = reefs, pch = 19, col = "grey",
-  xlab = "Longitude (°)", ylab = "Latitude (°)", main = "Reef locations"
+  data = reefs, pch = 21, col = "black", bg = "grey",
+  xlab = "Longitude (°)", ylab = "Latitude (°)", 
+  main = "Reef locations"
 )
-points(lat ~ lng, data = reefs_coral, pch = 19, col = "orange")
+points(lat ~ lng, data = coral_reefs, pch = 22, col = "black", bg = "orange")
 legend("bottomleft",
   legend = c("All reefs", "Coral reefs"),
-  col = c("grey", "orange"), pch = 19
+  col = c("black"),
+  pt.bg = c("grey", "orange"), pch = c(21, 22)
 )
 ```
 
@@ -875,7 +888,7 @@ Boxplots compare the distribution of a variable between groups. The thick line s
 ```{r}
 #| label: plotting-boxplot
 
-boxplot(lat ~ is_coral,
+boxplot(lat ~ is_coral_reef,
   data = reefs, col = c("grey", "orange"),
   names = c("Other reefs", "Coral reefs"),
   xlab = "", ylab = "Latitude (°)", main = "Reef latitudes"
@@ -883,8 +896,8 @@ boxplot(lat ~ is_coral,
 
 # Mean latitude of each group
 mean_lat <- c(
-  mean(reefs$lat[!reefs$is_coral]),
-  mean(reefs$lat[reefs$is_coral])
+  mean(reefs$lat[!reefs$is_coral_reef]),
+  mean(reefs$lat[reefs$is_coral_reef])
 )
 
 # The boxes sit at positions 1 and 2 on the x-axis
@@ -905,7 +918,7 @@ Now it is your turn. Use the `penguins` dataset that you have already loaded to 
 ::: {.callout-tip collapse="true"}
 ## Exercise 4: Solution
 
-**1. Subset the data to look at just the *Adelie* and *Gentoo* species.**
+1. Subset the data to look at just the *Adelie* and *Gentoo* species.
 
 ```{r}
 #| label: penguins-subset
@@ -914,11 +927,11 @@ penguins_subset <- subset(penguins, species %in% c("Adelie", "Gentoo"))
 
 # species is a factor, so it still remembers Chinstrap as a level, even
 # though no rows are left. droplevels() removes it, so it will not appear as
-# an empty group in plots.
+# an empty group in plots
 penguins_subset$species <- droplevels(penguins_subset$species)
 ```
 
-**2. Plot the relationship between bill length and bill depth. Colour the points by species.**
+2. Plot the relationship between bill length and bill depth. Colour the points by species.
 
 ```{r}
 #| label: penguins-scatterplot
@@ -938,7 +951,7 @@ legend("topright",
 )
 ```
 
-**3. Add a column that calculates the ratio of bill length to bill depth.**
+3. Add a column that calculates the ratio of bill length to bill depth.
 
 ```{r}
 #| label: penguins-new-col
@@ -946,7 +959,7 @@ legend("topright",
 penguins_subset$bill_ratio <- penguins_subset$bill_len / penguins_subset$bill_dep
 ```
 
-**4. Make a boxplot comparing the bill ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the bills differ between the two species?**
+4. Make a boxplot comparing the bill ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the bills differ between the two species?
 
 ```{r}
 #| label: penguins-boxplot
@@ -957,10 +970,12 @@ boxplot(bill_ratio ~ species,
   main = "Bill ratio by species"
 )
 
-# Mean ratio for each species (na.rm = TRUE skips the missing values)
+# Mean ratio for each species (na.rm = TRUE to skip missing values)
 mean_ratio <- c(
-  mean(penguins_subset$bill_ratio[penguins_subset$species == "Adelie"], na.rm = TRUE),
-  mean(penguins_subset$bill_ratio[penguins_subset$species == "Gentoo"], na.rm = TRUE)
+  mean(penguins_subset$bill_ratio[penguins_subset$species == "Adelie"], 
+    na.rm = TRUE),
+  mean(penguins_subset$bill_ratio[penguins_subset$species == "Gentoo"], 
+    na.rm = TRUE)
 )
 points(1:2, mean_ratio, pch = 18, cex = 2)
 ```
@@ -1015,7 +1030,7 @@ ifelse(y > 0, "present", "absent")
 
 ### Writing functions
 
-For now, we will just dip our toes into the world of writing your own functions. To dive in deeper, check out the *Writing functions* module.
+For now, we will just dip our toes into the world of writing your own functions. To dive in deeper, check out our *Writing functions* [modules](https://palaeoverse.org/training/modules/).
 
 We will write a basic function together to understand its structure. Palaeoverse team members Lewis and Erin are both avid runners (or at least try to be!) but are having trouble comparing how far they ran. We can help them convert between miles and kilometres:
 
@@ -1080,9 +1095,11 @@ We can make this function more flexible to convert in either direction. The `fro
 
 convert_distance <- function(distance, from = "mi") {
   if (from == "mi") {
-    distance * 1.609344 # miles to km
+    # miles to km
+    distance * 1.609344
   } else {
-    distance / 1.609344 # km to miles
+    # km to miles
+    distance / 1.609344
   }
 }
 
@@ -1153,7 +1170,7 @@ table(reefs$system)[systems]
 
 Everything we have done so far in this tutorial has relied on functions that are available in base R. However, there is a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
 
-You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Either way, you have access to the tens of thousands of packages available on CRAN, the main repository for R packages. Note that you only need to install a package once; after that, it lives in your library:
+You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Either way, you have access to the tens of thousands of packages available on [CRAN](https://cran.r-project.org), the main repository for R packages. Note that you only need to install a package once; after that, it lives in your library:
 
 ```{r}
 #| label: install-packages
@@ -1170,7 +1187,7 @@ Prior to using any of the functions in a package, you will need to load it with 
 library(palaeoverse)
 ```
 
-Packages can also contain data. In fact, the reefs dataset we have been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
+Packages can also contain data. In fact, the `reefs` dataset we have been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
 
 Functions in packages have help pages too, which you can open with `?` as before. For an overview of a package and all of its functions, use `help(package = ...)`:
 
@@ -1180,8 +1197,6 @@ Functions in packages have help pages too, which you can open with `?` as before
 
 help(package = "palaeoverse")
 ```
-
-See *Where to find help* in [Getting started with R and RStudio](r-rstudio.qmd) for more ways to get help.
 
 ## Debugging
 
@@ -1256,13 +1271,14 @@ means(ages)
 "23.0" + 1
 ```
 
-**`object of type 'closure' is not subsettable`**: you have tried to select part of a function as if it were data. This *usually* happens when you forget to create (or load) a data frame, and its name happens to also be the name of a function, such as `data` or `df`. "Closure" is essentially R's technical name for a function:
+**`object of type 'closure' is not subsettable`**: you have tried to select part of a function as if it were data. This usually happens when you forget to create (or load) a data frame, and its name happens to also be the name of a function, such as `data` or `df`. "Closure" is essentially R's technical name for a function:
 
 ```{r}
 #| label: debug-closure
 #| error: true
 
-# We have not created a "data" object, so R uses the data() function:
+# We have not created a "data" object, so R tries to
+# subset the data() function:
 data[["column"]]
 ```
 
@@ -1289,7 +1305,7 @@ The hardest bugs to find are the ones where R does not complain at all, or only 
 mean(reefs$year)
 ```
 
-Or, using `=` instead of `==` inside `subset()` does not filter anything. R warns that the argument is ignored and quietly returns the **whole** dataset:
+Or, using `=` instead of `==` inside `subset()` does not filter anything. R warns that the argument is ignored and quietly returns the whole dataset:
 
 ```{r}
 #| label: debug-silent-subset
@@ -1310,7 +1326,7 @@ When something goes wrong, work through these steps:
 2. Find the line that breaks: Run your code one line at a time until the problem appears
 3. Check your objects: Inspect the objects used on that line with `class()`, `str()`, or `head()`. Are they what you expected?
 4. Simplify: Strip the code back to the smallest example that still shows the problem. Often you will spot the bug while doing this
-5. Start fresh: Restart R (in RStudio: *Session* > *Restart R*) and run your script from the top. Code that only works because of an object you created earlier in the console is a bug waiting to happen, and this is also the best test that your analysis is reproducible
+5. Start fresh: Restart R (in RStudio: **Session** > **Restart R**) and run your script from the top. Code that only works because of an object you created earlier in the console is a bug waiting to happen, and this is also the best test that your analysis is reproducible
 
 If an error happens deep inside a function, running `traceback()` straight afterwards shows the chain of function calls that led to it.
 
@@ -1320,7 +1336,7 @@ If you are still stuck:
 
 - Read the help page: `?function_name` explains what each argument expects, and the examples at the bottom show it working
 - Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (e.g. Claude, ChatGPT) can also be helpful, but always check their code, as they can be confidently wrong
-- Explain it to someone else: Talking through what each line *should* do, even to a rubber duck, is surprisingly effective at revealing what it *actually* does
+- Explain it to someone else: Talking through what each line should do, even to a rubber duck, is surprisingly effective at revealing what it actually does
 - Ask with a reproducible example: When asking someone for help, include the smallest piece of code that shows the problem, using data that they can run too. The [reprex](https://reprex.tidyverse.org) package makes this easy.
 
 ::: {.callout-caution}
@@ -1363,29 +1379,36 @@ hist(reefs_jurassic$lat, breaks = lat_bins)
 3. The missing comma before `breaks` causes a syntax error (`unexpected symbol`).
 :::
 
+For more tips on debugging, check out our [Debugging with reprex() and browser()](https://palaeoverse.org/training/modules/browser_reprex/) module.
+
 ## Wrap-up
 
 Hopefully this tutorial has given you a solid foundation in R and the confidence to start working with your own data.
 
 In this tutorial, you have:
 
-- run code, created objects, and used functions
-- stored data in vectors, data frames, and lists, and selected the parts you need
-- imported and inspected datasets with `read.csv()`, `str()`, and `summary()`
-- wrangled data by adding columns, subsetting, sorting, combining, and tabulating
-- visualised data with histograms, scatterplots, and boxplots
-- made decisions with if/else statements, written your own functions, and repeated tasks with loops
-- installed and loaded packages, and found help
-- learned how to read error messages and debug your code
+- Run code, created objects, and used functions
+- Stored data in vectors, data frames, and lists, and selected the parts you need
+- Imported and inspected datasets with `read.csv()`, `str()`, and `summary()`
+- Wrangled data by adding columns, subsetting, sorting, combining, and tabulating
+- Visualised data with histograms, scatterplots, and boxplots
+- Made decisions with if/else statements, written your own functions, and repeated tasks with loops
+- Installed and loaded packages, and found help
+- Learned how to read error messages and debug your code
 
-## Resources
-
-- [Basic R syntax](https://swirlstats.com/students.html){target="_blank"}
-- [An introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf){target="_blank"}
-
-### Related modules
+## Related modules
 
 - For practice manipulating data frames using the tidyverse (`dplyr`), see the *tidyverse* module
 - For cleaning and preparing data for analysis, see the *Data cleaning* and *Data exploration* modules
 - For more on plotting, see the *ggplot2* and *Data visualisation* modules
 - For more on writing your own functions, see the *Writing functions* module
+- For more on debugging, see the *Debugging with reprex() and browser()* module
+
+## Additional Resources
+
+- [Basic R syntax](https://swirlstats.com/students.html){target="_blank"}
+- [An Introduction to R](https://intro2r.com){target="_blank"}
+- [An Introduction to R - CRAN](https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf){target="_blank"}
+- [Hands-On Programming with R](https://jjallaire.github.io/hopr/){target="_blank"}
+- [R for Data Science](https://r4ds.had.co.nz/introduction.html){target="_blank"}
+- [Advanced R](https://adv-r.hadley.nz){target="_blank"}
