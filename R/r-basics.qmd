@@ -569,7 +569,7 @@ The `penguins` dataset contains measurements of three penguin species from the P
 
 ### Read and write datasets
 
-In most cases, you are going to want to use your own dataset and you certainly do not want to type these out by hand in R. Datasets can come in various formats, but one of the most common formats is a comma-separated values (`.csv`) file. In R, we can load this type of file using `read.csv()`. Here, we will use a dataset of Phanerozoic reef occurrences from the [PaleoReefs Database (PARED)](https://www.paleo-reefs.pal.uni-erlangen.de) ([download the dataset](reefs.csv){download="reefs.csv"}). This dataset includes multiple variables (columns) including `lng` (present-day geographic longitude), `lat` (present-day geographic latitude), `interval` (stratigraphic interval the reef belongs to), `biota_main` (main biota present in the reef) and many more:
+In most cases, you are going to want to use your own dataset and you certainly do not want to type these out by hand in R. Datasets can come in various formats, but one of the most common formats is a comma-separated values (`.csv`) file. In R, we can load this type of file using `read.csv()`. Here, we will use a dataset of Phanerozoic reef occurrences from the [PaleoReefs Database (PARED)](https://www.paleo-reefs.pal.uni-erlangen.de){target="_blank"} ([download the dataset](reefs.csv){download="reefs.csv"}). This dataset includes multiple variables (columns) including `lng` (present-day geographic longitude), `lat` (present-day geographic latitude), `interval` (stratigraphic interval the reef belongs to), `biota_main` (main biota present in the reef) and many more:
 
 ```{r}
 #| label: read-data
@@ -578,7 +578,7 @@ In most cases, you are going to want to use your own dataset and you certainly d
 reefs <- read.csv("reefs.csv")
 ```
 
-`read.csv()` looks for files relative to your **working directory**, so "reefs.csv" must be saved there for this to work. If you are working in an RStudio Project (see [Introduction to R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
+`read.csv()` looks for files relative to your **working directory**, so "reefs.csv" must be saved there for this to work. If you are working in an RStudio Project (see [Getting started with R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
 
@@ -595,7 +595,7 @@ write.csv(reefs, "reefs_updated.csv", row.names = FALSE)
 If a file with the same name already exists, R will often overwrite it without warning (depending on the function). Use a new file name (e.g. `reefs_updated.csv`) or location to avoid replacing your original data.
 :::
 
-Similar functions exist for other file formats. The table below lists some of the most common ones using base R. Packages extend this to many other formats. For example, the [readxl](https://readxl.tidyverse.org) package reads Excel files (`.xlsx`, `.xls`) with `read_excel()`.
+Similar functions exist for other file formats. The table below lists some of the most common ones using base R. Packages extend this to many other formats. For example, the [readxl](https://readxl.tidyverse.org){target="_blank"} package reads Excel files (`.xlsx`, `.xls`) with `read_excel()`.
 
   | File type                                     | Read                  | Write                     |
   | :-------------------------------------------- | :-------------------- | :------------------------ |
@@ -735,7 +735,7 @@ reefs_tropics <- reefs[reefs$lat < 23.5 & reefs$lat > -23.5, ]
 ::: {.callout-note collapse="true"}
 ## Why might this be problematic when analysing fossil reefs?
 
-The `lat` and `lng` columns are **present-day** coordinates. Plates have moved since these reefs formed, so a reef that sits in the tropics today may have formed far outside them, and vice versa. For questions about past environments, you need **palaeocoordinates**: where each reef was when it formed. The `palaeoverse` package can estimate these with `palaeorotate()`.
+The `lat` and `lng` columns are **present-day** coordinates. Plates have moved since these reefs formed, so a reef that sits in the tropics today may have formed far outside them, and vice versa. For questions about past environments, you need **palaeocoordinates**: where each reef was when it formed. The [palaeoverse](https://palaeoverse.palaeoverse.org){target="_blank"} package can estimate these with `palaeorotate()`.
 :::
 
 ### Sort
@@ -828,7 +828,7 @@ table(reefs$system)
 
 ## Plot data
 
-Finally, you may want to plot your data. We will cover the basics here in base R. For a more in-depth treatment of plotting, check out our *ggplot2* and *Data visualisation* [modules](https://palaeoverse.org/training/modules/).
+Finally, you may want to plot your data. We will cover the basics here in base R. For a more in-depth treatment of plotting, check out our *ggplot2* and *Data visualisation* [modules](https://palaeoverse.org/training/modules/){target="_blank"}.
 
 ### Histograms
 
@@ -1030,7 +1030,7 @@ ifelse(y > 0, "present", "absent")
 
 ### Writing functions
 
-For now, we will just dip our toes into the world of writing your own functions. To dive in deeper, check out our *Writing functions* [modules](https://palaeoverse.org/training/modules/).
+For now, we will just dip our toes into the world of writing your own functions. To dive in deeper, check out our *Writing functions* [modules](https://palaeoverse.org/training/modules/){target="_blank"}.
 
 We will write a basic function together to understand its structure. Palaeoverse team members Lewis and Erin are both avid runners (or at least try to be!) but are having trouble comparing how far they ran. We can help them convert between miles and kilometres:
 
@@ -1065,6 +1065,8 @@ Once it is written, use it to answer these:
 ::: {.callout-tip collapse="true"}
 ## Exercise 5: Solution
 
+First, write the function. There are 1.609344 km in a mile, so divide by that:
+
 ```{r}
 #| label: solution-km-to-mi
 
@@ -1076,16 +1078,37 @@ km_to_mi <- function(km) {
   # What gets returned
   return(mi)
 }
+```
 
-# 1. A 5 km parkrun
+1. How many miles is a 5 km parkrun?
+
+```{r}
+#| label: solution-km-to-mi-5k
+
 km_to_mi(5)
+```
 
-# 2. A 10 km race
+A 5 km parkrun is about 3.1 miles.
+
+2. How many miles is a 10 km race?
+
+```{r}
+#| label: solution-km-to-mi-10k
+
 km_to_mi(10)
+```
 
-# 3. All three in one go
+A 10 km race is about 6.2 miles.
+
+3. Convert a 5 km, 10 km and 21.1 km race all in one go.
+
+```{r}
+#| label: solution-km-to-mi-all
+
 km_to_mi(c(5, 10, 21.1))
 ```
+
+As division is vectorised, `km_to_mi()` works on a whole vector at once, with no extra code needed. A half marathon (21.1 km) is about 13.1 miles.
 :::
 
 We can make this function more flexible to convert in either direction. The `from` argument says which units `distance` is in, and an if/else statement decides which conversion to apply. Giving `from` a default value (`from = "mi"`) means you only need to supply it when converting from kilometres:
@@ -1170,7 +1193,7 @@ table(reefs$system)[systems]
 
 Everything we have done so far in this tutorial has relied on functions that are available in base R. However, there is a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
 
-You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Either way, you have access to the tens of thousands of packages available on [CRAN](https://cran.r-project.org), the main repository for R packages. Note that you only need to install a package once; after that, it lives in your library:
+You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Either way, you have access to the tens of thousands of packages available on [CRAN](https://cran.r-project.org){target="_blank"}, the main repository for R packages. Note that you only need to install a package once; after that, it lives in your library:
 
 ```{r}
 #| label: install-packages
@@ -1187,7 +1210,7 @@ Prior to using any of the functions in a package, you will need to load it with 
 library(palaeoverse)
 ```
 
-Packages can also contain data. In fact, the `reefs` dataset we have been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
+Packages can also contain data. In fact, the `reefs` dataset we have been using is included in [palaeoverse](https://palaeoverse.palaeoverse.org){target="_blank"}, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
 
 Functions in packages have help pages too, which you can open with `?` as before. For an overview of a package and all of its functions, use `help(package = ...)`:
 
@@ -1337,7 +1360,7 @@ If you are still stuck:
 - Read the help page: `?function_name` explains what each argument expects, and the examples at the bottom show it working
 - Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (e.g. Claude, ChatGPT) can also be helpful, but always check their code, as they can be confidently wrong
 - Explain it to someone else: Talking through what each line should do, even to a rubber duck, is surprisingly effective at revealing what it actually does
-- Ask with a reproducible example: When asking someone for help, include the smallest piece of code that shows the problem, using data that they can run too. The [reprex](https://reprex.tidyverse.org) package makes this easy.
+- Ask with a reproducible example: When asking someone for help, include the smallest piece of code that shows the problem, using data that they can run too. The [reprex](https://reprex.tidyverse.org){target="_blank"} package makes this easy.
 
 ::: {.callout-caution}
 ## Exercise 6: Find the bugs
@@ -1379,7 +1402,7 @@ hist(reefs_jurassic$lat, breaks = lat_bins)
 3. The missing comma before `breaks` causes a syntax error (`unexpected symbol`).
 :::
 
-For more tips on debugging, check out our [Debugging with reprex() and browser()](https://palaeoverse.org/training/modules/browser_reprex/) module.
+For more tips on debugging, check out our [Debugging with reprex() and browser()](https://palaeoverse.org/training/modules/browser_reprex/){target="_blank"} module.
 
 ## Wrap-up
 
@@ -1408,7 +1431,6 @@ In this tutorial, you have:
 
 - [Basic R syntax](https://swirlstats.com/students.html){target="_blank"}
 - [An Introduction to R](https://intro2r.com){target="_blank"}
-- [An Introduction to R - CRAN](https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf){target="_blank"}
 - [Hands-On Programming with R](https://jjallaire.github.io/hopr/){target="_blank"}
 - [R for Data Science](https://r4ds.had.co.nz/introduction.html){target="_blank"}
 - [Advanced R](https://adv-r.hadley.nz){target="_blank"}
