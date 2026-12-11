@@ -738,18 +738,16 @@ You can also use square brackets, as introduced above. Let's look at just the co
 reefs_coral <- reefs[reefs$biota_main == "Corals", ]
 ```
 
-Maybe you're interested in a certain modern-day latitudinal range (tropics):
+You may also want to subset the data to a certain latitudinal range, for example the tropics:
 
 ```{r}
 #| label: reef-subset-lat
 
-reefs_lat <- reefs[reefs$lat < 23.5 & reefs$lat > -23.5, ]
+reefs_tropics <- reefs[reefs$lat < 23.5 & reefs$lat > -23.5, ]
 ```
 
-*Consider: why might this approach be problematic when analysing fossil reefs?*
-
 ::: {.callout-note collapse="true"}
-## Answer: modern latitude vs. palaeolatitude
+## Why might this be misleading when analysing fossil reefs?
 
 The `lat` and `lng` columns are **present-day** coordinates. Plates have moved since these reefs formed, so a reef that sits in the tropics today may have formed far outside them, and vice versa. For questions about past environments, you need **palaeocoordinates**: where each reef was when it formed. The `palaeoverse` package can estimate these with `palaeorotate()`.
 :::
@@ -869,9 +867,9 @@ legend("topleft",
 ```
 
 ::: {.callout-note collapse="true"}
-## Answer: coral reefs outside the tropics
+## Coral reefs outside the tropics
 
-Today, coral reefs are mostly limited to the tropics (roughly 23.5°S to 23.5°N). In this dataset, however, many coral reefs plot well outside that band, some as far north as 80°N. This is the same issue as before: these are **present-day** coordinates, and many of these reefs formed somewhere else on a moving plate, often during times when the climate was warmer than today.
+Today, coral reefs are mostly limited to the (sub-)tropics (roughly 30°S to 30°N). In this dataset, however, many coral reefs, and reefs more broadly (e.g. sponge reefs), plot well outside that band, some as far north as 80°N. This is the same issue as before: these are **present-day** coordinates, and many of these reefs formed somewhere else on a moving plate, often during times when the climate was warmer than today.
 :::
 
 ### Scatterplots
