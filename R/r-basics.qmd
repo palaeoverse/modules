@@ -746,15 +746,40 @@ The `lat` and `lng` columns are **present-day** coordinates. Plates have moved s
 
 ### Sort
 
-To sort your data, use `order()` inside the square brackets. You can also sort interactively when viewing the dataset in RStudio with `View()`:
+To sort your data, you can use `sort_by()` and specify which column(s) to sort by with a **formula**. In R, a formula is defined with a tilde `~` followed by column names:
 
 ```{r}
 #| label: reef-sort
 
 # Arrange reefs into descending order by citation year
+reefs_sorted <- sort_by(reefs, ~ year, decreasing = TRUE)
+head(reefs_sorted[, c("name", "system", "year")])
+```
+
+To sort by more than one column, join them with `+`. Here, reefs are sorted by geological system, and then by year within each system:
+
+```{r}
+#| label: reef-sort-multiple
+
+reefs_sorted <- sort_by(reefs, ~ system + year)
+head(reefs_sorted[, c("name", "system", "year")])
+```
+
+You'll come across formulas again when we start making plots. You can also sort interactively when viewing the dataset in RStudio with `View()`.
+
+::: {.callout-note collapse="true"}
+## Sorting with `order()`
+
+`sort_by()` was added to R in 2024. In older code, you'll often see the same thing done with `order()` inside square brackets. `order()` returns the row positions in sorted order, which are then used to select the rows:
+
+```{r}
+#| label: reef-sort-order
+
 reefs_sorted <- reefs[order(reefs$year, decreasing = TRUE), ]
 head(reefs_sorted[, c("name", "system", "year")])
 ```
+
+:::
 
 ### Combine
 
@@ -857,7 +882,7 @@ legend("bottomleft",
 )
 ```
 
-The `~` (tilde) means "plotted against": `lat ~ lng` puts latitude on the y-axis and longitude on the x-axis. The `data` argument tells R which data frame to find these columns in.
+The `~` (tilde) means "plotted against" (recall formulas above): `lat ~ lng` puts latitude on the y-axis and longitude on the x-axis. The `data` argument tells R which data frame to find these columns in.
 
 ### Boxplots
 
