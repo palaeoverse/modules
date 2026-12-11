@@ -227,7 +227,7 @@ class("Neogene")
 class(TRUE)
 ```
 
-A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You'll meet one in the `iris` dataset later on:
+A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You'll meet some in the `penguins` dataset later on:
 
 ```{r}
 #| label: factors
@@ -571,12 +571,14 @@ data()
 And also load them by name:
 
 ```{r}
-#| label: iris-data
+#| label: penguins-data
 
-data(iris)
+data(penguins)
 # View first five rows
-head(iris, n = 5)
+head(penguins, n = 5)
 ```
+
+The `penguins` dataset contains measurements of three penguin species from the Palmer Archipelago, Antarctica. It was added to R in version 4.5.0, so if `data(penguins)` doesn't work, update R to the latest version.
 
 ### Read and write datasets
 
@@ -646,11 +648,11 @@ Tip: In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer.
 ::: {.callout-caution}
 ## Exercise 3: Practise syntax with a dataset
 
-Using the built-in `iris` dataset you loaded above, answer the following with the functions from this section.
+Using the built-in `penguins` dataset you loaded above, answer the following with the functions from this section.
 
 1. How many rows and columns does it have?
 2. What are the column names, and what class is each column?
-3. What is the mean `Sepal.Length`?
+3. What is the mean `body_mass`?
 4. Does the dataset contain any missing values?
 :::
 
@@ -660,49 +662,50 @@ Using the built-in `iris` dataset you loaded above, answer the following with th
 **1. How many rows and columns does it have?**
 
 ```{r}
-#| label: iris-dim
+#| label: penguins-dim
 
-dim(iris)
-nrow(iris)
-ncol(iris)
+dim(penguins)
+nrow(penguins)
+ncol(penguins)
 ```
 
-`iris` has 150 rows and 5 columns.
+`penguins` has 344 rows and 8 columns.
 
 **2. What are the column names, and what class is each column?**
 
 ```{r}
-#| label: iris-names-class
+#| label: penguins-names-class
 #| output-fold: true
 #| output-summary: "Output"
 
-names(iris)
-str(iris)
+names(penguins)
+str(penguins)
 ```
 
-The four measurement columns (`Sepal.Length`, `Sepal.Width`, `Petal.Length`, `Petal.Width`) are `numeric`, and `Species` is a `factor` with three levels.
+`species`, `island`, and `sex` are `factor`s. The measurement columns (`bill_len`, `bill_dep`, `flipper_len`, `body_mass`) and `year` are numbers: `str()` shows them as `num` or `int` (integer).
 
-**3. What is the mean `Sepal.Length`?**
+**3. What is the mean `body_mass`?**
 
 ```{r}
-#| label: iris-mean
+#| label: penguins-mean
 
-mean(iris$Sepal.Length)
+mean(penguins$body_mass)
+mean(penguins$body_mass, na.rm = TRUE)
 ```
 
-The mean sepal length is about 5.84 cm.
+`mean()` returns `NA` because some values are missing. With `na.rm = TRUE`, the mean body mass is about 4,202 g.
 
 **4. Does the dataset contain any missing values?**
 
 ```{r}
-#| label: iris-na
+#| label: penguins-na
 
-anyNA(iris)
-sum(is.na(iris))
-colSums(is.na(iris))
+anyNA(penguins)
+sum(is.na(penguins))
+colSums(is.na(penguins))
 ```
 
-No. `anyNA()` returns `FALSE`, and there are no `NA` values in any column.
+Yes. There are 19 missing values: two in each of the measurement columns, and 11 in `sex`.
 :::
 
 ## Wrangle data
@@ -918,78 +921,78 @@ points(1:2, mean_lat, pch = 18, cex = 2)
 ::: {.callout-caution}
 ## Exercise 4: Practise wrangling and plotting data
 
-Now it's your turn. Use the `iris` dataset that you've already loaded to do the following:
+Now it's your turn. Use the `penguins` dataset that you've already loaded to do the following:
 
-1. Subset the data to look at just the *setosa* and *versicolor* species
-2. Plot the relationship between petal length and width. Colour the points by species
-3. Add a column that calculates the ratio of petal length to width
-4. Make a boxplot comparing the petal ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the petal dimensions differ between the two species?
+1. Subset the data to look at just the *Adelie* and *Gentoo* species
+2. Plot the relationship between bill length and bill depth. Colour the points by species
+3. Add a column that calculates the ratio of bill length to bill depth
+4. Make a boxplot comparing the bill ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the bills differ between the two species?
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Exercise 4: Solution
 
-**1. Subset the data to look at just the *setosa* and *versicolor* species.**
+**1. Subset the data to look at just the *Adelie* and *Gentoo* species.**
 
 ```{r}
-#| label: iris-subset
+#| label: penguins-subset
 
-iris_subset <- subset(iris, Species %in% c("setosa", "versicolor"))
+penguins_subset <- subset(penguins, species %in% c("Adelie", "Gentoo"))
 
-# Species is a factor, so it still remembers virginica as a level, even
+# species is a factor, so it still remembers Chinstrap as a level, even
 # though no rows are left. droplevels() removes it, so it won't appear as
 # an empty group in plots.
-iris_subset$Species <- droplevels(iris_subset$Species)
+penguins_subset$species <- droplevels(penguins_subset$species)
 ```
 
-**2. Plot the relationship between petal length and width. Colour the points by species.**
+**2. Plot the relationship between bill length and bill depth. Colour the points by species.**
 
 ```{r}
-#| label: iris-scatterplot
+#| label: penguins-scatterplot
 
-plot(Petal.Width ~ Petal.Length,
-  data = iris_subset, pch = 19, col = "steelblue",
-  xlab = "Petal length (cm)", ylab = "Petal width (cm)",
-  main = "Iris petal dimensions"
+plot(bill_dep ~ bill_len,
+  data = penguins_subset, pch = 19, col = "steelblue",
+  xlab = "Bill length (mm)", ylab = "Bill depth (mm)",
+  main = "Penguin bill dimensions"
 )
-points(Petal.Width ~ Petal.Length,
-  data = subset(iris_subset, Species == "versicolor"),
+points(bill_dep ~ bill_len,
+  data = subset(penguins_subset, species == "Gentoo"),
   pch = 19, col = "orange"
 )
-legend("topleft",
-  legend = c("setosa", "versicolor"),
+legend("topright",
+  legend = c("Adelie", "Gentoo"),
   col = c("steelblue", "orange"), pch = 19
 )
 ```
 
-**3. Add a column that calculates the ratio of petal length to width.**
+**3. Add a column that calculates the ratio of bill length to bill depth.**
 
 ```{r}
-#| label: iris-new-col
+#| label: penguins-new-col
 
-iris_subset$Petal.Ratio <- iris_subset$Petal.Length / iris_subset$Petal.Width
+penguins_subset$bill_ratio <- penguins_subset$bill_len / penguins_subset$bill_dep
 ```
 
-**4. Make a boxplot comparing the petal ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the petal dimensions differ between the two species?**
+**4. Make a boxplot comparing the bill ratios between the two species. Plot the mean ratio values as points on top of the boxplot. How do the bills differ between the two species?**
 
 ```{r}
-#| label: iris-boxplot
+#| label: penguins-boxplot
 
-boxplot(Petal.Ratio ~ Species,
-  data = iris_subset, col = c("steelblue", "orange"),
-  xlab = "Species", ylab = "Petal length / width ratio",
-  main = "Petal ratio by species"
+boxplot(bill_ratio ~ species,
+  data = penguins_subset, col = c("steelblue", "orange"),
+  xlab = "Species", ylab = "Bill length / depth ratio",
+  main = "Bill ratio by species"
 )
 
-# Mean ratio for each species
+# Mean ratio for each species (na.rm = TRUE skips the missing values)
 mean_ratio <- c(
-  mean(iris_subset$Petal.Ratio[iris_subset$Species == "setosa"]),
-  mean(iris_subset$Petal.Ratio[iris_subset$Species == "versicolor"])
+  mean(penguins_subset$bill_ratio[penguins_subset$species == "Adelie"], na.rm = TRUE),
+  mean(penguins_subset$bill_ratio[penguins_subset$species == "Gentoo"], na.rm = TRUE)
 )
 points(1:2, mean_ratio, pch = 18, cex = 2)
 ```
 
-We see clear separation between the two species in terms of their petal dimensions. *versicolor* has larger petals than *setosa*. The petal shape also differs between species: *versicolor* petals have a lower aspect ratio than *setosa*, meaning that they are rounder.
+We see clear separation between the two species in terms of their bill dimensions. *Gentoo* penguins have longer but shallower bills than *Adelie* penguins, so their bill ratio is much higher: their bills are long and slender, whereas *Adelie* bills are shorter and stouter.
 :::
 
 ## Programming
