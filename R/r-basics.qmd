@@ -238,6 +238,16 @@ class(species)
 levels(species)
 ```
 
+Levels stick around even when no values use them. For example, if we keep only the *Acropora* values, *Porites* is still listed as a level, and will show up as an empty group in tables and plots. `droplevels()` removes any unused levels:
+
+```{r}
+#| label: factors-droplevels
+
+acropora <- species[species == "Acropora"]
+levels(acropora)
+levels(droplevels(acropora))
+```
+
 ::: {.callout-note}
 ## Mixing classes in R: type coercion
 
@@ -1277,13 +1287,13 @@ means(ages)
 "23.0" + 1
 ```
 
-**`object of type 'closure' is not subsettable`**: you tried to select part of a function as if it were data. This usually happens when you forget to create (or load) a data frame, and its name happens to also be the name of a function, such as `data` or `df`. "Closure" is R's technical name for a function:
+**`object of type 'closure' is not subsettable`**: you have tried to select part of a function as if it were data. This *usually* happens when you forget to create (or load) a data frame, and its name happens to also be the name of a function, such as `data` or `df`. "Closure" is essentially R's technical name for a function:
 
 ```{r}
 #| label: debug-closure
 #| error: true
 
-# We never created an object called "data", so R finds the data() function
+# We have not created a "data" object, so R use the data() function:
 data[["column"]]
 ```
 
