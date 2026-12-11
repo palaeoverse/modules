@@ -5,7 +5,7 @@ author:
   - Lewis A. Jones
   - Erin M. Dillon
 date: today
-categories: [r, 2hr]
+categories: [r]
 difficulty: Beginner
 image: _img/r-logo.png
 number-sections: true
@@ -43,8 +43,6 @@ knitr::knit_hooks$set(par = function(before, options, envir) {
 knitr::opts_chunk$set(par = TRUE)
 ```
 
-*Duration: 2 hours*
-
 ## Preamble
 
 In this tutorial, we will introduce you to some R basics. We will not be covering everything there is to know about R, but through this tutorial, we will get you up and running as quickly as possible.
@@ -56,7 +54,7 @@ By the end of this tutorial, you will be able to:
 - Write basic R code using objects, operators, and functions
 - Work with vectors, data frames, and lists
 - Import, inspect, wrangle, and plot a dataset
-- Automate repeated tasks with if/else statements, loops, and your own functions
+- Make decisions and automate tasks with if/else statements, loops, and your own functions
 - Install and use R packages
 - Find and fix errors in your code
 
@@ -65,9 +63,8 @@ To help cement your knowledge, there are multiple exercises throughout this tuto
 ::: {.callout-note}
 ## How exercises work
 
-- **Questions:** work out your answer in R first, then click the "Answers" box beneath the questions to check it.
-- **Hints and solutions:** click the boxes labelled "Hint" or "Solution" to reveal them, but do attempt the tasks yourself first!
-- **Your turn:** code chunks marked `___` are incomplete. Replace each `___` before running them locally.
+- **Exercises:** work through each task in R yourself first.
+- **Solutions:** click the "Solution" box beneath each exercise to reveal a worked answer and check your own.
 :::
 
 ## Getting started
@@ -157,9 +154,9 @@ round(3.14159, digits = 2)
 To find out which arguments a function takes, you can open its help page with `?`, for example `?seq`.
 
 ::: {.callout-note}
-## R Packages
+## R packages
 
-R provides thousands of functions by default, and individuals can write packages containing custom functions that other people can install and use. We will cover this later in the [R Packages](#r-packages) section.
+R provides thousands of functions by default, and individuals can write packages containing custom functions that other people can install and use. We will cover this later in the [R packages](#r-packages) section.
 :::
 
 ## Data structures
@@ -263,6 +260,7 @@ You can also coerce values yourself with the `as.*()` functions. If a value cann
 
 ```{r}
 #| label: explicit-coercion
+#| warning: true
 
 as.numeric(c("1", "2.5", "three"))
 as.character(23.06)
@@ -590,7 +588,7 @@ reefs <- read.csv("reefs.csv")
 ::: {.callout-note}
 ## Working directory
 
-`read.csv()` looks for files relative to your **working directory**. If you are working in an RStudio Project (see [Project Management with RStudio](project-management.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
+`read.csv()` looks for files relative to your **working directory**. If you are working in an RStudio Project (see [Project Management with RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 :::
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
@@ -639,7 +637,11 @@ summary(reefs)
 
 Notice that `summary()` reports `r sum(is.na(reefs$year))` `NA`s in the `year` column: some reefs have no publication year. Keep this in mind when you calculate summaries (see [Missing values](#missing-values)).
 
-Tip: In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer.
+::: {.callout-tip}
+## Viewing data in RStudio
+
+In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer.
+:::
 
 ::: {.callout-caution}
 ## Exercise 3: Practise syntax with a dataset
@@ -758,7 +760,7 @@ To sort your data, you can use `sort_by()` and specify which column(s) to sort b
 ```{r}
 #| label: reef-sort
 
-# Arrange reefs into descending order by citation year
+# Arrange reefs into descending order by publication year
 reefs_sorted <- sort_by(reefs, ~ year, decreasing = TRUE)
 head(reefs_sorted[, c("name", "system", "year")])
 ```
@@ -777,7 +779,7 @@ You will come across formulas again when we start making plots. You can also sor
 ::: {.callout-note collapse="true"}
 ## Sorting with `order()`
 
-`sort_by()` was added to R in 2024. In older code, you will often see the same thing done with `order()` inside square brackets. `order()` returns the row positions in sorted order, which are then used to select the rows:
+`sort_by()` was added in R 4.4.0 (2024), so if it does not work, update R to the latest version. In older code, you will often see the same thing done with `order()` inside square brackets. `order()` returns the row positions in sorted order, which are then used to select the rows:
 
 ```{r}
 #| label: reef-sort-order
@@ -1177,7 +1179,7 @@ table(reefs$system)[systems]
 
 Everything we have done so far in this tutorial has relied on functions that are available in base R. However, there is a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
 
-You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Note that you only need to install a package once; after that, it lives in your library:
+You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Either way, you have access to the tens of thousands of packages available on CRAN, the main repository for R packages. Note that you only need to install a package once; after that, it lives in your library:
 
 ```{r}
 #| label: install-packages
@@ -1185,8 +1187,6 @@ You can tap into this world through packages. An R package bundles together code
 
 install.packages("palaeoverse")
 ```
-
-This gives you access to the tens of thousands of packages available on CRAN, the main repository for R packages.
 
 Prior to using any of the functions in a package, you will need to load it with `library()`:
 
@@ -1198,23 +1198,16 @@ library(palaeoverse)
 
 Packages can also contain data. In fact, the reefs dataset we have been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
 
-To open the help page for a function, type `?` followed by its name. Help pages describe each argument and usually end with examples you can run. For an overview of a package and its functions, use `help(package = ...)`:
+Functions in packages have help pages too, which you can open with `?` as before. For an overview of a package and all of its functions, use `help(package = ...)`:
 
 ```{r}
 #| label: documentation
 #| eval: false
 
-# Help for a single function
-?mean
-?palaeorotate
-
-# Overview of a whole package
 help(package = "palaeoverse")
 ```
 
 See *Where to find help* in [Getting started with R and RStudio](r-rstudio.qmd) for more ways to get help.
-
-Are you feeling powerful yet?
 
 ## Debugging
 
@@ -1256,16 +1249,20 @@ Here are some of the most common errors you will meet, and what they usually mea
 mean(Ages)
 ```
 
-Note! A misspelled column name does not give this error. Asking for a column that does not exist quietly returns `NULL`, so the problem may only show up later on:
+::: {.callout-warning}
+## Misspelled column names
+
+A misspelled column name does not give this error. Asking for a column that does not exist quietly returns `NULL`, so the problem may only show up later on:
 
 ```{r}
 #| label: debug-missing-column
 
 # Wrong column name
 corals[["Genus"]]
- # The column is named "genus", not "Genus"
+# The column is named "genus", not "Genus"
 corals[["genus"]]
 ```
+:::
 
 **`could not find function "..."`**: either the function name is misspelled, or it comes from a package that has not been loaded with `library()`:
 
@@ -1291,7 +1288,7 @@ means(ages)
 #| label: debug-closure
 #| error: true
 
-# We have not created a "data" object, so R use the data() function:
+# We have not created a "data" object, so R uses the data() function:
 data[["column"]]
 ```
 
@@ -1305,8 +1302,7 @@ c(5.3 11.6)
 ```
 
 ```
-Error:
-! Syntax error: unexpected numeric constant
+Error: unexpected numeric constant in "c(5.3 11.6"
 ```
 
 ### Bugs without errors
@@ -1349,7 +1345,7 @@ If an error happens deep inside a function, running `traceback()` straight after
 If you are still stuck:
 
 - Read the help page: `?function_name` explains what each argument expects, and the examples at the bottom show it working
-- Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (Claude, ChatGPT, ...) can also be helpful...
+- Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (e.g. Claude, ChatGPT) can also be helpful, but always check their code, as they can be confidently wrong
 - Explain it to someone else: Talking through what each line *should* do, even to a rubber duck, is surprisingly effective at revealing what it *actually* does
 - Ask with a reproducible example: When asking someone for help, include the smallest piece of code that shows the problem, using data that they can run too. The [reprex](https://reprex.tidyverse.org) package makes this easy.
 
