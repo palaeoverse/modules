@@ -30,41 +30,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -320,10 +285,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-is-rstudio" id="toc-what-is-rstudio" class="nav-link" data-scroll-target="#what-is-rstudio"><span class="header-section-number">4</span> What is RStudio?</a></li>
   <li><a href="#why-use-rstudio" id="toc-why-use-rstudio" class="nav-link" data-scroll-target="#why-use-rstudio"><span class="header-section-number">5</span> Why use RStudio?</a></li>
   <li><a href="#navigating-the-rstudio-ide" id="toc-navigating-the-rstudio-ide" class="nav-link" data-scroll-target="#navigating-the-rstudio-ide"><span class="header-section-number">6</span> Navigating the RStudio IDE</a></li>
-  <li><a href="#where-to-find-help" id="toc-where-to-find-help" class="nav-link" data-scroll-target="#where-to-find-help"><span class="header-section-number">7</span> Where to find help</a></li>
-  <li><a href="#working-with-scripts-and-files" id="toc-working-with-scripts-and-files" class="nav-link" data-scroll-target="#working-with-scripts-and-files"><span class="header-section-number">8</span> Working with scripts and files</a></li>
-  <li><a href="#staying-organised" id="toc-staying-organised" class="nav-link" data-scroll-target="#staying-organised"><span class="header-section-number">9</span> Staying organised</a></li>
-  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">10</span> Resources</a></li>
+  <li><a href="#working-with-scripts-and-files" id="toc-working-with-scripts-and-files" class="nav-link" data-scroll-target="#working-with-scripts-and-files"><span class="header-section-number">7</span> Working with scripts and files</a></li>
+  <li><a href="#working-directories" id="toc-working-directories" class="nav-link" data-scroll-target="#working-directories"><span class="header-section-number">8</span> Working directories</a></li>
+  <li><a href="#rprojects" id="toc-rprojects" class="nav-link" data-scroll-target="#rprojects"><span class="header-section-number">9</span> RProjects</a></li>
+  <li><a href="#organising-your-project" id="toc-organising-your-project" class="nav-link" data-scroll-target="#organising-your-project"><span class="header-section-number">10</span> Organising your Project</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources"><span class="header-section-number">11</span> Resources</a></li>
   </ul>
 </nav>
     </div>
@@ -388,7 +354,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Navigate and open files, view objects, and access help</li>
 <li>Distinguish between the console and a script</li>
 </ul>
-<p>You’ll then be ready to launch a project and start coding in R.</p>
+<p>You’ll then be ready to create a script and start coding in R.</p>
 </section>
 <section id="what-is-r" class="level2" data-number="2">
 <h2 data-number="2" data-anchor-id="what-is-r"><span class="header-section-number">2</span> What is R?</h2>
@@ -397,8 +363,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>R is a language, not a program with menus – you tell R what to do by typing commands, which you can save, edit, and rerun</li>
 <li>R is free and open source – anyone can download it, read how it works, and contribute to it</li>
-<li>R was built by statisticians – it grew out of the S language and was created in the 1990s at the University of Auckland (it is now maintained by a global community)</li>
-<li>R is extended by packages – researchers share tools for specialised tasks as add-on packages, from fossil range analysis to phylogenetics</li>
+<li>R was built by statisticians – it grew out of the S language and was created in the 1990s at the University of Auckland (but is now maintained by a global community)</li>
+<li>R is extended by packages – researchers share tools for specialised tasks as add-on packages, from fossil range analysis to phylogenetics to running different types of models</li>
 </ul>
 </section>
 <section id="why-use-r" class="level2" data-number="3">
@@ -409,8 +375,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Your code records every step you took with your data. Others can check your work, and mistakes are much easier to spot (before Reviewer 2 does)</li>
 <li>Code written for one dataset works just as well on a hundred, so jobs that would eat your afternoon by hand are done before your tea finishes brewing</li>
 <li>You’re not limited to the options in someone else’s menu: if you can describe it, you can probably code it</li>
-<li><a href="https://cran.r-project.org" target="_blank">CRAN</a> hosts over 25,000 packages, most methods in our fields are available in R, and help is easy to find</li>
-<li>R is valued across academia, conservation, government, and industry, and once you’ve got the hang of it, picking up other programming languages gets a lot easier</li>
+<li><a href="https://cran.r-project.org" target="_blank">CRAN</a> hosts over 25,000 packages, most methods in our fields are available in R, and help is easy to find. Not sure where to start? Check out <a href="https://cran.r-project.org/web/views/" target="_blank">CRAN task views</a>; there’s even one for <a href="https://cran.r-project.org/web/views/Paleontology.html" target="_blank">palaeontology</a>!</li>
+<li>R is valued across academia, government, and industry, and once you’ve got the hang of it, picking up other programming languages gets a lot easier</li>
 </ul>
 </section>
 <section id="what-is-rstudio" class="level2" data-number="4">
@@ -437,13 +403,13 @@ Important
 <p>RStudio contains a variety of features presented in an accessible graphical interface that allows you to write and save code, with R running under the hood.</p>
 <p>With RStudio, you can:</p>
 <ul>
-<li>Write code within scripts that can be formatted, saved, edited, and reused</li>
-<li>Manage working directories using Projects (we’ll get to this in a bit!)</li>
-<li>Publish and share slides, reports, and apps</li>
 <li>Easily access data and objects</li>
 <li>Preview plots and data in real time</li>
 <li>Receive automated coding and debugging assistance (e.g.&nbsp;code completion and syntax highlighting)</li>
 <li>Access documentation for packages and functions</li>
+<li>Write code within scripts that can be formatted, saved, edited, and reused</li>
+<li>Manage working directories using Projects (we’ll get to this in a bit!)</li>
+<li>Publish and share slides, reports, and apps</li>
 </ul>
 </section>
 <section id="navigating-the-rstudio-ide" class="level2" data-number="6">
@@ -462,6 +428,7 @@ Important
 </figure>
 </div>
 <p>Additionally, there are a variety of features available in the top toolbar. One in particular to explore is “Global Options” (<strong>Tools</strong> &gt; <strong>Global Options</strong>). There, you can customise your RStudio interface and adjust other settings.</p>
+<p>The <strong>Help</strong> menu also contains useful resources such as Cheat Sheets. Click <strong>Help</strong> &gt; <strong>Cheat Sheets</strong> to download a one-page overview of the RStudio IDE.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -478,31 +445,55 @@ Important
 <p>To continue getting oriented with RStudio and its functionality, watch this video (~6 min):</p>
 <div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/FIrsOBy5k58" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </section>
-<section id="where-to-find-help" class="level2" data-number="7">
-<h2 data-number="7" data-anchor-id="where-to-find-help"><span class="header-section-number">7</span> Where to find help</h2>
-<p>You can find additional resources in the toolbar under “Help”. For example, click <strong>Help</strong> &gt; <strong>Cheat Sheets</strong> to download a one-page overview of the RStudio IDE.</p>
-<p>To access the documentation for a particular package or function directly within RStudio, go to the “Help” tab in the Output panel.</p>
-<p>Another way to get help is to use <code>?</code> or <code>help()</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Documentation for a function</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>?mean</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(mean)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Documentation for a package</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> <span class="st">"palaeoverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="working-with-scripts-and-files" class="level2" data-number="8">
-<h2 data-number="8" data-anchor-id="working-with-scripts-and-files"><span class="header-section-number">8</span> Working with scripts and files</h2>
+<section id="working-with-scripts-and-files" class="level2" data-number="7">
+<h2 data-number="7" data-anchor-id="working-with-scripts-and-files"><span class="header-section-number">7</span> Working with scripts and files</h2>
 <p>Now that you’ve become acquainted with the RStudio workspace, we’re ready to start baking. A good place to start is the recipe – you need to tell R which objects (ingredients) to use and what to do with them in an ordered way (steps) to produce your analysis or plot (a cake in this analogy). You’ll want to develop this code in a script or as a Quarto or R Markdown document so you can save, edit, and share it with others. If you were to otherwise type directly into the console and then close R, you’d lose that code, which would be both sad and not reproducible!</p>
 <p>To create a new script, click <strong>File</strong> &gt; <strong>New File</strong> &gt; <strong>R Script</strong> (or click on the icon below <strong>File</strong> showing a white square with a green plus sign). This will open a blank editable file within the Source panel. You’ll notice there are a variety of document types to choose from under <strong>New File</strong>, including a Quarto Document (what this page is) and R Markdown document (precursor to Quarto). These two file types support Markdown syntax and allow you to interweave plain text with code chunks. They’re helpful for creating nice-looking reports, presentations, or tutorials that can be rendered into HTML or PDF formats for easy sharing, or just as a way to record notes and keep your workflow organised.</p>
 </section>
-<section id="staying-organised" class="level2" data-number="9">
-<h2 data-number="9" data-anchor-id="staying-organised"><span class="header-section-number">9</span> Staying organised</h2>
-<p>You’ll want to keep these files organised. Like any file, it’s important to think about where you store your scripts and other outputs in relation to other files – particularly any datasets you plan to use in your workflow. The Project Management section of the module will cover this topic in more detail. For now, the most important concept to understand is the working directory. This is where RStudio looks for files. For instance, if ‘super_cool_data.csv’ is saved on your computer but is not found within the working directory file path, R will not be able to locate it. The easiest way to keep your relevant files together and findable by R is to create a Project, which we’ll be covering in <a href="project-management.qmd">Project Management with RStudio</a>… but first, let’s get started with the <a href="../../../training/modules/R/r-basics.html">basics of R</a>.</p>
+<section id="working-directories" class="level2" data-number="8">
+<h2 data-number="8" data-anchor-id="working-directories"><span class="header-section-number">8</span> Working directories</h2>
+<p>Like any file, it’s important to think about where you store your scripts, data files, and other outputs so R can find them. The <strong>working directory</strong> is the folder that’s treated as the default location for reading or writing files using R. This is the place where R is initialised (typically your computer’s “home directory”). To see where R is looking right now, run <code>getwd()</code> in the console. It can also be changed to be project specific using <code>setwd()</code>, which sets what’s called an absolute path. We’ll get to why this can cause problems in a second.</p>
+<p>Let’s say you want to read in a file called ‘super_cool_data.csv’. If R’s working directory is set to your home directory but that file is stored elsewhere on your computer, R will not be able to locate it and you will get the error “No such file or directory”. This doesn’t mean the file doesn’t exist, just that R is looking for it in a different folder from the one you expected.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Absolute vs.&nbsp;relative paths
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are two ways to tell R where a file is: absolute paths and relative paths. Absolute paths give the full address, starting from the root of your computer. Relative paths give the address starting from the working directory.</p>
+<p>Relative paths are almost always better. An absolute path only works on the computer it was written on, because it contains your username and your folder layout. If you share the script with a collaborator, or move it to another machine, it breaks. A relative path works anywhere, as long as the files are arranged in the same way inside the working directory.</p>
+<p><img src="_img/file_paths.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
 </section>
-<section id="resources" class="level2" data-number="10">
-<h2 data-number="10" data-anchor-id="resources"><span class="header-section-number">10</span> Resources</h2>
+<section id="rprojects" class="level2" data-number="9">
+<h2 data-number="9" data-anchor-id="rprojects"><span class="header-section-number">9</span> RProjects</h2>
+<p>The easiest way to keep files together and findable by R is to create an RProject. Opening a project (<code>.Rproj</code> file) sets the working directory automatically. Everything is self-contained and the file paths are relative, meaning that a whole project folder can be shared between people or machines.</p>
+<p>Let’s create an RProject together. Go to <strong>File</strong> &gt; <strong>New project…</strong> You’ll have the option to either start a project in a new directory or use an existing directory. There are many different project types to choose from, including RProjects, R packages, Shiny applications, Quarto websites, and more. You’ll also notice a version control option—we’ll get to that later in the <em>Introduction to GitHub</em> module. For now, click on <strong>Existing directory</strong> and then locate the module’s folder on your computer. This action will turn it into an RProject, which you’ll now see indicated in the top right corner of the RStudio window.</p>
+<p><img src="_img/projects_new.png" class="img-fluid"></p>
+<p>Later on, if you need to open an RProject, click <strong>File</strong> &gt; <strong>Open Project…</strong></p>
+</section>
+<section id="organising-your-project" class="level2" data-number="10">
+<h2 data-number="10" data-anchor-id="organising-your-project"><span class="header-section-number">10</span> Organising your Project</h2>
+<p>How you set up the folder structure within a project matters. A well-organised, predictable file structure helps keep your workflow organised and makes it easier for you and others to locate relevant files. Here’s one example of how you might set up your project folder, with subfolders for:</p>
+<ul>
+<li>data_raw</li>
+<li>data_processed</li>
+<li>functions</li>
+<li>outputs</li>
+<li>reports</li>
+</ul>
+<p>Ultimately, you want to find a system that works for you. You’ll also want to use clear, consistent file names like <code>01_clean_data.R</code> and <code>02_plot_ranges.R</code> to signal the workflow order. These simple conventions can save a lot of time down the road!</p>
+</section>
+<section id="resources" class="level2" data-number="11">
+<h2 data-number="11" data-anchor-id="resources"><span class="header-section-number">11</span> Resources</h2>
 <p>To learn more about RStudio’s functionality, check out the <a href="https://docs.posit.co/ide/user/" target="_blank">User Guide by Posit</a> and <a href="https://www.datacamp.com/tutorial/r-studio-tutorial" target="_blank">DataCamp tutorial</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
