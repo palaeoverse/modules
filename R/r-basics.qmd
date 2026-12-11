@@ -84,7 +84,7 @@ There are two ways to run code in R: type it straight into the console and press
 If the console shows `+` instead of `>`, R thinks your code is not finished yet, usually because a bracket or quotation mark has not been closed. Press {{< kbd Esc >}} to cancel, then fix the code and run it again. {{< kbd Esc >}} also stops code that is taking too long to run.
 :::
 
-You will see plenty of error messages along the way. Do not panic: they are a normal part of writing code, and the [Debugging](#debugging) section explains how to read and fix them.
+You will likely see plenty of error messages along the way, but don't panic --- they are a normal part of writing code, and the [Debugging](#debugging) section explains how to read and fix them.
 
 ### R as a calculator
 
@@ -100,7 +100,7 @@ At its simplest, R is a very powerful calculator. All we have to do is type an e
 
 ### Objects and assignment
 
-In R, we use `<-` to store a value in an object. This is known as the "assignment operator". Once stored, you can reuse the object by name:
+In R, we can store values in objects using `<-`. This is known as the "assignment operator". Once stored, you can reuse the object by name:
 
 ```{r}
 #| label: object-assignment
@@ -115,10 +115,7 @@ n_species
 `n_species` and `N_Species` are different objects. Try to choose short, descriptive names without spaces when creating a new object.
 :::
 
-::: {.callout-note}
-## Comments
-
-Anything after `#` on the same line is a comment in R, so you can use them to explain your code:
+Anything after `#` on the same line is a **comment**. R ignores comments, so you can use them to explain what your code does:
 
 ```{r}
 #| label: comments
@@ -126,7 +123,6 @@ Anything after `#` on the same line is a comment in R, so you can use them to ex
 # Store the age of a fossil (in millions of years)
 age_ma <- 23.5
 ```
-:::
 
 ### Functions
 
@@ -151,13 +147,9 @@ seq(1, 10, 2)
 round(3.14159, digits = 2)
 ```
 
-To find out which arguments a function takes, you can open its help page with `?`, for example `?seq`.
+To find out which arguments a function takes, you can open its help page with `?` (or `help()`), for example `?seq` (`help(seq)`).
 
-::: {.callout-note}
-## R packages
-
-R provides thousands of functions by default, and individuals can write packages containing custom functions that other people can install and use. We will cover this later in the [R packages](#r-packages) section.
-:::
+R comes with thousands of built-in functions, and many more are available in packages written by other users. We will cover these in the [R packages](#r-packages) section.
 
 ## Data structures
 
@@ -208,6 +200,21 @@ Every object in R has a **class**, which tells R what kind of data it holds and 
   | `logical`   | `TRUE`                   | Yes/no conditions                                |
   | `factor`    | `factor("Acropora")`     | Categories, such as species or lithologies       |
 
+::: {.callout-note collapse="true"}
+## Integers and the `L` suffix
+
+R can store whole numbers either as `numeric` (the default) or as `integer`. You may see an `L` after a number in other people's code (e.g. `5L`), which tells R to store it as an integer:
+
+```{r}
+#| label: integers
+
+class(5)
+class(5L)
+```
+
+You will also see `int` (alongside `num` for numeric) when you inspect data with `str()`. In practice, you rarely need to worry about the difference: integers and numerics behave the same way in calculations, so you can simply write `5` in most cases.
+:::
+
 You can check the class of an object with `class()`:
 
 ```{r}
@@ -218,7 +225,7 @@ class("Neogene")
 class(TRUE)
 ```
 
-A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You will meet some in the `penguins` dataset later on:
+A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**:
 
 ```{r}
 #| label: factors
@@ -239,10 +246,7 @@ levels(acropora)
 levels(droplevels(acropora))
 ```
 
-::: {.callout-note}
-## Mixing classes in R: type coercion
-
-A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class, in the order: logical -> numeric -> character:
+A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class, in the order logical -> numeric -> character:
 
 ```{r}
 #| label: mixing-classes
@@ -265,22 +269,6 @@ You can also coerce values yourself with the `as.*()` functions. If a value cann
 as.numeric(c("1", "2.5", "three"))
 as.character(23.06)
 ```
-:::
-
-::: {.callout-note collapse="true"}
-## Integers and the `L` suffix
-
-R can store whole numbers either as `numeric` (the default) or as `integer`. You may see an `L` after a number in other people's code (e.g. `5L`), which tells R to store it as an integer:
-
-```{r}
-#| label: integers
-
-class(5)
-class(5L)
-```
-
-You will also see `int` (alongside `num` for numeric) when you inspect data with `str()`. In practice, you rarely need to worry about the difference: integers and numerics behave the same way in calculations, so you can simply write `5` in most cases.
-:::
 
 ### Operators
 
@@ -321,6 +309,8 @@ ages < 10 | ages > 30
 ## `=` is not `==`
 
 A single `=` assigns a value (like `<-`), while a double `==` tests whether two values are equal. Mixing them up is one of the most common mistakes in R.
+
+Although `=` works for assignment, `<-` is preferred. This is because `=` is also used to set function arguments (e.g. `seq(from = 1, to = 10)`), so using `<-` for assignment makes it clear when you are creating an object and when you are supplying an argument.
 :::
 
 To check whether values match any element of a set, use `%in%`. It is a shorter, clearer alternative to chaining several `==` tests with `|` (but be aware that [missing values](#missing-values) are handled differently):
@@ -337,10 +327,7 @@ epochs == "Miocene" | epochs == "Pliocene"
 epochs %in% neogene
 ```
 
-::: {.callout-note}
-## Counting with `TRUE` and `FALSE`
-
-R treats `TRUE` as 1 and `FALSE` as 0, so `sum()` counts how many values meet a condition, and `mean()` gives the proportion that do:
+Because R treats `TRUE` as 1 and `FALSE` as 0, you can use `sum()` to count how many values meet a condition, and `mean()` to get the proportion that do:
 
 ```{r}
 #| label: logical-sum
@@ -348,7 +335,6 @@ R treats `TRUE` as 1 and `FALSE` as 0, so `sum()` counts how many values meet a 
 sum(ages > 20.44)
 mean(ages > 20.44)
 ```
-:::
 
 You will use these operators throughout the rest of this tutorial, particularly when subsetting data and writing if/else statements.
 
@@ -518,11 +504,7 @@ coral_specimens[["collection"]]
 coral_specimens[[3]]
 ```
 
-::: {.callout-note}
-## Data frame vs. list
-
-A data frame is really just a list in which every element is a vector of the same length. You can check this with `is.list(corals)`.
-:::
+In fact, a data frame is really just a list in which every element is a vector of the same length (you can check this with `is.list(corals)`).
 
 Use `str()` (structure) for a compact overview of any object, including lists:
 
@@ -585,11 +567,7 @@ In most cases, you are going to want to use your own dataset and you certainly d
 reefs <- read.csv("reefs.csv")
 ```
 
-::: {.callout-note}
-## Working directory
-
-`read.csv()` looks for files relative to your **working directory**. If you are working in an RStudio Project (see [Project Management with RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
-:::
+`read.csv()` looks for files relative to your **working directory**, so `"reefs.csv"` must be saved there for this to work. If you are working in an RStudio Project (see [Getting started with R and RStudio](r-rstudio.qmd)), this is the project folder. You can check your current working directory with `getwd()`.
 
 Similarly, we can also save files via R. Here, we pass the object we want to save (`reefs`) and the file name to write to:
 
@@ -601,6 +579,8 @@ write.csv(reefs, "reefs_updated.csv", row.names = FALSE)
 ```
 
 ::: {.callout-warning}
+## Overwriting files
+
 If a file with the same name already exists, R will often overwrite it without warning (depending on the function). Use a new file name (e.g. `reefs_updated.csv`) to avoid replacing your original data.
 :::
 
@@ -616,7 +596,7 @@ Similar functions exist for other file formats. The table below lists some of th
 
 ### Inspect structure and summaries
 
-After importing your data, it is always a good idea to inspect it. There are many functions in R to help you do this:
+After importing your data, it is always a good idea to inspect it. In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer. R also has many functions to help you do this:
 
 ```{r}
 #| label: inspect-data
@@ -636,12 +616,6 @@ summary(reefs)
 ```
 
 Notice that `summary()` reports `r sum(is.na(reefs$year))` `NA`s in the `year` column: some reefs have no publication year. Keep this in mind when you calculate summaries (see [Missing values](#missing-values)).
-
-::: {.callout-tip}
-## Viewing data in RStudio
-
-In RStudio, `View(reefs)` opens the data in a spreadsheet-style viewer.
-:::
 
 ::: {.callout-caution}
 ## Exercise 3: Practise syntax with a dataset
@@ -774,7 +748,7 @@ reefs_sorted <- sort_by(reefs, ~ system + year)
 head(reefs_sorted[, c("name", "system", "year")])
 ```
 
-You will come across formulas again when we start making plots. You can also sort interactively when viewing the dataset in RStudio with `View()`.
+You will come across formulas again when we start making plots. You can also sort interactively by clicking the column headers in the `View()` window.
 
 ::: {.callout-note collapse="true"}
 ## Sorting with `order()`
