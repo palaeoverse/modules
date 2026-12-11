@@ -53,7 +53,7 @@ knitr::opts_chunk$set(par = TRUE)
 
 ## Preamble
 
-In this tutorial, we'll introduce you to some R basics. We won't be covering everything there is to know about R, but through this tutorial, we will get you up and running as quickly as possible.
+In this tutorial, we will introduce you to some R basics. We will not be covering everything there is to know about R, but through this tutorial, we will get you up and running as quickly as possible.
 
 Like most skills in life, R has a learning curve. You should expect to make typos, see error messages, and feel slow at first. This is normal for everyone, but there is a quick payoff as the basics become second nature.
 
@@ -90,10 +90,10 @@ There are two ways to run code in R: type it straight into the console and press
 ::: {.callout-note}
 ## Stuck with a `+` in the console?
 
-If the console shows `+` instead of `>`, R thinks your code isn't finished yet, usually because a bracket or quotation mark hasn't been closed. Press {{< kbd Esc >}} to cancel, then fix the code and run it again. {{< kbd Esc >}} also stops code that is taking too long to run.
+If the console shows `+` instead of `>`, R thinks your code is not finished yet, usually because a bracket or quotation mark has not been closed. Press {{< kbd Esc >}} to cancel, then fix the code and run it again. {{< kbd Esc >}} also stops code that is taking too long to run.
 :::
 
-You will see plenty of error messages along the way. Don't panic: they are a normal part of writing code, and the [Debugging](#debugging) section explains how to read and fix them.
+You will see plenty of error messages along the way. Do not panic: they are a normal part of writing code, and the [Debugging](#debugging) section explains how to read and fix them.
 
 ### R as a calculator
 
@@ -147,7 +147,7 @@ A function is a reusable set of instructions that takes an input, does something
 sqrt(x = 16)
 ```
 
-`sqrt` is the function here, `x` is the argument, and `16` is the argument value we've defined. As you may guess, `sqrt()` computes the square root of its argument. A function can take several arguments, separated by commas. You can supply them by name or, if you give them in the expected order, by position:
+`sqrt` is the function here, `x` is the argument, and `16` is the argument value we have defined. As you may guess, `sqrt()` computes the square root of its argument. A function can take several arguments, separated by commas. You can supply them by name or, if you give them in the expected order, by position:
 
 ```{r}
 #| label: function-examples
@@ -170,7 +170,7 @@ R provides thousands of functions by default, and individuals can write packages
 
 ## Data structures
 
-Most of your work in R will use a handful of ways to store data: vectors, data frames, and lists. In this section, we'll look at each of them, and at how to select the parts you need.
+Most of your work in R will use a handful of ways to store data: vectors, data frames, and lists. In this section, we will look at each of them, and at how to select the parts you need.
 
 ### Vectors and classes
 
@@ -208,7 +208,7 @@ is_fossil <- c(TRUE, FALSE, FALSE, TRUE)
 is_fossil
 ```
 
-Every object in R has a **class**, which tells R what kind of data it holds and how functions should treat it. These are the classes you'll meet most often:
+Every object in R has a **class**, which tells R what kind of data it holds and how functions should treat it. These are the classes you will meet most often:
 
   | Class       | Example                  | Used for                                         |
   | :---------- | :----------------------- | :----------------------------------------------- |
@@ -227,7 +227,7 @@ class("Neogene")
 class(TRUE)
 ```
 
-A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You'll meet some in the `penguins` dataset later on:
+A **factor** stores categories (e.g. species names) along with the set of possible values, called **levels**. You will meet some in the `penguins` dataset later on:
 
 ```{r}
 #| label: factors
@@ -251,7 +251,7 @@ levels(droplevels(acropora))
 ::: {.callout-note}
 ## Mixing classes in R: type coercion
 
-A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class, in the order: logical -> numeric -> character. This automatic conversion is called **type coercion**, a term you'll often see in R documentation and error messages.
+A vector can only hold one class of value. Mixing classes in one vector forces R to convert everything to the most flexible class, in the order: logical -> numeric -> character:
 
 ```{r}
 #| label: mixing-classes
@@ -263,7 +263,9 @@ c(1, "two", TRUE)
 c(1, TRUE, FALSE)
 ```
 
-You can also coerce values yourself with the `as.*()` functions. If a value can't be converted, R returns `NA` with the warning `NAs introduced by coercion`:
+This automatic conversion is called **type coercion**, a term you will often see in R documentation and error messages.
+
+You can also coerce values yourself with the `as.*()` functions. If a value cannot be converted, R returns `NA` with the warning `NAs introduced by coercion`:
 
 ```{r}
 #| label: explicit-coercion
@@ -285,7 +287,7 @@ class(5)
 class(5L)
 ```
 
-You'll also see `int` (alongside `num` for numeric) when you inspect data with `str()`. In practice, you rarely need to worry about the difference: integers and numerics behave the same way in calculations, so you can simply write `5` in most cases.
+You will also see `int` (alongside `num` for numeric) when you inspect data with `str()`. In practice, you rarely need to worry about the difference: integers and numerics behave the same way in calculations, so you can simply write `5` in most cases.
 :::
 
 ### Operators
@@ -410,7 +412,7 @@ mean(x)
 mean(x, na.rm = TRUE)
 ```
 
-You'll meet real missing values when we import a dataset later on.
+You will meet real missing values when we import a dataset later on.
 
 ### Data frames
 
@@ -439,7 +441,7 @@ corals[["genus"]]
 mean(corals$age_ma)
 ```
 
-`[[ ]]` is especially handy when the column name is stored in a variable (e.g. `col <- "genus"; corals[[col]]`), which `$` can't do.
+`[[ ]]` is especially handy when the column name is stored in a variable (e.g. `col <- "genus"; corals[[col]]`), which `$` cannot do.
 
 ::: {.callout-warning}
 ## `$` vs. `[[ ]]`: partial matching
@@ -453,7 +455,7 @@ corals$gen       # partially matches "genus"
 corals[["gen"]]  # no exact match, returns NULL
 ```
 
-If you want to be certain you're getting the column you asked for, use `[[ ]]`.
+If you want to be certain you are getting the column you asked for, use `[[ ]]`.
 :::
 
 To select rows and columns, use square brackets with a comma: `[rows, columns]`. This works just like indexing a vector, but in two dimensions. Leaving the rows or columns blank selects all of them:
@@ -578,11 +580,11 @@ data(penguins)
 head(penguins, n = 5)
 ```
 
-The `penguins` dataset contains measurements of three penguin species from the Palmer Archipelago, Antarctica. It was added to R in version 4.5.0, so if `data(penguins)` doesn't work, update R to the latest version.
+The `penguins` dataset contains measurements of three penguin species from the Palmer Archipelago, Antarctica. It was added to R in version 4.5.0, so if `data(penguins)` does not work, update R to the latest version.
 
 ### Read and write datasets
 
-In most cases, you are going to want to use your own dataset and you certainly don't want to type these out by hand in R. Datasets can come in various formats, but one of the most common formats is a comma-separated values (`.csv`) file. In R, we can load this type of file using `read.csv()`. Here, we will use a dataset of Phanerozoic reef occurrences from the [PaleoReefs Database (PARED)](https://www.paleo-reefs.pal.uni-erlangen.de) ([download the dataset](reefs.csv){download="reefs.csv"}). This dataset includes multiple variables (columns) including `lng` (present-day geographic longitude), `lat` (present-day geographic latitude), `interval` (stratigraphic interval the reef belongs to), `biota_main` (main biota present in the reef) and many more:
+In most cases, you are going to want to use your own dataset and you certainly do not want to type these out by hand in R. Datasets can come in various formats, but one of the most common formats is a comma-separated values (`.csv`) file. In R, we can load this type of file using `read.csv()`. Here, we will use a dataset of Phanerozoic reef occurrences from the [PaleoReefs Database (PARED)](https://www.paleo-reefs.pal.uni-erlangen.de) ([download the dataset](reefs.csv){download="reefs.csv"}). This dataset includes multiple variables (columns) including `lng` (present-day geographic longitude), `lat` (present-day geographic latitude), `interval` (stratigraphic interval the reef belongs to), `biota_main` (main biota present in the reef) and many more:
 
 ```{r}
 #| label: read-data
@@ -622,7 +624,7 @@ Similar functions exist for other file formats. The table below lists some of th
 
 ### Inspect structure and summaries
 
-After importing your data, it's always a good idea to inspect it. There are many functions in R to help you do this:
+After importing your data, it is always a good idea to inspect it. There are many functions in R to help you do this:
 
 ```{r}
 #| label: inspect-data
@@ -710,7 +712,7 @@ Yes. There are 19 missing values: two in each of the measurement columns, and 11
 
 ## Wrangle data
 
-When working with datasets, you'll often need to wrangle your data to prepare them for analysis. Here are some of the most common tasks.
+When working with datasets, you will often need to wrangle your data to prepare them for analysis. Here are some of the most common tasks.
 
 ### Add columns
 
@@ -724,7 +726,7 @@ reefs$is_coral <- reefs$biota_main == "Corals"
 
 ### Subset
 
-One option for subsetting your data is the `subset()` function. For example, let's extract just the Neogene and Quaternary reefs:
+One option for subsetting your data is the `subset()` function. For example, we can extract just the Neogene and Quaternary reefs:
 
 ```{r}
 #| label: reef-subset-age
@@ -733,7 +735,7 @@ reefs_neogene <- subset(reefs, system == "Neogene")
 reefs_quaternary <- subset(reefs, system == "Quaternary")
 ```
 
-You can also use square brackets, as introduced above. Let's look at just the coral reefs from our reefs dataset:
+You can also use square brackets, as introduced above. Here, we look at just the coral reefs from our reefs dataset:
 
 ```{r}
 #| label: reef-subset-coral
@@ -776,12 +778,12 @@ reefs_sorted <- sort_by(reefs, ~ system + year)
 head(reefs_sorted[, c("name", "system", "year")])
 ```
 
-You'll come across formulas again when we start making plots. You can also sort interactively when viewing the dataset in RStudio with `View()`.
+You will come across formulas again when we start making plots. You can also sort interactively when viewing the dataset in RStudio with `View()`.
 
 ::: {.callout-note collapse="true"}
 ## Sorting with `order()`
 
-`sort_by()` was added to R in 2024. In older code, you'll often see the same thing done with `order()` inside square brackets. `order()` returns the row positions in sorted order, which are then used to select the rows:
+`sort_by()` was added to R in 2024. In older code, you will often see the same thing done with `order()` inside square brackets. `order()` returns the row positions in sorted order, which are then used to select the rows:
 
 ```{r}
 #| label: reef-sort-order
@@ -796,7 +798,7 @@ head(reefs_sorted[, c("name", "system", "year")])
 
 There are three main ways to combine datasets in base R.
 
-`rbind()` stacks data frames on top of each other. They must have the same columns. Let's recombine the Neogene and Quaternary subsets from above. This gives the same number of rows as subsetting with `%in%` directly:
+`rbind()` stacks data frames on top of each other. They must have the same columns. Here, we recombine the Neogene and Quaternary subsets from above. This gives the same number of rows as subsetting with `%in%` directly:
 
 ```{r}
 #| label: reef-rbind
@@ -818,7 +820,7 @@ families <- c(
 cbind(corals, family = families)
 ```
 
-`merge()` joins two data frames by matching values in a shared column, so the rows don't need to be in the same order, or even have the same number of rows. For example, we can add the start age of each Cenozoic system to every reef from that system. Our lookup table has only three rows, but `merge()` copies each value to all of the matching reefs, something `cbind()` can't do:
+`merge()` joins two data frames by matching values in a shared column, so the rows do not need to be in the same order, or even have the same number of rows. For example, we can add the start age of each Cenozoic system to every reef from that system. Our lookup table has only three rows, but `merge()` copies each value to all of the matching reefs, something `cbind()` cannot do:
 
 ```{r}
 #| label: reef-merge
@@ -835,7 +837,7 @@ head(reefs_cenozoic[, c("name", "system", "system_max_ma")])
 
 ### Tabulate
 
-`table()` counts how many times each value appears. Let's look at how much data there are across the different intervals in the full reef dataset:
+`table()` counts how many times each value appears. Here, we look at how much data there are across the different intervals in the full reef dataset:
 
 ```{r}
 #| label: reef-tabulate
@@ -846,11 +848,11 @@ table(reefs$system)
 
 ## Plot data
 
-Finally, you may want to plot your data. We'll cover the basics here in base R. For a more in-depth treatment of plotting, see the *ggplot2* and *Data visualisation* modules.
+Finally, you may want to plot your data. We will cover the basics here in base R. For a more in-depth treatment of plotting, see the *ggplot2* and *Data visualisation* modules.
 
 ### Histograms
 
-Histograms show how the values of a single variable are distributed. Let's plot the latitudes of all the reefs, and then layer the coral reefs on top with `add = TRUE`. *Does anything look odd to you?*
+Histograms show how the values of a single variable are distributed. Here, we plot the latitudes of all the reefs, and then layer the coral reefs on top with `add = TRUE`:
 
 ```{r}
 #| label: plotting-hist
@@ -868,6 +870,8 @@ legend("topleft",
   fill = c("grey", "orange")
 )
 ```
+
+*Does anything look odd to you?*
 
 ::: {.callout-note collapse="true"}
 ## Coral reefs outside the tropics
@@ -897,7 +901,7 @@ The `~` (tilde) means "plotted against" (recall formulas above): `lat ~ lng` put
 
 ### Boxplots
 
-Boxplots compare the distribution of a variable between groups. The thick line shows the median, and the box covers the middle 50% of values. Let's compare the latitudes of coral reefs and other reefs, and add the mean of each group as a point:
+Boxplots compare the distribution of a variable between groups. The thick line shows the median, and the box covers the middle 50% of values. Here, we compare the latitudes of coral reefs and other reefs, and add the mean of each group as a point:
 
 ```{r}
 #| label: plotting-boxplot
@@ -921,7 +925,7 @@ points(1:2, mean_lat, pch = 18, cex = 2)
 ::: {.callout-caution}
 ## Exercise 4: Practise wrangling and plotting data
 
-Now it's your turn. Use the `penguins` dataset that you've already loaded to do the following:
+Now it is your turn. Use the `penguins` dataset that you have already loaded to do the following:
 
 1. Subset the data to look at just the *Adelie* and *Gentoo* species
 2. Plot the relationship between bill length and bill depth. Colour the points by species
@@ -940,7 +944,7 @@ Now it's your turn. Use the `penguins` dataset that you've already loaded to do 
 penguins_subset <- subset(penguins, species %in% c("Adelie", "Gentoo"))
 
 # species is a factor, so it still remembers Chinstrap as a level, even
-# though no rows are left. droplevels() removes it, so it won't appear as
+# though no rows are left. droplevels() removes it, so it will not appear as
 # an empty group in plots.
 penguins_subset$species <- droplevels(penguins_subset$species)
 ```
@@ -997,7 +1001,7 @@ We see clear separation between the two species in terms of their bill dimension
 
 ## Programming
 
-So far, we've run code one line at a time. In this section, we'll look at the building blocks for making R do more of the work for you: making decisions, writing your own functions, and repeating tasks.
+So far, we have run code one line at a time. In this section, we will look at the building blocks for making R do more of the work for you: making decisions, writing your own functions, and repeating tasks.
 
 ### If/else statements
 
@@ -1042,9 +1046,9 @@ ifelse(y > 0, "present", "absent")
 
 ### Writing functions
 
-For now, we'll just dip our toes into the world of writing your own functions. To dive in deeper, check out the *Writing functions* module.
+For now, we will just dip our toes into the world of writing your own functions. To dive in deeper, check out the *Writing functions* module.
 
-Let's write a basic function together to understand its structure. Palaeoverse team members Lewis and Erin are both avid runners (or at least try to be!) but are having trouble comparing how far they ran. Let's help them convert between miles and kilometres.
+We will write a basic function together to understand its structure. Palaeoverse team members Lewis and Erin are both avid runners (or at least try to be!) but are having trouble comparing how far they ran. We can help them convert between miles and kilometres:
 
 ```{r}
 #| label: function-writing-mi-to-km
@@ -1065,9 +1069,9 @@ mi_to_km(6)
 ::: {.callout-caution}
 ## Exercise 5: kilometres to miles
 
-Now it's your turn! Write a function called `km_to_mi()` that converts kilometres into miles.
+Now it is your turn! Write a function called `km_to_mi()` that converts kilometres into miles.
 
-Once it's written, use it to answer these:
+Once it is written, use it to answer these:
 
 1. How many miles is a 5 km parkrun?
 2. How many miles is a 10 km race?
@@ -1100,7 +1104,7 @@ km_to_mi(c(5, 10, 21.1))
 ```
 :::
 
-Let's make this function more flexible to convert in either direction. The `from` argument says which units `distance` is in, and an if/else statement decides which conversion to apply. Giving `from` a default value (`from = "mi"`) means you only need to supply it when converting from kilometres:
+We can make this function more flexible to convert in either direction. The `from` argument says which units `distance` is in, and an if/else statement decides which conversion to apply. Giving `from` a default value (`from = "mi"`) means you only need to supply it when converting from kilometres:
 
 ```{r}
 #| label: function-writing-convert-distance
@@ -1178,7 +1182,7 @@ table(reefs$system)[systems]
 
 ## R packages
 
-Everything we've done so far in this tutorial has relied on functions that are available in base R. However, there's a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
+Everything we have done so far in this tutorial has relied on functions that are available in base R. However, there is a big world of functions out there that can do everything from tidying up data to making beautiful plots to running statistical and other discipline-specific analyses.
 
 You can tap into this world through packages. An R package bundles together code, data, documentation, and tests to extend the R programming language. In RStudio, you can install packages in the Output panel under the Packages tab (click "Install" and then type and select the package name). You can also script the installation, which can be helpful if you need to install several packages at a time. Note that you only need to install a package once; after that, it lives in your library:
 
@@ -1191,7 +1195,7 @@ install.packages("palaeoverse")
 
 This gives you access to the tens of thousands of packages available on CRAN, the main repository for R packages.
 
-Prior to using any of the functions in a package, you'll need to load it. Then you're good to go!
+Prior to using any of the functions in a package, you will need to load it with `library()`:
 
 ```{r}
 #| label: load-packages
@@ -1199,7 +1203,7 @@ Prior to using any of the functions in a package, you'll need to load it. Then y
 library(palaeoverse)
 ```
 
-Packages can also contain data. In fact, the reefs dataset we've been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
+Packages can also contain data. In fact, the reefs dataset we have been using is included in `palaeoverse`, so after loading the package you could load it with `data(reefs)` instead of reading the CSV file.
 
 To open the help page for a function, type `?` followed by its name. Help pages describe each argument and usually end with examples you can run. For an overview of a package and its functions, use `help(package = ...)`:
 
@@ -1221,7 +1225,7 @@ Are you feeling powerful yet?
 
 ## Debugging
 
-Everyone who writes code writes bugs. Experienced R users make plenty of mistakes too; they're just faster at finding and fixing them. **Debugging** is the process of working out why your code doesn't do what you expected, and it's a skill you can learn like any other.
+Everyone who writes code writes bugs. Experienced R users make plenty of mistakes too; they are just faster at finding and fixing them. **Debugging** is the process of working out why your code does not do what you expected, and it is a skill you can learn like any other.
 
 ### Errors, warnings, and messages
 
@@ -1233,7 +1237,7 @@ R talks back to you in three ways, and they mean different things:
   | **Warning** | R ran the code, but something may not be what you expected | Yes                |
   | **Message** | Information only, such as a package loading                | Yes                |
 
-Errors are hard to miss, but warnings are easy to ignore and often more dangerous: your code still produces a result, but it may be the wrong one. Always read them.
+Errors are hard to miss, but warnings are easy to ignore and often more dangerous: your code still produces a result, but it may be the wrong one. Always read them:
 
 ```{r}
 #| label: debug-warning
@@ -1242,7 +1246,7 @@ Errors are hard to miss, but warnings are easy to ignore and often more dangerou
 as.numeric(c("5", "10", "five"))
 ```
 
-Here, R converted what it could and replaced `"five"` with `NA`. If you hadn't read the warning, you might not notice that a value had gone missing.
+Here, R converted what it could and replaced `"five"` with `NA`. If you had not read the warning, you might not notice that a value had gone missing.
 
 ### Read the error message
 
@@ -1250,7 +1254,7 @@ Error messages look intimidating at first, but they follow a pattern. Most tell 
 
 Here are some of the most common errors you will meet, and what they usually mean.
 
-**`object '...' not found`**: R can't find an object with that name. Usually a typo, the wrong capitalisation, or code that created the object hasn't been run yet.
+**`object '...' not found`**: R cannot find an object with that name. Usually a typo, the wrong capitalisation, or code that created the object has not been run yet:
 
 ```{r}
 #| label: debug-object-not-found
@@ -1259,7 +1263,7 @@ Here are some of the most common errors you will meet, and what they usually mea
 mean(Ages)
 ```
 
-Note! A misspelled column name does not give this error. Asking for a column that doesn't exist quietly returns `NULL`, so the problem may only show up later on:
+Note! A misspelled column name does not give this error. Asking for a column that does not exist quietly returns `NULL`, so the problem may only show up later on:
 
 ```{r}
 #| label: debug-missing-column
@@ -1270,7 +1274,7 @@ corals[["Genus"]]
 corals[["genus"]]
 ```
 
-**`could not find function "..."`**: either the function name is misspelled, or it comes from a package that hasn't been loaded with `library()`.
+**`could not find function "..."`**: either the function name is misspelled, or it comes from a package that has not been loaded with `library()`:
 
 ```{r}
 #| label: debug-no-function
@@ -1279,7 +1283,7 @@ corals[["genus"]]
 means(ages)
 ```
 
-**`non-numeric argument to binary operator`**: you tried to do maths on something that isn't a number. Check the class of your objects with `class()` or `str()`. A common cause is a column of numbers that was imported as `character`.
+**`non-numeric argument to binary operator`**: you tried to do maths on something that is not a number. Check the class of your objects with `class()` or `str()`. A common cause is a column of numbers that was imported as `character`:
 
 ```{r}
 #| label: debug-non-numeric
@@ -1298,7 +1302,7 @@ means(ages)
 data[["column"]]
 ```
 
-**`unexpected symbol`, `unexpected numeric constant`, or `unexpected ')'`**: R can't understand how the code is written. This is a **syntax error**, usually caused by a missing comma, a missing or extra bracket, or a missing quotation mark. For example, this is missing a comma between the two values:
+**`unexpected symbol`, `unexpected numeric constant`, or `unexpected ')'`**: R cannot understand how the code is written. This is a **syntax error**, usually caused by a missing comma, a missing or extra bracket, or a missing quotation mark. For example, this is missing a comma between the two values:
 
 ```{r}
 #| label: debug-syntax
@@ -1314,7 +1318,7 @@ Error:
 
 ### Bugs without errors
 
-The hardest bugs to find are the ones where R doesn't complain at all, or only gives a warning, but the result is wrong. For example, the `year` column contains some missing values, so this returns `NA` rather than a number:
+The hardest bugs to find are the ones where R does not complain at all, or only gives a warning, but the result is wrong. For example, the `year` column contains some missing values, so this returns `NA` rather than a number:
 
 ```{r}
 #| label: debug-silent-na
@@ -1322,7 +1326,7 @@ The hardest bugs to find are the ones where R doesn't complain at all, or only g
 mean(reefs$year)
 ```
 
-Or, using `=` instead of `==` inside `subset()` doesn't filter anything. R warns that the argument is ignored and quietly returns the **whole** dataset:
+Or, using `=` instead of `==` inside `subset()` does not filter anything. R warns that the argument is ignored and quietly returns the **whole** dataset:
 
 ```{r}
 #| label: debug-silent-subset
@@ -1333,7 +1337,7 @@ nrow(reefs_jurassic)
 nrow(reefs)
 ```
 
-This is why it's worth checking your results as you go. Does the number of rows make sense? Are the values in a sensible range? Functions like `head()`, `nrow()`, `summary()`, and `table()` are quick ways to check.
+This is why it is worth checking your results as you go. Does the number of rows make sense? Are the values in a sensible range? Functions like `head()`, `nrow()`, `summary()`, and `table()` are quick ways to check.
 
 ### A debugging strategy
 
@@ -1342,14 +1346,14 @@ When something goes wrong, work through these steps:
 1. Read the error or warning message: What does it say went wrong, and where?
 2. Find the line that breaks: Run your code one line at a time until the problem appears
 3. Check your objects: Inspect the objects used on that line with `class()`, `str()`, or `head()`. Are they what you expected?
-4. Simplify: Strip the code back to the smallest example that still shows the problem. Often you'll spot the bug while doing this
+4. Simplify: Strip the code back to the smallest example that still shows the problem. Often you will spot the bug while doing this
 5. Start fresh: Restart R (in RStudio: *Session* > *Restart R*) and run your script from the top. Code that only works because of an object you created earlier in the console is a bug waiting to happen, and this is also the best test that your analysis is reproducible
 
 If an error happens deep inside a function, running `traceback()` straight afterwards shows the chain of function calls that led to it.
 
 ### Getting help
 
-If you're still stuck:
+If you are still stuck:
 
 - Read the help page: `?function_name` explains what each argument expects, and the examples at the bottom show it working
 - Search for the error message: Copy the message, without your own object names, into a search engine. Someone has almost certainly had the same problem before, and sites like [Stack Overflow](https://stackoverflow.com/questions/tagged/r){target="_blank"} are full of answers. LLMs (Claude, ChatGPT, ...) can also be helpful...
@@ -1359,7 +1363,7 @@ If you're still stuck:
 ::: {.callout-caution}
 ## Exercise 6: Find the bugs
 
-The code below is meant to subset the Jurassic reefs, calculate their mean publication year, and plot a histogram of their latitudes. It contains three bugs. Find and fix them.
+The code below is meant to subset the Jurassic reefs, calculate their mean publication year, and plot a histogram of their latitudes. It contains three bugs. Find and fix them:
 
 ```{r}
 #| label: debug-exercise
@@ -1392,9 +1396,24 @@ hist(reefs_jurassic$lat, breaks = lat_bins)
 ```
 
 1. `system = "Jurassic"` gives a warning that the argument will be disregarded, and returns all `r nrow(reefs)` reefs instead of `r sum(reefs$system == "Jurassic")`.
-2. `reefs_jurassic$Year` doesn't exist, so R returns `NULL`, and `mean()` warns that the argument is not numeric and returns `NA`. After fixing the name, the result is still `NA` until you add `na.rm = TRUE`, because some publication years are missing.
+2. `reefs_jurassic$Year` does not exist, so R returns `NULL`, and `mean()` warns that the argument is not numeric and returns `NA`. After fixing the name, the result is still `NA` until you add `na.rm = TRUE`, because some publication years are missing.
 3. The missing comma before `breaks` causes a syntax error (`unexpected symbol`).
 :::
+
+## Wrap-up
+
+Hopefully this tutorial has given you a solid foundation in R and the confidence to start working with your own data.
+
+In this tutorial, you have:
+
+- run code, created objects, and used functions
+- stored data in vectors, data frames, and lists, and selected the parts you need
+- imported and inspected datasets with `read.csv()`, `str()`, and `summary()`
+- wrangled data by adding columns, subsetting, sorting, combining, and tabulating
+- visualised data with histograms, scatterplots, and boxplots
+- made decisions with if/else statements, written your own functions, and repeated tasks with loops
+- installed and loaded packages, and found help
+- learned how to read error messages and debug your code
 
 ## Resources
 
