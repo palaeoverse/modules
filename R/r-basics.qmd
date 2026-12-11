@@ -1248,6 +1248,17 @@ Here are some of the most common errors you will meet, and what they usually mea
 mean(Ages)
 ```
 
+Note! A misspelled column name does not give this error. Asking for a column that doesn't exist quietly returns `NULL`, so the problem may only show up later on:
+
+```{r}
+#| label: debug-missing-column
+
+# Wrong column name
+corals[["Genus"]]
+ # The column is named "genus", not "Genus"
+corals[["genus"]]
+```
+
 **`could not find function "..."`**: either the function name is misspelled, or it comes from a package that hasn't been loaded with `library()`.
 
 ```{r}
