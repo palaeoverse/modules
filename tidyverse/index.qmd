@@ -128,8 +128,8 @@ as_tibble(reefs)
 glimpse(reefs)
 ```
 
-::: {.callout-note title="The `reefs` dataset`"}
-This dataset contains a subset of Phanerozoic reef occurrences from the [PaleoReefs Database](https://www.paleo-reefs.pal.uni-erlangen.de/){target="_blank"}. Each row is a fossil reef, with information about its geological context, biota, location, and the associated publication.
+::: {.callout-note title="The `reefs` dataset"}
+This dataset contains a subset of Phanerozoic reef occurrences from the [PaleoReefs Database](https://www.paleo-reefs.pal.uni-erlangen.de/){target="_blank"}. Each row is a fossil reef, with information about its geological context, biota, location, and the associated publication. You can learn more about the dataset and its structure [here](https://palaeoverse.palaeoverse.org/reference/reefs.html){target="_blank"}.
 :::
 
 ### Creating and manipulating variables
@@ -148,7 +148,7 @@ head(reefs_working[,7:9])
 
 ```
 
-For pasting together two columns, you can alternatively use `unite()`.
+You can alternatively use `unite()` to paste together two columns.
 
 You can use `mutate()` in conjunction with `case_when()` to add a column based on existing observations. For example, we'll add a column that assigns each system to its corresponding era, based on our knowledge of the [geological time scale](https://rock.geosociety.org/net/documents/gsa/timescale/timescl.pdf){target="_blank"}.
 
@@ -179,7 +179,7 @@ reefs_working <- reefs_working |>
   )
 ```
 
-One final trick using `mutate()`. You can use it in conjunction with `ifelse()` to introduce boolean logic. Here, we'll create a new variable that flags the coral reefs, which for the purpose of this exercise we'll define as a reef with coral as the main biota.
+One final trick using `mutate()`. You can use it in conjunction with `ifelse()` to introduce boolean logic. Here, we'll create a new variable that flags the coral reefs, which we'll define here as a reef with coral as the main biota.
 
 ```{r}
 #| label: mutate-ifelse
@@ -189,16 +189,17 @@ reefs_working <- reefs_working |>
   relocate(coral_reef, .after=biota_combined)
 ```
 
-`rename()` changes a variable name. Let's say we want to rename `name` to `reef_name`.
+`rename()` changes a variable name.
 
 ```{r}
 #| label: rename
 
+#rename `name` to `reef_name`
 reefs_working <- reefs_working |> 
   rename(reef_name = name)
 ```
 
-`arrange()` orders the dataset by a specific variable. For instance, let's make a new version of the dataset ordered by publication year. You could alternatively use `arrange(desc(year))` to flip the order.
+`arrange()` orders the dataset by a specific variable. For instance, let's make a new version of the dataset ordered by publication year. To flip the order, use `arrange(desc(year))`.
 
 ```{r}
 #| label: arrange
@@ -229,7 +230,7 @@ head(reefs_ordered)
 ```{r}
 #| label: filter
 
-# retaining Cenozoic reefs with coral as the main biota
+# retaining Cenozoic coral reefs
 reefs_working |>
   filter(coral_reef=="yes" & era == "Cenozoic") |> 
   as_tibble() # view as tibble
@@ -241,12 +242,12 @@ reefs_working |>
   as_tibble()
 ```
 
-`pull()` extracts a single variable from a data frame and saves it as a vector. For example, let's pull the column with reef names.
+`pull()` extracts a single variable from a data frame and saves it as a vector. For example, let's extract the column of reef names.
 
 ```{r}
 #| label: pull
 
-# extracting "reef_name"
+# extracting `reef_name`
 reef_names_vec <- reefs_working |> 
   pull(reef_name)
 
@@ -262,7 +263,7 @@ head(reef_names_vec,10)
 #| label: group-summary
 
 coral_reefs_summary <- reefs_working |> 
-  group_by(coral_reef) |> # grouping by coral reefs
+  group_by(coral_reef) |> # grouping by coral_reef
   summarize(mean_lat = mean(lat, na.rm=TRUE), # group summaries
             reef_n = n()) 
   
@@ -300,21 +301,22 @@ There is also a group of functions that join together data frames based on share
 - `full_join()`: keeps all rows in both datasets
 - There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`)
 
-Here's an example using `left_join()`. Let's merge some information from the original data frame with `reef_ordered`.
+Here's an example using `left_join()`. Let's re-join some columns (`system` and `country`) from the original data frame with `reef_ordered`.
 
 ```{r}
 #| label: joining
 
+#joining, with `r_number` as the key that links the two data frames
 reefs_ordered_joined <- reefs_ordered |> 
-  left_join(reefs_working[,c(1,2,4,13)])
+  left_join(reefs_working[,c(1,4,13)]) 
 
 # view
 head(reefs_ordered_joined)
 ```
 
 ::: {.callout-note collapse = true}
-## Why might indexing cause issues?
-It may be tempting to use indexing in these sorts of situations to specify certain columns, for instance if you don't want to join the entire dataset. However, this can cause issues if you modify the data frame upstream by adding or subtracting columns. Those numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly specify which columns you want to join.
+## Why might indexing cause issues here?
+It may be tempting to use indexing in these sorts of situations to specify certain columns to join (as we did above). However, this can cause issues if you modify the data frame upstream by adding or subtracting columns. Those numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly indicate which columns you want to join (if you don't join the whole dataset).
 :::
 
 ::: {.callout-caution}
@@ -403,12 +405,12 @@ reefs_summary_long
 
 ### Expanding tables
 
-You can also create tables with all (or just the existing) combinations of variables. To demonstrate this functionality, we'll make a little summary table that tallies the counts of the main biota for each era and system.
+You can also create tables with all (or just the existing) combinations of variables. To demonstrate this functionality, we'll use a summary table that tallies the counts of the main biota for each era and system.
 
 ```{r}
 #| label: expand-prep
 
-# summary table
+# make summary table
 reefs_biota_summary <- reefs_working |> 
   mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
   group_by(era,system,biota_main) |> # grouping
@@ -427,7 +429,7 @@ Then we'll pull out the current combinations of `system` and `biota_main` using 
 reefs_biota_summary |> expand(nesting(system,biota_main))
 ```
 
-Alternatively, you may wish to fill in the gaps, for instance assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant paired combinations of `era` and `system`.
+Alternatively, you may wish to fill in the gaps, for instance assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant nested combinations of `era` and `system`.
 
 ```{r}
 #| label: complete
@@ -442,10 +444,10 @@ Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or 
 ```{r}
 #| label: missing-values
 
-# if you wish to drop them
+# if you wish to drop NAs
 reefs_biota_summary |> drop_na(biota_main)
 
-# if you wish to replace them
+# if you wish to replace NAs
 reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
 ```
 
@@ -486,22 +488,27 @@ Let's plot the number of reefs per system.
 ```{r}
 #| label: barplot
 
-# preparing levels so we can plot the reefs in chronological order based on the geological time scale
-reefs_working$system <- factor(reefs_working$system, levels = c("Proterozoic","Cryogenian","Ediacaran","Cambrian","Ordovician","Silurian","Silurian-Devonian","Devonian","Carboniferous","Carboniferous-Permian","Permian","Triassic","Jurassic","Cretaceous","Paleogene","Neogene","Quaternary"))
+# preparing levels to plot in chronological order based on the geological time scale
+reefs_working$system <- factor(reefs_working$system, levels = c(
+  "Proterozoic","Cryogenian","Ediacaran","Cambrian","Ordovician","Silurian",
+  "Silurian-Devonian","Devonian","Carboniferous","Carboniferous-Permian","Permian",
+  "Triassic","Jurassic","Cretaceous","Paleogene","Neogene","Quaternary"))
 
 # plotting
 ggplot(reefs_working,aes(y=system))+
   geom_bar()+ # calculates and plots a summary
-  labs(x = "Count", y = "", title = "Fossil reef occurrences through time") + # labeling axes and adding a title
-  theme_minimal() # changes the appearance of the plot
+  labs(x = "Count", y = "", #axis labels
+       title = "Fossil reef occurrences through time") + # plot title
+  theme_minimal() # changes the plot appearance
 
 # another way to plot (by counts in descending order)  
 reefs_working |> 
   group_by(system) |> 
   tally() |>  # tallying up the values
-  ggplot(aes(y = reorder(system, -n), x = n))+ # now plotting the output, reordered by the tallies
+  ggplot(aes(y = reorder(system, -n), x = n))+ # reordering y axis by the tallies
     geom_col()+ # pulls directly from the data frame instead of calculating a summary
-    labs(x = "Count", y = "", title = "Fossil reef occurrences through time") + # labels
+    labs(x = "Count", y = "", # axis labels
+         title = "Fossil reef occurrences through time") + # plot title
     theme_minimal()
 ```
 
@@ -517,11 +524,11 @@ coral_prop_summary <- reefs_working |>
             n_coral = sum(coral_reef == "yes", na.rm=TRUE), # coral count
             prop_coral = n_coral/n) # proportion
 
-# make a boxplot
-ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+ # we'll also color the data by era 
+# make a boxplot, with the data colored by era
+ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+ 
   geom_boxplot(alpha = 0.3, outlier.shape = NA) + # makes the boxplot
   geom_jitter(width = 0.2, alpha = 0.6, size = 2) + # adds jittered points
-  labs(x = "Era", y = "Proportion of reefs with coral as main biota") + # labels
+  labs(x = "Era", y = "Proportion of reefs with coral as main biota") + # axis labels
   theme_classic()+ # changes the appearance
   theme(legend.position = "none") #removes the legend
 ```
@@ -551,7 +558,7 @@ ggplot(iris_working, aes(x=Species,y=Petal.Length,fill=Species,color=Species))+
 
 As we near the end of the tutorial, we'll touch briefly on a couple of the other packages within the tidyverse. `stringr` and `forcats` are useful for working with strings and factors, respectively.
 
-A string is an element of a character vector. To play around with strings, we'll use the `series` column within the `reefs` dataset. This is a vector of character values that specify the stratigraphic system to which the fossil reef belongs.
+[`stringr`](https://stringr.tidyverse.org/){target="_blank"} deals with strings. A string is an element of a character vector. To play around with strings, we'll use the `series` column within the `reefs` dataset. This is a vector of character values that specify the stratigraphic system to which each fossil reef belongs.
 
 ```{r}
 #| label: strings
@@ -587,9 +594,7 @@ str_trim(series_vec) |>
   head(10)
 ```
 
-To learn more about `stringr`, check out the [documentation](https://stringr.tidyverse.org/){target="_blank"}.
-
-`forcats` deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels of a factor can be quite helpful prior to visualising or analysing your data, so let's explore that functionality.
+[`forcats`](https://forcats.tidyverse.org/){target="_blank"} deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels of a factor can be quite helpful prior to visualising or analysing your data, so let's explore that functionality.
 
 ```{r}
 #| label: factors
@@ -619,20 +624,18 @@ reefs_working_fct <- reefs_working |>
 
 levels(reefs_working_fct$biota_main)
 
-# lumping (keep the 3 most common and lump the others)
+# lumping (keeping the 3 most common and lumping the others)
 reefs_working_fct <- reefs_working |> 
   mutate(biota_main = fct_lump_n(biota_main, 3))
 
 levels(reefs_working_fct$biota_main)
 ```
 
-To learn more, check out the [documentation](https://forcats.tidyverse.org/){target="_blank"}.
-
 ## Mapping with purrr
 
 The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){target="_blank"}. This package is helpful when working with functions and vectors, allowing you to repeatedly perform the same action on different objects instead of using a loop.
 
-`map()` is the workhorse, which applies a function to each element of a list of vector. In this example, we'll pass a plotting call from `ggplot()` through `map()` to make a plot for each era in the `reefs` dataset. You could also use this function to model sections of the data, calculate summaries, and more.
+`map()` is the workhorse, which applies a function to each element of a list of vector. In this example, we'll pass a plotting call from `ggplot()` through `map()` to make a plot for each era in the `reefs` dataset. You can also use this function to model sections of the data, calculate summaries, and more.
 
 ```{r}
 #| label: map
@@ -640,9 +643,9 @@ The last package we'll introduce is [`purrr`](https://purrr.tidyverse.org/){targ
 reef_plots <- reefs_working |> 
   split(reefs_working$era) |> # divide the data by era
   map(\(df){    # map across the groups
-    ggplot(df,aes(y=fct_infreq(factor(biota_main))))+ # make a plot of ordered biota counts
-      geom_bar()+ # plot type
-      theme_minimal() # plot appearance
+    ggplot(df,aes(y=fct_infreq(factor(biota_main))))+ # ordered by biota counts
+      geom_bar()+ # make a barplot
+      theme_minimal() # change the appearance
   })
 
 # view the plots
