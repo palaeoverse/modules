@@ -34,9 +34,11 @@ required-packages: false
 knitr::knit_hooks$set(par = function(before, options, envir) {
   if (before && isTRUE(options$par)) {
     # bottom, left, top, right (lines)
-    par(mar = c(7.1, 6.1, 4.1, 2.1),
-        # figure background
-        bg = "transparent")
+    par(
+      mar = c(7.1, 6.1, 4.1, 2.1),
+      # figure background
+      bg = "transparent"
+    )
   }
 })
 
@@ -230,10 +232,12 @@ Using `interval_key`, we can now assign international geological stages and nume
 #| output-summary: "Output"
 
 # Assign a common time scale based on an interval key
-reefs <- look_up(reefs,
-                 early_interval = "interval",
-                 late_interval = "interval",
-                 int_key = interval_key)
+reefs <- look_up(
+  reefs,
+  early_interval = "interval",
+  late_interval = "interval",
+  int_key = interval_key
+)
 # View first six rows
 head(reefs)
 ```
@@ -255,8 +259,12 @@ Here, we'll use Phanerozoic stage-level time bins from the Geological Time Scale
 #| output-summary: "Output"
 
 # Extract Phanerozoic stage-level time bins
-bins <- time_bins(interval = "Phanerozoic", rank = "stage", 
-                  scale = "GTS2020", plot = TRUE)
+bins <- time_bins(
+  interval = "Phanerozoic",
+  rank = "stage",
+  scale = "GTS2020",
+  plot = TRUE
+)
 head(bins)
 ```
 
@@ -312,7 +320,9 @@ bin_time(reefs, max_ma = ___, min_ma = ___, bins = ___, method = ___)
 n_reefs_before <- nrow(reefs)
 binned_reefs <- bin_time(reefs, bins = bins, method = "majority")
 n_reefs_majority <- nrow(binned_reefs)
-n_reefs_filtered <- nrow(binned_reefs[which(binned_reefs$overlap_percentage > 50), ])
+n_reefs_filtered <- nrow(binned_reefs[
+  which(binned_reefs$overlap_percentage > 50),
+])
 ```
 
 1. Which method *increases* the number of rows?
@@ -366,13 +376,16 @@ That's more like it! But let's not forget it is always useful to visualise our d
 #| fig-cap: "Counts of the number of reefs per international geological stage."
 
 # Plot data
-plot(x = reefs_time$bin_midpoint,
-     y = reefs_time$nrow,
-     xlab = "Time (Ma)",
-     ylab = "Number of reefs per stage",
-     xlim = c(541, 0),
-     xaxt = "n",
-     type = "b", pch = 20)
+plot(
+  x = reefs_time$bin_midpoint,
+  y = reefs_time$nrow,
+  xlab = "Time (Ma)",
+  ylab = "Number of reefs per stage",
+  xlim = c(541, 0),
+  xaxt = "n",
+  type = "b",
+  pch = 20
+)
 # Add axis of the geological time scale
 axis_geo(side = 1, intervals = "periods")
 ```
@@ -384,8 +397,10 @@ axis_geo(side = 1, intervals = "periods")
 # Work out the peak bin and the period it falls in
 peak_mid <- reefs_time$bin_midpoint[which.max(reefs_time$nrow)]
 periods <- time_bins(interval = "Phanerozoic", rank = "period")
-peak_period <- periods$interval_name[periods$max_ma >= peak_mid &
-                                       periods$min_ma < peak_mid]
+peak_period <- periods$interval_name[
+  periods$max_ma >= peak_mid &
+    periods$min_ma < peak_mid
+]
 ```
 
 ::: {.callout-caution icon=false}
@@ -468,8 +483,12 @@ The `palaeorotate()` model allows us to call multiple models at once. In this tu
 # Define the models
 models <- c("PALEOMAP", "GOLONKA", "MERDITH2021")
 # Palaeorotate
-reefs <- palaeorotate(reefs, age = "bin_midpoint",
-                      method = "grid", model = models)
+reefs <- palaeorotate(
+  reefs,
+  age = "bin_midpoint",
+  method = "grid",
+  model = models
+)
 ```
 
 Note, the first time we use `palaeorotate()` in each new session with `method = "grid"`, it will take a little longer as pre-generated palaeocoordinate grids need to be downloaded from [Zenodo](https://zenodo.org/records/13798790).
@@ -542,13 +561,16 @@ Now let's plot that palaeolatitudinal distribution!
 #| label: reefs-dist
 
 # Plot data
-plot(x = reefs$bin_midpoint,
-     y = reefs$p_lat_PALEOMAP,
-     xlab = "Time (Ma)",
-     ylab = "Palaeolatitude (º)",
-     xlim = c(541, 0),
-     xaxt = "n",
-     type = "p", pch = 20)
+plot(
+  x = reefs$bin_midpoint,
+  y = reefs$p_lat_PALEOMAP,
+  xlab = "Time (Ma)",
+  ylab = "Palaeolatitude (º)",
+  xlim = c(541, 0),
+  xaxt = "n",
+  type = "p",
+  pch = 20
+)
 axis_geo(side = 1, intervals = "periods")
 ```
 
@@ -574,14 +596,16 @@ paleomap_max <- group_apply(
   }
 )
 # Plot data
-plot(x = paleomap_max$bin_midpoint,
-     y = paleomap_max$max_p_lat,
-     xlab = "Time (Ma)",
-     ylab = "Most Poleward Palaeolatitude (º)",
-     xlim = c(541, 0),
-     xaxt = "n",
-     type = "b",
-     pch = 20)
+plot(
+  x = paleomap_max$bin_midpoint,
+  y = paleomap_max$max_p_lat,
+  xlab = "Time (Ma)",
+  ylab = "Most Poleward Palaeolatitude (º)",
+  xlim = c(541, 0),
+  xaxt = "n",
+  type = "b",
+  pch = 20
+)
 # Add axis of the geological time scale
 axis_geo(side = 1, intervals = "periods")
 ```
@@ -687,24 +711,47 @@ Now, let's plot to compare:
 #| label: reefs-max-plot
 
 # Set up plot
-plot(x = NULL,
-     y = NULL,
-     xlab = "Time (Ma)",
-     ylab = "Palaeolatitude (º)",
-     xlim = c(541, 0),
-     ylim = c(0, 90),
-     xaxt = "n")
+plot(
+  x = NULL,
+  y = NULL,
+  xlab = "Time (Ma)",
+  ylab = "Palaeolatitude (º)",
+  xlim = c(541, 0),
+  ylim = c(0, 90),
+  xaxt = "n"
+)
 # Plot maximum palaeolatitudes for each model
-lines(x = paleomap_max$bin_midpoint, y = paleomap_max$max_p_lat,
-      type = "o", col = "#e41a1c", pch = 15)
-lines(x = golonka_max$bin_midpoint, y = golonka_max$max_p_lat,
-      type = "o", col = "#377eb8", pch = 16)
-lines(x = merdith2021_max$bin_midpoint, y = merdith2021_max$max_p_lat,
-      type = "o", col = "#4daf4a", pch = 17)
+lines(
+  x = paleomap_max$bin_midpoint,
+  y = paleomap_max$max_p_lat,
+  type = "o",
+  col = "#e41a1c",
+  pch = 15
+)
+lines(
+  x = golonka_max$bin_midpoint,
+  y = golonka_max$max_p_lat,
+  type = "o",
+  col = "#377eb8",
+  pch = 16
+)
+lines(
+  x = merdith2021_max$bin_midpoint,
+  y = merdith2021_max$max_p_lat,
+  type = "o",
+  col = "#4daf4a",
+  pch = 17
+)
 # Add legend
-legend(535, 20, legend = c("PALEOMAP", "GOLONKA", "MERDITH2021"),
-       col = c("#e41a1c", "#377eb8", "#4daf4a"),
-       lty = 1, pch = c(15, 16, 17), bty = "n")
+legend(
+  535,
+  20,
+  legend = c("PALEOMAP", "GOLONKA", "MERDITH2021"),
+  col = c("#e41a1c", "#377eb8", "#4daf4a"),
+  lty = 1,
+  pch = c(15, 16, 17),
+  bty = "n"
+)
 # Add geological time scale axis
 axis_geo(side = 1, intervals = "periods")
 ```
