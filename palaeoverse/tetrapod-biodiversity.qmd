@@ -34,9 +34,11 @@ required-packages: false
 knitr::knit_hooks$set(par = function(before, options, envir) {
   if (before && isTRUE(options$par)) {
     # bottom, left, top, right (lines)
-    par(mar = c(7.1, 6.1, 4.1, 2.1),
-    # figure background
-        bg = "transparent")
+    par(
+      mar = c(7.1, 6.1, 4.1, 2.1),
+      # figure background
+      bg = "transparent"
+    )
   }
 })
 
@@ -167,10 +169,12 @@ In order to investigate diversity through time, we want to allocate each of our 
 #| label: Carbo-Perm-time-bins-graph
 
 # Generate time bins
-bins <- time_bins(interval = c("Carboniferous", "Permian"),
-                  rank = "stage",
-                  scale = "GTS2020",
-                  plot = TRUE)
+bins <- time_bins(
+  interval = c("Carboniferous", "Permian"),
+  rank = "stage",
+  scale = "GTS2020",
+  plot = TRUE
+)
 ```
 
 The function gives us the option to generate a plot of our time bins -- here we can see some variation in the duration of our different stages, with particularly long stages in the Early Carboniferous and shorter ones across the Carboniferous--Permian boundary. This is a form of structure inherent to our dataset, and something we should bear in mind for our downstream analyses.
@@ -242,12 +246,16 @@ Now that we have an understanding of the amount of uncertainty surrounding the a
 
 # Make sure that any values which could not be matched contain their original
 # values
-tetrapods$interval_max_ma <- ifelse(is.na(tetrapods$interval_max_ma),
-                                    tetrapods$max_ma,
-                                    tetrapods$interval_max_ma)
-tetrapods$interval_min_ma <- ifelse(is.na(tetrapods$interval_min_ma),
-                                    tetrapods$min_ma,
-                                    tetrapods$interval_min_ma)
+tetrapods$interval_max_ma <- ifelse(
+  is.na(tetrapods$interval_max_ma),
+  tetrapods$max_ma,
+  tetrapods$interval_max_ma
+)
+tetrapods$interval_min_ma <- ifelse(
+  is.na(tetrapods$interval_min_ma),
+  tetrapods$min_ma,
+  tetrapods$interval_min_ma
+)
 tetrapods$interval_mid_ma <- (tetrapods$min_ma + tetrapods$max_ma) / 2
 
 # Check that there are no remaining NA values
@@ -278,9 +286,7 @@ And then we can bin our data:
 #| eval: false
 
 # Generate time bins
-mid_tetrapods <- bin_time(occdf = tetrapods,
-                          bins = bins,
-                          method = "mid")
+mid_tetrapods <- bin_time(occdf = tetrapods, bins = bins, method = "mid")
 ```
 
 It seems we have hit an error!
@@ -308,9 +314,7 @@ We will remove these problematic occurrences and try again:
 cp_tetrapods <- subset(tetrapods, min_ma > min(bins$min_ma))
 
 # Bin occurrences into chosen time bins
-mid_tetrapods <- bin_time(occdf = cp_tetrapods,
-                          bins = bins,
-                          method = "mid")
+mid_tetrapods <- bin_time(occdf = cp_tetrapods, bins = bins, method = "mid")
 ```
 
 This time we have received a warning, but no error. Let's take a look at the new columns added to the dataset:
@@ -350,8 +354,12 @@ We can use `palaeoverse::palaeorotate()` to use a Global Plate Model (GPM) to in
 #| label: palaeorotate
 
 # Palaeorotate occurrences
-mid_tetrapods <- palaeorotate(occdf = mid_tetrapods, age = "bin_midpoint",
-                              method = "point", model = "PALEOMAP")
+mid_tetrapods <- palaeorotate(
+  occdf = mid_tetrapods,
+  age = "bin_midpoint",
+  method = "point",
+  model = "PALEOMAP"
+)
 ```
 
 Let's now take a look at our new columns containing the palaeocoordinates.
@@ -375,10 +383,12 @@ We can now generate our spatial bins and place our occurrences into them based o
 #| output-summary: "Output"
 
 # Generate hex cells with a centroid spacing of ~100 km, and bin occurrences
-mid_tetrapods <- bin_space(occdf = mid_tetrapods,
-                           lng = "p_lng",
-                           lat = "p_lat",
-                           spacing = 100)
+mid_tetrapods <- bin_space(
+  occdf = mid_tetrapods,
+  lng = "p_lng",
+  lat = "p_lat",
+  spacing = 100
+)
 # Show the first 6 rows of the new columns added using `bin_space()`.
 head(mid_tetrapods[, c("cell_ID", "cell_centroid_lng", "cell_centroid_lat")])
 ```
@@ -442,10 +452,14 @@ This function can be especially helpful when we want to quantify alpha (local) d
 #| output-summary: "Output"
 
 # Filter occurrences to unique genera
-tet_genera <- tax_unique(occdf = mid_tetrapods, 
-                         genus = "genus", family = "family", 
-                         order = "order", class = "class", 
-                         resolution = "genus")
+tet_genera <- tax_unique(
+  occdf = mid_tetrapods,
+  genus = "genus",
+  family = "family",
+  order = "order",
+  class = "class",
+  resolution = "genus"
+)
 # Get a preview of the output table
 head(tet_genera)
 ```
@@ -498,14 +512,16 @@ Now that we've seen what this function can do, let's apply it in a way that lets
 #| output-summary: "Output"
 
 # Find unique genera (with tax_unique) in each collection (using group_apply)
-coll_genera <- group_apply(occdf = mid_tetrapods,
-                           group = c("collection_no"),
-                           fun = tax_unique,
-                           genus = "genus",
-                           family = "family",
-                           order = "order",
-                           class = "class",
-                           resolution = "genus")
+coll_genera <- group_apply(
+  occdf = mid_tetrapods,
+  group = c("collection_no"),
+  fun = tax_unique,
+  genus = "genus",
+  family = "family",
+  order = "order",
+  class = "class",
+  resolution = "genus"
+)
 
 # See structure of the new dataframe
 head(coll_genera)
@@ -536,11 +552,15 @@ In order to plot alpha diversity through time, we will also need to add interval
 #| output-summary: "Output"
 
 # Subset to collections and their ages in millions of years:
-coll_info <- mid_tetrapods[, c("collection_no", "max_ma", "interval_mid_ma",
-                               "min_ma")]
+coll_info <- mid_tetrapods[, c(
+  "collection_no",
+  "max_ma",
+  "interval_mid_ma",
+  "min_ma"
+)]
 
 # Remove duplicated collections based on the collection number (column 1)
-coll_info <- coll_info[!duplicated(coll_info[1]),]
+coll_info <- coll_info[!duplicated(coll_info[1]), ]
 
 # Combine this dataframe with the dataframe from above
 alpha_data <- merge(coll_info, coll_taxa, by = "collection_no")
@@ -555,11 +575,15 @@ Great! Now we can plot our alpha diversity through time. Let's start with a simp
 #| label: alpha-scatter
 
 # Make a plot for alpha diversity in the Carboniferous and Permian
-plot(alpha_data$interval_mid_ma, alpha_data$n_taxa, # add the points
-     xlim = rev(range(alpha_data$interval_mid_ma,
-                      na.rm = TRUE)), # reverse the x-axis
-     xlab="Time (Ma)", ylab="No. taxa", # axes labels
-     pch = 19, col = "#0e826f") # point style and colour
+plot(
+  alpha_data$interval_mid_ma,
+  alpha_data$n_taxa, # add the points
+  xlim = rev(range(alpha_data$interval_mid_ma, na.rm = TRUE)), # reverse the x-axis
+  xlab = "Time (Ma)",
+  ylab = "No. taxa", # axes labels
+  pch = 19,
+  col = "#0e826f"
+) # point style and colour
 ```
 
 It's a good start, but we would like to know which data points belong in which stages. We can use `palaeoverse::axis_geo()` to add a geological timescale to our plot.
@@ -570,16 +594,19 @@ It's a good start, but we would like to know which data points belong in which s
 # Set margins
 par(mar = c(7.1, 4.1, 4.1, 2.1)) # expand at bottom if adding more intervals
 # Make the final alpha diversity plot
-plot(alpha_data$interval_mid_ma, alpha_data$n_taxa, # add the points
-     axes = FALSE,
-     xlim = rev(range(alpha_data$interval_mid_ma,
-                      na.rm = TRUE)), # reverse the x-axis
-     xlab = " ", ylab = "No. taxa", # axes labels
-     pch = 19, col = "#0e826f") # point style and colour
+plot(
+  alpha_data$interval_mid_ma,
+  alpha_data$n_taxa, # add the points
+  axes = FALSE,
+  xlim = rev(range(alpha_data$interval_mid_ma, na.rm = TRUE)), # reverse the x-axis
+  xlab = " ",
+  ylab = "No. taxa", # axes labels
+  pch = 19,
+  col = "#0e826f"
+) # point style and colour
 box()
 axis(2) # add a normal axis to the left side
-axis_geo(side = 1, intervals = list("epochs", "periods"),
-         title = "Time (Ma)")
+axis_geo(side = 1, intervals = list("epochs", "periods"), title = "Time (Ma)")
 ```
 
 We can now see an overall increasing trend in maximum tetrapod alpha diversity over the Carboniferous and Permian, with a few extra-diverse outliers.
@@ -615,13 +642,15 @@ We can use this in combination with `group_apply` to calculate the convex hull s
 # First, remove any occurrences without a genus
 space_tetrapods <- subset(mid_tetrapods, !is.na(genus))
 # Find temporal range of all genera
-space_tetrapods <- group_apply(occdf = space_tetrapods,
-                               group = c("bin_midpoint"),
-                               fun = tax_range_space,
-                               name = "genus",
-                               lng = "p_lng",
-                               lat = "p_lat",
-                               method = "con")
+space_tetrapods <- group_apply(
+  occdf = space_tetrapods,
+  group = c("bin_midpoint"),
+  fun = tax_range_space,
+  name = "genus",
+  lng = "p_lng",
+  lat = "p_lat",
+  method = "con"
+)
 # Have a look at the dataset
 head(space_tetrapods)
 ```
@@ -646,20 +675,28 @@ From this information we can now plot how the average range size of tetrapods ch
 #| label: convex-hulls-plot
 
 # Find the average geographic range size for each time interval
-space_tetrapods_mean <- group_apply(space_tetrapods, "bin_midpoint",
-                                    function(df) mean(df$area))
+space_tetrapods_mean <- group_apply(
+  space_tetrapods,
+  "bin_midpoint",
+  function(df) mean(df$area)
+)
 colnames(space_tetrapods_mean) <- c("mean_area", "bin_midpoint")
 # Create a plot of average range size through time
-plot(space_tetrapods_mean$bin_midpoint,
-     space_tetrapods_mean$mean_area,
-     axes = FALSE,
-     # reverse the x-axis
-     xlim = rev(range(as.numeric(space_tetrapods_mean$bin_midpoint),
-                      na.rm = TRUE)),
-     # axes labels
-     xlab = " ", 
-     ylab = expression("Average range size of tetrapod genera (km"^2*")"),
-     pch = 19, col = "#0e826f") # point style and colour
+plot(
+  space_tetrapods_mean$bin_midpoint,
+  space_tetrapods_mean$mean_area,
+  axes = FALSE,
+  # reverse the x-axis
+  xlim = rev(range(
+    as.numeric(space_tetrapods_mean$bin_midpoint),
+    na.rm = TRUE
+  )),
+  # axes labels
+  xlab = " ",
+  ylab = expression("Average range size of tetrapod genera (km"^2 * ")"),
+  pch = 19,
+  col = "#0e826f"
+) # point style and colour
 box()
 axis(2) # add a normal axis to the left side
 axis_geo(side = 1, intervals = list("epochs", "periods"))
@@ -678,8 +715,11 @@ unique_cells <- unique(mid_tetrapods[, c("bin_midpoint", "cell_ID")])
 spat.cov <- group_apply(unique_cells, group = "bin_midpoint", fun = nrow)
 # Run a correlation test between mean range size and the spatial spread of
 # cells through time
-cor.test(log10(space_tetrapods_mean$mean_area), log10(spat.cov$nrow),
-         method = "spearman")
+cor.test(
+  log10(space_tetrapods_mean$mean_area),
+  log10(spat.cov$nrow),
+  method = "spearman"
+)
 ```
 
 The high rho value and a p-value less than our cut off for significance (0.05) indicate a strong and statistically significant correlation between average geographic range size and the spatial spread of data. Seems like this work is far from over...
