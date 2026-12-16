@@ -96,7 +96,7 @@ The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){
 
 The tidyverse packages share grammar and data structures. Let's take a look at two key elements that you will frequently encounter: pipes and tibbles.
 
-**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suite here. See the [*Piping module*](https://palaeoverse.org/training/modules/){target="_blank"} to learn more.
+**Pipes** are used to string together commands to make your code more readable. There are two piping operators: `|>` (base R, introduced in 2021) and `%>%` (from the `magrittr` package). The [Tidyverse style guide](https://style.tidyverse.org/){target="_blank"} recommends using `|>`, so we will follow suit here. See the [*Piping module*](https://palaeoverse.org/training/modules/){target="_blank"} to learn more.
 
 `|>` passes the output from the left-hand side of the code to the next call.
 
@@ -365,7 +365,7 @@ There is also a group of functions that join together data frames based on share
 - `full_join()`: keeps all rows in both datasets
 - There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`)
 
-[INSERT image/gif]
+![source: https://intro2r.library.duke.edu/join.html](img/join_diagram.png)
 
 Here's an example using `left_join()`. Let's re-join some columns (`system` and `country`) from the original data frame with `reef_ordered`.
 
@@ -374,16 +374,19 @@ Here's an example using `left_join()`. Let's re-join some columns (`system` and 
 
 #joining, with `r_number` as the key that links the two data frames
 reefs_ordered_joined <- reefs_ordered |> 
-  left_join(reefs_working[,c(1,4,13)]) 
+  left_join(
+    reefs_working |> select(r_number, system, country),
+    by = "r_number"
+  )
 
 # view
 head(reefs_ordered_joined)
 ```
 
 ::: {.callout-note collapse = true}
-## Why might indexing cause issues here?
+## Why not use column indices instead?
 
-It may be tempting to use indexing in these sorts of situations to specify certain columns to join (as we did above). However, this can cause issues if you modify the data frame upstream by adding or subtracting columns. Those numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly indicate which columns you want to join (if you don't join the whole dataset).
+It may be tempting to use indexing in these sorts of situations to specify certain columns to join (i.e., `reefs_working[,c(1,4,13)]`). However, this can silently break if the column order changes, as the numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly indicate which columns you want to join, as we did above, unless you plan to join the whole dataset.
 :::
 
 ::: {.callout-caution}
@@ -446,18 +449,18 @@ penguins_summary
 
 [`tidyr`](https://tidyr.tidyverse.org/){target="_blank"} is useful for tidying data.
 
-But first...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The data are long-form. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (i.e., merged using a key).
+But first...what are tidy data? When data are tidy, each column is a variable, each row is an observation, and each cell contains a single value. The headers are descriptive and are in a readable format. Data recorded at different scales (e.g., site-level metadata vs. observations from each site) are recorded in different tables that can be related (i.e., merged using a key).
 
 Tidying involves structuring datasets in a consistent way to facilitate visualisation and analysis. This makes the data easier to work with, especially using packages in the tidyverse.
 
 ### Reshaping
 
-One action you can do with `tidyr` is reshape data, which involves pivoting values into a new layout (short format vs. long format).
+One action you can do with `tidyr` is reshape data, which involves pivoting values into a new layout. With `pivot_wider()` you can make a dataset wider with more columns and fewer rows, whereas with `pivot_longer()` you can make it longer with more rows and fewer columns.
 
 ```{r}
 #| label: reshaping
 
-# make the summary table wide-form
+# make the summary table wider
 reefs_summary_wide <- reefs_summary |> 
   pivot_wider(names_from=era,
               values_from=n)
@@ -465,7 +468,7 @@ reefs_summary_wide <- reefs_summary |>
 # view  
 reefs_summary_wide
 
-# return to long-form
+# now let's make it longer again
 reefs_summary_long <- reefs_summary_wide |> 
   pivot_longer(cols=1:4,names_to="era",
               values_to="count")
@@ -482,10 +485,8 @@ You can also create tables with all (or just the existing) combinations of varia
 
 # make summary table
 reefs_biota_summary <- reefs_working |> 
-  mutate(across(c(biota_main), ~ na_if(.x, ""))) |> # making blank cells NA
-  group_by(era,system,biota_main) |> # grouping
-  tally() |> # tallying numbers within groups
-  ungroup()
+  mutate(biota_main = na_if(biota_main, "")) |> # making blank cells NA
+  count(era,system,biota_main)  # tallying numbers within groups
 
 # view
 reefs_biota_summary
@@ -509,7 +510,7 @@ reefs_biota_summary |> complete(nesting(era,system),biota_main,fill = list(n = 0
 
 ### Handling missing values
 
-Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or `fill()`.
+Finally, you can deal with missing values using `drop_na()`, `replace_na()`, or `fill()`. `drop_na()` removes rows containing missing values (NA); `replace_na()` replaces missing values with specified ones; finally, `fill()` propagates existing values, usually from other rows, into missing cells.
 
 ```{r}
 #| label: missing-values
@@ -524,14 +525,14 @@ reefs_biota_summary |> replace_na(list(biota_main = "Unknown"))
 ::: {.callout-caution}
 ## Exercise 2
 
-Continuing with the `penguins` dataset, make a long format version that pivots the four measurement variables (`bill_len`, `bill_dep`, `flipper_len`, `body_mass`) into a `measurement` column and a `value` column.
+Continuing with the `penguins` data, make a longer version of the dataset that pivots the four measurement variables (`bill_len`, `bill_dep`, `flipper_len`, `body_mass`) into a `measurement` column and a `value` column.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Solution
 
 ```{r}
-#| label: wide-format
+#| label: penguins-longer
 
 # pivot
 penguins_long <- penguins |>
@@ -605,7 +606,7 @@ ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
 
 1. Returning to the original `penguins` dataset, plot flipper length across the three species.
 
-2. **Challenge!** Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
+2. **Challenge!** Using the longer version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
 
 *Hint: to plot all of the panels together, you will need a new function called `facet_wrap()`. Type `?facet_wrap` into the console to read the documentation and find example code to adapt.*
 :::
@@ -625,7 +626,7 @@ ggplot(penguins_working, aes(x=species, y=flipper_len, fill=species, color=speci
   theme(legend.position = "none")
 ```
 
-2. **Challenge:** Using the long format version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
+2. **Challenge:** Using the longer version of the dataset that you created in Exercise 2, plot all four sets of penguin measurements together in one figure. There should be one panel per measurement type.
 ```{r}
 #| label: plotting-measurements
 
@@ -676,6 +677,27 @@ str_to_lower(series_vec) |>
 # trim off whitespace
 str_trim(series_vec) |> 
   head(10)
+```
+
+We can implement this logic within the `dplyr` functions we introduced earlier... For example, you can use `str_detect()` in `filter()` to...
+
+[maybe build this out a bit more]
+
+```{r}
+#| label: strings-dplyr
+
+# all reefs from the Norian
+reefs_working |>
+  filter(str_detect(interval, "Norian")) |> 
+  as_tibble()
+
+
+# cleaning
+reefs_working |>
+  mutate(interval_case = str_to_title(interval)) |> 
+  select(interval,interval_case) |> 
+  as_tibble()
+
 ```
 
 [`forcats`](https://forcats.tidyverse.org/){target="_blank"} deals with factors. We'll demonstrate a couple key functions below, this time using the `main_biota` variable. Reordering the levels of a factor can be quite helpful prior to visualising or analysing your data, so let's explore that functionality.
