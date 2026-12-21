@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-5da26eeac26e947bdb870aa65df0e491.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-f6e79a36b135b4522d19177a6015f33c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-5da26eeac26e947bdb870aa65df0e491.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-cfcb1e70ee0781e6a8d8f80b85a4769a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-03a8191ea6cb069ddce3939cece38839.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-cfcb1e70ee0781e6a8d8f80b85a4769a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -628,7 +628,7 @@ Coefficients:
  collate  C.UTF-8
  ctype    C.UTF-8
  tz       UTC
- date     2026-12-08
+ date     2026-12-21
  pandoc   3.7.0.2 @ /usr/bin/pandoc
  quarto   1.11.9 @ /usr/local/bin/quarto
 
@@ -727,6 +727,60 @@ https://goatcounter.com/help/domains
         link.textContent = cat;
         el.replaceWith(link);
       });
+    });
+  })();
+</script>
+<style>
+  /* The counter sits outside the chunk because div.sourceCode clips overflow */
+  .chunk-counter-wrap {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 1em;
+  }
+
+  .chunk-counter-wrap>div.sourceCode {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    /* square corner so the chunk sits flush against the counter */
+    border-top-left-radius: 0;
+  }
+
+  .chunk-counter-wrap>div.sourceCode>pre {
+    border-top-left-radius: 0;
+  }
+
+  .chunk-counter {
+    flex: none;
+    min-width: 1.8em;
+    height: 1.8em;
+    padding: 0 0.2em;
+    border-radius: 0.2em 0 0 0.2em;
+    background-color: #0d725a;
+    color: white;
+    font-size: 0.75em;
+    line-height: 1.8em;
+    text-align: center;
+    user-select: none;
+  }
+</style>
+
+<script>
+  (function () {
+    // Do not add counter for slides
+    if (document.querySelector(".reveal")) return;
+    // Chunks in callouts (hints, solutions) aren't part of the main flow
+    const chunks = Array.from(document.querySelectorAll("div.sourceCode.cell-code"))
+      .filter(function (chunk) { return !chunk.closest(".callout"); });
+    chunks.forEach(function (chunk, i) {
+      const wrap = document.createElement("div");
+      wrap.className = "chunk-counter-wrap";
+      const counter = document.createElement("span");
+      counter.className = "chunk-counter";
+      counter.setAttribute("aria-hidden", "true");
+      counter.textContent = i + 1;
+      chunk.before(wrap);
+      wrap.append(counter, chunk);
     });
   })();
 </script>
