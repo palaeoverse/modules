@@ -121,6 +121,7 @@ penguins <- penguins |>
 Now, let's go a step further and color the points by another variable (e.g., the island of the penguins). With `ggplot2`, all that requires is specifying another aesthetic:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: geom_point-color
 #| code-line-numbers: "3"
@@ -130,6 +131,7 @@ ggplot(penguins) +
       color = island) +
   geom_point()
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Notice that `ggplot2` comes with its own default color scheme. However, I would strongly discourage you from using the default colors, especially as the number of categories increases (with only 3 categories here it isn't too bad). Let's try out some of the more accessible color palettes that are also available in R.
@@ -137,6 +139,7 @@ Notice that `ggplot2` comes with its own default color scheme. However, I would 
 First, let's try one of the [`viridis`](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) color palettes. Since this palette is included in `ggplot2`, all we need to do is add the proper "scale" to our `ggplot()` call. Scales tell ggplot how to handle a particular aesthetic, and are usually of the form `scale_[aesthetic]_[type]()`.
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: viridis
 #| code-line-numbers: "5"
@@ -147,11 +150,13 @@ ggplot(penguins) +
   geom_point() +
   scale_color_viridis_d(end = 0.7) # avoid yellow at the end of the palette
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Now let's try one of the [brewer color palettes](https://r-graph-gallery.com/38-rcolorbrewers-palettes.html).
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: brewer
 #| code-line-numbers: "5"
@@ -162,11 +167,13 @@ ggplot(penguins) +
   geom_point() +
   scale_color_brewer(palette = "Set1")
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Outside of color, there are many other [aspects of the graph](https://ggplot2.tidyverse.org/articles/ggplot2-specs.html) that we can modify using aesthetics and "scale"s. For example, we can modify the shape of the points:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: shape-aes
 #| code-line-numbers: "4"
@@ -178,12 +185,14 @@ ggplot(penguins) +
   geom_point() +
   scale_color_brewer(palette = "Set1")
 ```
+<!-- panache-ignore-format-start -->
 
 ::: {.callout-note}
 ### More missing data
 
 Urgh, more missing data! It appears that nine of the penguins are missing sex identification data. We can ignore the warning message, but that extra "NA" category in the legend is quite annoying. We can remove this category from the legend using `na.translate = FALSE` within `scale_shape_discrete()` (you could also use `scale_shape_manual()` if you wanted to supply your own shapes):
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: na.translate
 #| code-line-numbers: "7"
@@ -197,11 +206,13 @@ ggplot(penguins) +
   scale_shape_discrete(na.translate = FALSE)
 ```
 :::
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 And the x/y axes:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: axis-scales
 #| code-line-numbers: "8-9"
@@ -216,6 +227,7 @@ ggplot(penguins) +
   scale_x_continuous(name = "Body Mass (grams)") +
   scale_y_continuous(name = "Flipper Length (millimeters)")
 ```
+<!-- panache-ignore-format-end -->
 
 ## Theming
 
@@ -223,6 +235,7 @@ ggplot(penguins) +
 The last basic thing you might want to do with `ggplot2` is modify the style of the visualization. This is extremely customizable, but the first place to start is with a [built-in theme](https://ggplot2.tidyverse.org/reference/ggtheme.html). I personally prefer the classic theme, which looks very similar to base R plots:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: theme_classic
 #| code-line-numbers: "10"
@@ -238,11 +251,13 @@ ggplot(penguins) +
   scale_y_continuous(name = "Flipper Length (millimeters)") +
   theme_classic()
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Using this built-in theme has changed many visual aspects of the graph, including changing the plot background color, adding axis lines, and removing the internal grid lines. If you look very closely, however, the axis tick labels are still a slight grey. We can use the `theme()` function to further customize the appearance and change this. In this case, we'll make the axis text elements have a black color instead of the default gray.
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: theming
 #| code-line-numbers: "11"
@@ -259,6 +274,7 @@ ggplot(penguins) +
   theme_classic() +
   theme(axis.text = element_text(color = "black"))
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 And there we have it! With just 10 lines we've created what I would say is a publication quality graph! `ggplot` does a lot of the tedious work for us, giving us time to focus on the more important aspects, such as labeling and color. Admittedly, I've spent a LOT of time on these aspects in the past...
@@ -440,6 +456,7 @@ When combining layers, the layers are added to the plot in order, so in this cas
 Let's take our scatterplot example from earlier:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: scatter-full
 
@@ -454,11 +471,13 @@ ggplot(penguins) +
   theme_classic() +
   theme(axis.text = element_text(color = "black"))
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 Now, what if we wanted to also split the data by the species of the penguins? We're already using color and shape, so what other aesthetic could we use? We could possible use some shapes that have both a fill and outline color, but that sounds messy. Instead of using another aesthetic, we could also use a `facet`. This splits the chart into multiple panels:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: scatter-facet
 #| code-line-numbers: "9"
@@ -475,11 +494,13 @@ ggplot(penguins) +
   theme_classic() +
   theme(axis.text = element_text(color = "black"))
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 We can get even crazier by faceting by multiple variables:
 :::
 
+<!-- panache-ignore-format-start -->
 ```{r}
 #| label: scatter-facet-grid
 #| code-line-numbers: "9"
@@ -496,6 +517,7 @@ ggplot(penguins) +
   theme_classic() +
   theme(axis.text = element_text(color = "black"))
 ```
+<!-- panache-ignore-format-end -->
 
 ::: {.narration}
 OK, maybe we've gone a little too far here, but you get the picture!
