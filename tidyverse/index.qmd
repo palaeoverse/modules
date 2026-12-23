@@ -373,13 +373,42 @@ reefs_summary <- count(reefs_working, era)
 
 There is also a group of functions that join together data frames based on shared variables (referred to as keys):
 
-- `left_join()`: keeps all rows from the first dataset and joins just the rows from the second that have keys in the first
-- `right_join()`: keeps all rows from the second dataset and joins just the rows from the first that have keys in the second
-- `inner_join()`: keeps only the rows with keys in both datasets
-- `full_join()`: keeps all rows in both datasets
-- There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`)
+- `left_join()`: keeps all rows from the first dataset and joins just the rows from the second that have keys in the first.
 
-![source: https://intro2r.library.duke.edu/join.html](img/join_diagram.png)
+  <details>
+  <summary>Click to see an animation</summary>
+  ![](img/left-join.gif)
+  </details>
+
+- `right_join()`: keeps all rows from the second dataset and joins just the rows from the first that have keys in the second.
+
+  <details>
+  <summary>Click to see an animation</summary>
+  ![](img/right-join.gif)
+  </details>
+
+- `inner_join()`: keeps only the rows with keys in both datasets.
+
+  <details>
+  <summary>Click to see an animation</summary>
+  ![](img/inner-join.gif)
+  </details>
+
+- `full_join()`: keeps all rows in both datasets.
+
+  <details>
+  <summary>Click to see an animation</summary>
+  ![](img/full-join.gif)
+  </details>
+
+- There are also filtering joins that either retain rows that match (`semi_join()`) or do not match (`anti_join()`).
+
+  <details>
+  <summary>Click to see an animation</summary>
+  ![](img/semi-join.gif)
+  ![](img/anti-join.gif)
+  </details>
+
 
 Here's an example using `left_join()`. Let's re-join a couple of columns (`system` and `country`) from the original data frame with `reef_ordered`, which we created earlier.
 
@@ -400,7 +429,7 @@ head(reefs_ordered_joined)
 ::: {.callout-note collapse = true}
 ## Why not use column indices instead to specify the variables to join?
 
-It may be tempting to use indexing in these sorts of situations to specify certain columns to join (i.e., `reefs_working[,c(1,4,13)]`). However, this can silently break if the column order changes, as the numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly indicate which columns you want to join, as we did above, unless you plan to join the entire dataset.
+It may be tempting to use indexing in these sorts of situations to specify certain columns to join (i.e., `reefs_working[, c(1, 4, 13)]`). However, this can silently break if the column order changes, as the numbers may not actually refer to the columns you think they're referring to! A better option is to use `select()` to explicitly indicate which columns you want to join, as we did above, unless you plan to join the entire dataset.
 :::
 
 ::: {.callout-caution}
