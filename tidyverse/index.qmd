@@ -574,16 +574,21 @@ We can see that all possible biota are now listed for the Cambrian, with n = 0 i
 
 ### Handling missing values
 
-Finally, you can deal with missing values (`NA`) using `drop_na()`, `replace_na()`, or `fill()`. Which function you use depends on how you want to handle the NAs: `drop_na()` removes rows that contain missing values; `replace_na()` replaces missing values with specified ones; and `fill()` propagates existing values, usually from other rows, into cells with missing values.
+Finally, you can deal with missing values (`NA`) using `drop_na()`, `replace_na()`, or `fill()`. Which function you use depends on how you want to handle the `NA`s: `drop_na()` removes rows that contain missing values; `replace_na()` replaces missing values with specified ones; and `fill()` propagates existing values, usually from other rows, into cells with missing values.
 
 ```{r}
 #| label: missing-values
 
 # if you wish to drop rows where `biota_main` is NA
-reefs_biota_summary |> drop_na(biota_main) |> as_tibble()
+reefs_biota_summary |>
+  drop_na(biota_main) |>
+  as_tibble()
 
 # if you wish to replace the NAs with "Unknown"
-reefs_biota_summary |> replace_na(list(biota_main = "Unknown")) |> as_tibble()
+reefs_biota_summary |>
+  replace_na(list(biota_main = "Unknown")) |>
+  filter(biota_main == "Unknown") |>
+  as_tibble()
 ```
 
 ::: {.callout-caution}
