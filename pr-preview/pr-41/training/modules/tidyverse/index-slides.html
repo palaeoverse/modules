@@ -1305,7 +1305,7 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 </section>
 <section id="grouping-and-summarising" class="slide level2">
 <h2>Grouping and summarising</h2>
-<p>All <code>dplyr</code> functions come with a <code>.by</code> or <code>by</code> argument that allows you to group the data by one or more variables. This is particularly useful when paired with <code>summarize()</code> (or <code>summarise()</code>) for creating group-level summaries. Let’s look at the number of coral reefs and their mean latitude in comparison with other types of reefs.</p>
+<p>Most <code>dplyr</code> functions come with a <code>.by</code> or <code>by</code> argument that allows you to group the data by one or more variables. This is particularly useful when paired with <code>summarize()</code> (or <code>summarise()</code>) for creating group-level summaries. Let’s look at the number of coral reefs and their mean latitude in comparison with other types of reefs.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a aria-label="1"></a>coral_reefs_summary <span class="ot">&lt;-</span> reefs_working <span class="sc">|&gt;</span></span>
 <span id="cb86-2"><a aria-label="2"></a>  <span class="fu">summarize</span>(</span>
@@ -1359,35 +1359,35 @@ $ year       &lt;dbl&gt; 1990, 1982, 1995, 1990, 1979, 1979, 1989, 1989, 1986, 1
 <summary>
 <p>Click to see an animation</p>
 </summary>
-<p><img data-src="img/left-join.gif"></p>
+<p><img data-src="img/left-join.gif" alt="Animation of `left_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The two tables slide together and their matching keys overlap. The row with key 4 fades away because it is only in y. The result has three rows: key 1 with x1 and y1, key 2 with x2 and y2, and key 3 with x3 and an empty cell for the missing y value."></p>
 </details></li>
 <li><p><code>right_join()</code>: keeps all rows from the second dataset and joins just the rows from the first that have keys in the second.</p>
 <details>
 <summary>
 <p>Click to see an animation</p>
 </summary>
-<p><img data-src="img/right-join.gif"></p>
+<p><img data-src="img/right-join.gif" alt="Animation of `right_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The two tables slide together and their matching keys overlap. The row with key 3 fades away because it is only in x. The result has three rows: key 1 with x1 and y1, key 2 with x2 and y2, and key 4 with an empty cell for the missing x value and y4."></p>
 </details></li>
 <li><p><code>inner_join()</code>: keeps only the rows with keys in both datasets.</p>
 <details>
 <summary>
 <p>Click to see an animation</p>
 </summary>
-<p><img data-src="img/inner-join.gif"></p>
+<p><img data-src="img/inner-join.gif" alt="Animation of `inner_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The two tables slide together and their matching keys overlap. The rows with keys 3 and 4 fade away because each is in only one table. The result has two rows: key 1 with x1 and y1, and key 2 with x2 and y2."></p>
 </details></li>
 <li><p><code>full_join()</code>: keeps all rows in both datasets.</p>
 <details>
 <summary>
 <p>Click to see an animation</p>
 </summary>
-<p><img data-src="img/full-join.gif"></p>
+<p><img data-src="img/full-join.gif" alt="Animation of `full_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The two tables slide together and their matching keys overlap. No row is removed. The result has four rows: key 1 with x1 and y1, key 2 with x2 and y2, key 3 with x3 and an empty cell for the missing y value, and key 4 with an empty cell for the missing x value and y4."></p>
 </details></li>
 <li><p>There are also filtering joins that either retain rows that match (<code>semi_join()</code>) or do not match (<code>anti_join()</code>).</p>
 <details>
 <summary>
 <p>Click to see an animation</p>
 </summary>
-<p><img data-src="img/semi-join.gif"> <img data-src="img/anti-join.gif"></p>
+<p><img data-src="img/semi-join.gif" alt="Animation of `semi_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The keys of y slide over the matching keys of x. The rows with keys 3 and 4 and all the y values fade away. The result has two rows and only the values from x: key 1 with x1, and key 2 with x2."> <img data-src="img/anti-join.gif" alt="Animation of `anti_join(x, y)`. Table x has keys 1, 2 and 3, with values x1, x2 and x3. Table y has keys 1, 2 and 4, with values y1, y2 and y4. The keys of y slide over the matching keys of x. The rows with keys 1 and 2 fade away because they are in both tables, and everything from y also disappears. The result has one row: key 3 with x3."></p>
 </details></li>
 </ul>
 <p>Here’s an example using <code>left_join()</code>. Let’s re-join a couple of columns (<code>system</code> and <code>country</code>) from the original data frame with <code>reef_ordered</code>, which we created earlier.</p>
