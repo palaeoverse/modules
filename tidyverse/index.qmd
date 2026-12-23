@@ -618,7 +618,7 @@ head(penguins_long)
 
 ## Strings and factors
 
-As you tidy and prepare your data, you may need to work with categorical variables. For instance, you may have columns in your dataset that record the names of taxa, formations, or geological intervals for each observation. The tidyverse contains two packages---`stringr` (for strings) and `forcats` (for factors)---that come in handy when wrangling these columns. We'll briefly introduce each here but encourage you to check out the documentation to learn more.
+As you tidy and prepare your data, you may need to work with categorical or character variables. For instance, you may have columns in your dataset that record the names of taxa, formations, or geological intervals for each observation. The tidyverse contains two packages---`stringr` (for strings) and `forcats` (for factors)---that come in handy when wrangling these columns. We'll briefly introduce each here but encourage you to check out the documentation to learn more.
 
 ### Strings with `stringr`
 
@@ -629,38 +629,36 @@ We'll start with some basics.
 ```{r}
 #| label: strings
 
-# extract vector
+# extract vector and keep only the first 10 values
 series_vec <- reefs_working |>
-  pull(series)
+  pull(series) |>
+  head(n = 10)
 
-head(series_vec, 10)
+series_vec
 
 # detect patterns: where does "Upper" appear?
-str_detect(series_vec, "Upper") |>
-  head(10) # just looking at the first 10 entries
+str_detect(series_vec, "Upper")
 
 # return number of individual elements (often letters)
-str_length(series_vec) |>
-  head(10)
+str_length(series_vec)
 
 # extract just the first five letters for each
-str_sub(series_vec, 1, 5) |>
-  head(10)
+str_sub(series_vec, 1, 5)
 
-# extract the 2nd word for each
-word(series_vec, -1) |>
-  head(10)
+# extract the 2nd word for each (the `-1` means that
+# we extract words starting from the end of the string)
+word(series_vec, -1)
 
 # make lower case
-str_to_lower(series_vec) |>
-  head(10)
+str_to_lower(series_vec)
 
 # trim off whitespace
-str_trim(series_vec) |>
-  head(10)
+str_trim(series_vec)
 ```
 
-Ok, so how can we apply what we've seen here to an actual dataset? This logic can be implemented within the `dplyr` functions that were introduced earlier. For example, you can use `str_detect()` in conjuntion with `filter()` to keep rows that contain a certain string (e.g., rows in which "Norian" appears in `interval`). This is particularly useful when filtering observations based on a shared component of values in a column that may be formatted differently (e.g., lower Norian, upper Norian, middle/upper Norian).
+Note that contrary to most functions we have seen before, these functions work on vectors, not on full datasets. We can use these functions within the various `dplyr` and `tidyr` functions explored above.
+
+For example, you can use `str_detect()` in conjunction with `filter()` to keep rows that contain a certain string (e.g., rows in which "Norian" appears in `interval`). This is particularly useful when filtering observations based on a shared component of values in a column that may be formatted differently (e.g., lower Norian, upper Norian, middle/upper Norian).
 
 ```{r}
 #| label: strings-filter
@@ -671,7 +669,7 @@ reefs_working |>
   as_tibble()
 ```
 
-Another common use case is cleaning. For instance, maybe you want to make all cells in `interval` lowercase, uppercase, or title case. This is useful when identical entries are formatted inconsistently (e.g., "Upper Norian" vs. "upper Norian").
+Another common use case is data cleaning. For instance, maybe you want to make all cells in `interval` lowercase, uppercase, or title case. This is useful when identical entries are formatted inconsistently (e.g., "Upper Norian" vs. "upper Norian").
 
 ```{r}
 #| label: strings-mutate
@@ -730,7 +728,7 @@ reefs_working_fct <- reefs_working |>
 levels(reefs_working_fct$biota_main)
 ```
 
-Finally, you can drop unused levels. This is useful after filtering data to remove factor levels that are no longer represented in the dataset but may otherwise cause unexpected behavior when plotting or summarizing data. For example, `ggplot2` retain unused factor levels as empty categories in plots.
+Finally, you can drop unused levels. This can be useful when some categories existed in the original dataset but were filtered out at some point. Even if these categories are no longer represented in the data, they are still listed as levels in the categorical variable, meaning that they can appear as empty categories in plots produced by `ggplot2` for instance.
 
 ```{r}
 #| label: drop-levels
@@ -746,7 +744,7 @@ levels(reefs_working_fct$biota_main)
 
 ## Teaser: Visualising data with `ggplot2`
 
-To conclude the tutorial, let's plot the data that we've been working with. The tidyverse contains the `ggplot2` package for making beautiful customisable plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see the [*Plotting in R with ggplot2 module*](https://palaeoverse.org/training/modules/){target="_blank"}).
+To conclude the tutorial, let's plot the data that we've been working with. The tidyverse contains the `ggplot2` package for making beautiful customisable plots. We will just scratch the surface here, as there is an entire module dedicated to this topic (see the [*Plotting in R with ggplot2* module](https://palaeoverse.org/training/modules/){target="_blank"}).
 
 Let's plot the number of reefs per system.
 
@@ -790,8 +788,7 @@ ggplot(reefs_working, aes(y = system)) +
 
 # another way to plot (by counts in descending order)
 reefs_working |>
-  group_by(system) |>
-  tally() |> # tallying up the values
+  count(system) |>
   ggplot(aes(y = reorder(system, -n), x = n)) + # reordering y axis by the tallies
   geom_col() + # pulls directly from the data frame instead of calculating a summary
   labs(
@@ -809,11 +806,11 @@ We'll introduce just one more type of plot here, which will set you up for the e
 
 # tally coral presence per era and system
 coral_prop_summary <- reefs_working |>
-  group_by(era, series) |> # grouping by era and series
   summarize(
     n = n(), # total count
     n_coral = sum(coral_reef == "yes", na.rm = TRUE), # coral reef count
-    prop_coral = n_coral / n
+    prop_coral = n_coral / n,
+    .by = c(era, series)
   ) # proportion of coral reefs
 
 # make a boxplot, with the data colored by era
