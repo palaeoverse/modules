@@ -34,6 +34,8 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.sha }}
           path: modules
+          # Get the full git history, for sync_dates.r (in the website repo)
+          fetch-depth: 0
 
       - name: Check out the palaeoverse website
         uses: actions/checkout@v7
@@ -46,10 +48,13 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Sync the Lua filter into each module
-        # Mirrors _quarto.yml's pre-render hook that runs locally.
+      - name: Sync the Lua filter and dates into each module
+        # Mirrors _quarto.yml's pre-render hook that runs locally, and the
+        # dates set by sync-modules.yml in palaeoverse.github.io.
         working-directory: modules
-        run: Rscript sync_filter.r
+        run: |
+          Rscript sync_filter.r
+          Rscript ../site/.github/sync_dates.r
 
       - name: Copy PR module(s) into the website
         shell: Rscript {0}

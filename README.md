@@ -182,7 +182,6 @@ fields matter:
 title: "Plotting in R with ggplot2"
 description: "Visualizing your data with the grammar of graphics"
 author: "Will Gearty"
-date: "2026-06-12"
 categories: [r, tidyverse, data-visualisation]   # various tags
 difficulty: Beginner                  # Beginner/Intermediate/Advanced
 image: images/2d_density.png          # thumbnail for module
@@ -204,6 +203,9 @@ filters:
 `difficulty`, `categories` and `freeze: auto` are enforced by CI (see
 [Technical summary](#technical-summary)). The `filters` entry is what activates
 everything below; `web_and_slides.r` adds it for you, or you can copy it.
+
+Don't set `date:`: the website adds it when it syncs the modules, using the
+date of the last commit that changed the file.
 
 ## Writing for two outputs
 
