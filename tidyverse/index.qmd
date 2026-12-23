@@ -518,6 +518,14 @@ reefs_summary_wide <- reefs_summary |>
   pivot_wider(names_from = era, values_from = n)
 
 reefs_summary_wide
+```
+
+Here, we took `reefs_summary` and transformed it to a wider dataframe whose names come from `era` and whose values come from `n`.
+
+We can revert this operation and convert this data to a longer form using `pivot_longer()`. To do so, we need to specify in which column our column names will be stored (`era`) and in which column values will be stored (`count`):
+
+```{r}
+#| label: reshaping-2
 
 # make it longer again
 reefs_summary_long <- reefs_summary_wide |>
@@ -547,7 +555,9 @@ Using `expand()`, we can pull out all of the current combinations of `system` an
 ```{r}
 #| label: expand
 
-reefs_biota_summary |> expand(nesting(system, biota_main)) |> arrange(system) # arranging by system in alphabetical order
+reefs_biota_summary |>
+  expand(nesting(system, biota_main)) |>
+  arrange(system) # arranging by system in alphabetical order
 ```
 
 But, not all biota are found in all systems! For instance, the Cambrian only contains four of the possible biota. You may wish to fill in the gaps by assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant nested combinations of `era` and `system`.
@@ -560,7 +570,7 @@ reefs_biota_summary |>
   arrange(system)
 ```
 
-We can see that all possible biota are now listed for the Cambrian, with n=0 if there is no recorded occurrence. The summary table is now expanded.
+We can see that all possible biota are now listed for the Cambrian, with n = 0 if there is no recorded occurrence. The summary table is now expanded.
 
 ### Handling missing values
 
