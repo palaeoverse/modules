@@ -80,17 +80,17 @@ library(palaeoverse)
 
 The tidyverse contains a variety of [packages](https://tidyverse.org/packages/){target="_blank"}, including:
 
-  | package                                       | usage                               | selected functions (examples)                                    |
-  | :-------------------------------------        | :---------------------------------- | :--------------------------------------------------              |
-  | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                    | ggplot()                                                         |
-  | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                    | `filter()`, `group_by()`, `mutate()`, `select()`, `summarize()`            |
-  | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                         | `pivot_longer()`, `pivot_wider()`                                    |
-  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data           | `read_csv()`                                                       |
-  | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                     | `as_tibble()`, `tibble()`, `tribble()`                                 |
+  | package                                       | usage                               | selected functions (examples)                                                |
+  | :-------------------------------------        | :---------------------------------- | :--------------------------------------------------                          |
+  | [ggplot2](https://ggplot2.tidyverse.org/)     | creates graphics                    | ggplot()                                                                     |
+  | [dplyr](https://dplyr.tidyverse.org/)         | manipulates data                    | `filter()`, `group_by()`, `mutate()`, `select()`, `summarize()`              |
+  | [tidyr](https://tidyr.tidyverse.org/)         | tidies data                         | `pivot_longer()`, `pivot_wider()`                                            |
+  | [readr](https://readr.tidyverse.org/)         | reads in rectangular data           | `read_csv()`                                                                 |
+  | [tibble](https://tibble.tidyverse.org/)       | creates tibbles                     | `as_tibble()`, `tibble()`, `tribble()`                                       |
   | [stringr](https://stringr.tidyverse.org/)     | works with strings                  | `str_detect()`, `str_sub()`, `str_extract()`, `str_match()`, `str_replace()` |
-  | [forcats](https://forcats.tidyverse.org/)     | works with factors                  | `fct_reorder()`, `fct_infreq()`, `fct_relevel()`, `fct_lump()`           |
-  | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times          | `as_datetime()`, `date()`, `ymd()`                                     |
-  | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors    | `map()`                                                            |
+  | [forcats](https://forcats.tidyverse.org/)     | works with factors                  | `fct_reorder()`, `fct_infreq()`, `fct_relevel()`, `fct_lump()`               |
+  | [lubridate](https://lubridate.tidyverse.org/) | works with dates and times          | `as_datetime()`, `date()`, `ymd()`                                           |
+  | [purrr](https://purrr.tidyverse.org/)         | works with functions and vectors    | `map()`                                                                      |
 
 As you can see, the tidyverse is enormous! In this introductory module, we'll walk through some of the most commonly used functions to get you up and running. To dive in deeper, check out the resources section at the end of the module.
 
@@ -140,12 +140,12 @@ This dataset contains a subset of Phanerozoic reef occurrences from the [PaleoRe
 ```{r}
 #| label: mutate
 
-reefs_working <- reefs |> 
-  mutate(biota_combined = paste(biota_main,biota_sec,sep="-")) |> # new variable
-  relocate(biota_combined, .after=biota_sec) # relocating the column
+reefs_working <- reefs |>
+  mutate(biota_combined = paste(biota_main, biota_sec, sep = "-")) |> # new variable
+  relocate(biota_combined, .after = biota_sec) # relocating the column
 
 # view the relevant columns
-head(reefs_working[,7:9])
+head(reefs_working[, 7:9])
 ```
 
 You can alternatively use `unite()` (in the `tidyr` package) to paste together two columns.
@@ -154,8 +154,8 @@ You can alternatively use `unite()` (in the `tidyr` package) to paste together t
 #| eval: false
 
 # same end result
-reefs_working <- reefs |> 
-  unite("biota_combined", biota_main, biota_sec, sep = "-", remove = FALSE) |> 
+reefs_working <- reefs |>
+  unite("biota_combined", biota_main, biota_sec, sep = "-", remove = FALSE) |>
   relocate(biota_combined, .after = biota_sec)
 ```
 
@@ -164,7 +164,7 @@ You can use `mutate()` in conjunction with `case_when()` to add a column based o
 ```{r}
 #| label: mutate-casewhen
 
-reefs_working <- reefs_working |> 
+reefs_working <- reefs_working |>
   mutate(
     era = case_when(
       system == "Paleogene" ~ "Cenozoic",
@@ -194,9 +194,9 @@ You'll notice we have `system ==` repeated many times on the left-hand side of t
 ```{r}
 #| label: recode-values
 
-reefs_working <- reefs_working |> 
+reefs_working <- reefs_working |>
   mutate(
-    era = system |> 
+    era = system |>
       recode_values(
         "Paleogene" ~ "Cenozoic",
         "Neogene" ~ "Cenozoic",
@@ -225,9 +225,9 @@ If you need to replace a couple of values, `replace_when()` or `replace_values()
 ```{r}
 #| label: replace_values
 
-reefs_working <- reefs_working |> 
+reefs_working <- reefs_working |>
   mutate(
-    system_condensed = system |> 
+    system_condensed = system |>
       replace_values(
         "Silurian-Devonian" ~ "Silurian",
         "Carboniferous-Permian" ~ "Carboniferous"
@@ -243,9 +243,9 @@ One final trick using `mutate()`. You can use it in conjunction with `if_else()`
 ```{r}
 #| label: mutate-ifelse
 
-reefs_working <- reefs_working |> 
-  mutate(coral_reef = if_else(biota_main == "Corals", "yes", "no")) |> 
-  relocate(coral_reef, .after=biota_combined)
+reefs_working <- reefs_working |>
+  mutate(coral_reef = if_else(biota_main == "Corals", "yes", "no")) |>
+  relocate(coral_reef, .after = biota_combined)
 ```
 
 `rename()` changes a variable name.
@@ -254,7 +254,7 @@ reefs_working <- reefs_working |>
 #| label: rename
 
 #rename `name` to `reef_name`
-reefs_working <- reefs_working |> 
+reefs_working <- reefs_working |>
   rename(reef_name = name)
 ```
 
@@ -278,7 +278,7 @@ What if you only want to work with part of the dataset?
 
 # selecting three columns of interest within the ordered dataset
 reefs_ordered <- reefs_ordered |>
-  select(r_number,reef_name,year)
+  select(r_number, reef_name, year)
 
 # view
 head(reefs_ordered)
@@ -291,13 +291,13 @@ head(reefs_ordered)
 
 # retaining Cenozoic coral reefs
 reefs_working |>
-  filter(coral_reef=="yes" & era == "Cenozoic") |> # & means "AND"
+  filter(coral_reef == "yes" & era == "Cenozoic") |> # & means "AND"
   as_tibble() # view as tibble
 
 # retaining Cretaceous and Paleogene reefs with coral as the main or secondary biota
 reefs_working |>
-  filter(biota_main=="Corals" | biota_sec=="Corals") |>  # | means "OR" 
-  filter(system %in% c("Cretaceous","Paleogene")) |>  # adding another filtering criteria
+  filter(biota_main == "Corals" | biota_sec == "Corals") |> # | means "OR"
+  filter(system %in% c("Cretaceous", "Paleogene")) |> # adding another filtering criteria
   as_tibble()
 ```
 
@@ -308,7 +308,7 @@ reefs_working |>
 
 # dropping all reefs with rudists...how rude!
 reefs_working |>
-  filter_out(biota_main =="Rudists" | biota_sec == "Rudists") |> 
+  filter_out(biota_main == "Rudists" | biota_sec == "Rudists") |>
   as_tibble() # view as tibble
 ```
 
@@ -318,11 +318,11 @@ reefs_working |>
 #| label: pull
 
 # extracting `reef_name`
-reef_names_vec <- reefs_working |> 
+reef_names_vec <- reefs_working |>
   pull(reef_name)
 
 # take a look
-head(reef_names_vec,10)
+head(reef_names_vec, 10)
 ```
 
 ### Grouping and summarising
@@ -332,11 +332,13 @@ head(reef_names_vec,10)
 ```{r}
 #| label: group-summary
 
-coral_reefs_summary <- reefs_working |> 
+coral_reefs_summary <- reefs_working |>
   group_by(coral_reef) |> # grouping by coral_reef
-  summarize(mean_lat = mean(lat, na.rm=TRUE), # group summaries
-            reef_n = n()) 
-  
+  summarize(
+    mean_lat = mean(lat, na.rm = TRUE), # group summaries
+    reef_n = n()
+  )
+
 coral_reefs_summary
 ```
 
@@ -346,8 +348,8 @@ coral_reefs_summary
 #| label: tally
 
 #tally of reefs by era
-reefs_summary <- reefs_working |> 
-  group_by(era) |> 
+reefs_summary <- reefs_working |>
+  group_by(era) |>
   tally()
 
 # view
@@ -380,7 +382,7 @@ Here's an example using `left_join()`. Let's re-join a couple of columns (`syste
 #| label: joining
 
 #joining, with `r_number` as the key that links the two data frames
-reefs_ordered_joined <- reefs_ordered |> 
+reefs_ordered_joined <- reefs_ordered |>
   left_join(
     reefs_working |> select(r_number, system, country),
     by = "r_number"
@@ -420,9 +422,11 @@ data(penguins)
 glimpse(penguins)
 
 # make new columns
-penguins_working <- penguins |> 
-  mutate(bill_ratio = bill_len/bill_dep,
-         mass_flipper_ratio = body_mass/flipper_len)
+penguins_working <- penguins |>
+  mutate(
+    bill_ratio = bill_len / bill_dep,
+    mass_flipper_ratio = body_mass / flipper_len
+  )
 ```
 
 2. Filter the data to include just Adelie and Gentoo penguin species.
@@ -430,7 +434,7 @@ penguins_working <- penguins |>
 #| label: filtering
 
 # filter
-penguins_filt <- penguins_working |> 
+penguins_filt <- penguins_working |>
   filter(species %in% c("Adelie", "Gentoo"))
 ```
 
@@ -439,11 +443,13 @@ penguins_filt <- penguins_working |>
 #| label: summary
 
 # group then summarise
-penguins_summary <- penguins_filt |> 
-  group_by(species) |> 
-  summarize(mean_bill_ratio = mean(bill_ratio, na.rm=TRUE), # there are NAs
-            mean_mass_flipper_ratio = mean(mass_flipper_ratio, na.rm=TRUE), # there are NAs
-            n_obs = n())
+penguins_summary <- penguins_filt |>
+  group_by(species) |>
+  summarize(
+    mean_bill_ratio = mean(bill_ratio, na.rm = TRUE), # there are NAs
+    mean_mass_flipper_ratio = mean(mass_flipper_ratio, na.rm = TRUE), # there are NAs
+    n_obs = n()
+  )
 
 # view summary
 penguins_summary
@@ -474,17 +480,15 @@ We'll use the `reefs_summary` table that we created above to demonstrate what th
 reefs_summary
 
 # make it wider
-reefs_summary_wide <- reefs_summary |> 
-  pivot_wider(names_from=era,
-              values_from=n)
+reefs_summary_wide <- reefs_summary |>
+  pivot_wider(names_from = era, values_from = n)
 
 reefs_summary_wide
 
 # make it longer again
-reefs_summary_long <- reefs_summary_wide |> 
-  pivot_longer(cols=1:4,names_to="era",
-              values_to="count")
-  
+reefs_summary_long <- reefs_summary_wide |>
+  pivot_longer(cols = 1:4, names_to = "era", values_to = "count")
+
 reefs_summary_long
 ```
 
@@ -496,9 +500,9 @@ You can also create tables with all (or just the existing) combinations of varia
 #| label: expand-prep
 
 # make summary table
-reefs_biota_summary <- reefs_working |> 
+reefs_biota_summary <- reefs_working |>
   mutate(biota_main = na_if(biota_main, "")) |> # making blank cells NA
-  count(era,system,biota_main)  # tallying numbers within groups
+  count(era, system, biota_main) # tallying numbers within groups
 
 # view
 head(reefs_biota_summary)
@@ -509,8 +513,7 @@ Using `expand()`, we can pull out all of the current combinations of `system` an
 ```{r}
 #| label: expand
 
-reefs_biota_summary |> expand(nesting(system,biota_main)) |> 
-  arrange(system) # arranging by system in alphabetical order
+reefs_biota_summary |> expand(nesting(system, biota_main)) |> arrange(system) # arranging by system in alphabetical order
 ```
 
 But, not all biota are found in all systems! For instance, the Cambrian only contains four of the possible biota. You may wish to fill in the gaps by assigning a count of 0 when a biota is absent. You can use `complete()` to do that. Note that `nesting()` retains the relevant nested combinations of `era` and `system`.
@@ -518,7 +521,8 @@ But, not all biota are found in all systems! For instance, the Cambrian only con
 ```{r}
 #| label: complete
 
-reefs_biota_summary |> complete(nesting(era,system),biota_main,fill = list(n = 0)) |> 
+reefs_biota_summary |>
+  complete(nesting(era, system), biota_main, fill = list(n = 0)) |>
   arrange(system)
 ```
 
@@ -577,33 +581,33 @@ We'll start with some basics.
 #| label: strings
 
 # extract vector
-series_vec <- reefs_working |> 
+series_vec <- reefs_working |>
   pull(series)
 
-head(series_vec,10)
+head(series_vec, 10)
 
 # detect patterns: where does "Upper" appear?
-str_detect(series_vec,"Upper") |> 
+str_detect(series_vec, "Upper") |>
   head(10) # just looking at the first 10 entries
 
-# return number of individual elements (often letters) 
-str_length(series_vec) |> 
-  head(10) 
+# return number of individual elements (often letters)
+str_length(series_vec) |>
+  head(10)
 
 # extract just the first five letters for each
-str_sub(series_vec,1,5)|> 
-  head(10) 
+str_sub(series_vec, 1, 5) |>
+  head(10)
 
 # extract the 2nd word for each
-word(series_vec,-1)|> 
-  head(10) 
+word(series_vec, -1) |>
+  head(10)
 
 # make lower case
-str_to_lower(series_vec) |> 
+str_to_lower(series_vec) |>
   head(10)
 
 # trim off whitespace
-str_trim(series_vec) |> 
+str_trim(series_vec) |>
   head(10)
 ```
 
@@ -614,7 +618,7 @@ Ok, so how can we apply what we've seen here to an actual dataset? This logic ca
 
 # all reefs from the Norian
 reefs_working |>
-  filter(str_detect(interval, "Norian")) |> 
+  filter(str_detect(interval, "Norian")) |>
   as_tibble()
 ```
 
@@ -625,13 +629,13 @@ Another common use case is cleaning. For instance, maybe you want to make all ce
 
 # cleaning one column
 reefs_working |>
-  mutate(interval_case = str_to_title(interval)) |> 
-  select(interval,interval_case) |> # just view these columns
+  mutate(interval_case = str_to_title(interval)) |>
+  select(interval, interval_case) |> # just view these columns
   as_tibble()
 
 # across multiple columns
 reefs_working |>
-  mutate(across(c(biota_main, biota_sec), str_to_lower)) |> 
+  mutate(across(c(biota_main, biota_sec), str_to_lower)) |>
   select(biota_main, biota_sec) |> # just view these columns
   as_tibble()
 ```
@@ -644,32 +648,34 @@ reefs_working |>
 #| label: factors
 
 # order levels by their frequency
-reefs_working_fct <- reefs_working |> 
-  mutate(biota_main = as_factor(biota_main), # making it a factor
-         biota_main = fct_infreq(biota_main)) 
- 
+reefs_working_fct <- reefs_working |>
+  mutate(
+    biota_main = as_factor(biota_main), # making it a factor
+    biota_main = fct_infreq(biota_main)
+  )
+
 levels(reefs_working_fct$biota_main)
 
 # reverse order (from original alphabetical order)
-reefs_working_fct <- reefs_working |> 
-  mutate(biota_main = fct_rev(biota_main)) 
+reefs_working_fct <- reefs_working |>
+  mutate(biota_main = fct_rev(biota_main))
 
 levels(reefs_working_fct$biota_main)
 
 # order levels by median latitude
-reefs_working_fct <- reefs_working |> 
-  mutate(biota_main = fct_reorder(biota_main, lat, .fun=median))
+reefs_working_fct <- reefs_working |>
+  mutate(biota_main = fct_reorder(biota_main, lat, .fun = median))
 
 levels(reefs_working_fct$biota_main)
 
 # relevel manually, moving "Corals" to the front
-reefs_working_fct <- reefs_working |> 
+reefs_working_fct <- reefs_working |>
   mutate(biota_main = fct_relevel(biota_main, "Corals"))
 
 levels(reefs_working_fct$biota_main)
 
 # lumping (keeping the 3 most common and lumping the others)
-reefs_working_fct <- reefs_working |> 
+reefs_working_fct <- reefs_working |>
   mutate(biota_main = fct_lump_n(biota_main, 3))
 
 levels(reefs_working_fct$biota_main)
@@ -681,8 +687,8 @@ Finally, you can drop unused levels. This is useful after filtering data to remo
 #| label: drop-levels
 
 # dropping levels
-reefs_working_fct <- reefs_working |> 
-  filter(biota_main %in% c("Corals","Microbes")) |> 
+reefs_working_fct <- reefs_working |>
+  filter(biota_main %in% c("Corals", "Microbes")) |>
   mutate(biota_main = fct_drop(biota_main)) # drops unused levels
 
 # only two levels remain
@@ -699,33 +705,52 @@ Let's plot the number of reefs per system.
 #| label: barplot
 
 # preparing levels to plot in chronological order using what we just learned!
-reefs_working <- reefs_working |> 
+reefs_working <- reefs_working |>
   mutate(
-    system = factor(system) |> 
+    system = factor(system) |>
       fct_relevel(
-        "Proterozoic", "Cryogenian", "Ediacaran", "Cambrian", "Ordovician",
-        "Silurian", "Silurian-Devonian", "Devonian", "Carboniferous",
-        "Carboniferous-Permian", "Permian", "Triassic", "Jurassic",
-        "Cretaceous", "Paleogene", "Neogene", "Quaternary"
+        "Proterozoic",
+        "Cryogenian",
+        "Ediacaran",
+        "Cambrian",
+        "Ordovician",
+        "Silurian",
+        "Silurian-Devonian",
+        "Devonian",
+        "Carboniferous",
+        "Carboniferous-Permian",
+        "Permian",
+        "Triassic",
+        "Jurassic",
+        "Cretaceous",
+        "Paleogene",
+        "Neogene",
+        "Quaternary"
       )
   )
 
 # make a barplot
-ggplot(reefs_working,aes(y=system))+
-  geom_bar()+ # calculates and plots a summary
-  labs(x = "Count", y = "", #axis labels
-       title = "Fossil reef occurrences through time") + # plot title
+ggplot(reefs_working, aes(y = system)) +
+  geom_bar() + # calculates and plots a summary
+  labs(
+    x = "Count",
+    y = "", #axis labels
+    title = "Fossil reef occurrences through time"
+  ) + # plot title
   theme_minimal() # changes the plot appearance
 
-# another way to plot (by counts in descending order)  
-reefs_working |> 
-  group_by(system) |> 
-  tally() |>  # tallying up the values
-  ggplot(aes(y = reorder(system, -n), x = n))+ # reordering y axis by the tallies
-    geom_col()+ # pulls directly from the data frame instead of calculating a summary
-    labs(x = "Count", y = "", # axis labels
-         title = "Fossil reef occurrences through time") + # plot title
-    theme_minimal()
+# another way to plot (by counts in descending order)
+reefs_working |>
+  group_by(system) |>
+  tally() |> # tallying up the values
+  ggplot(aes(y = reorder(system, -n), x = n)) + # reordering y axis by the tallies
+  geom_col() + # pulls directly from the data frame instead of calculating a summary
+  labs(
+    x = "Count",
+    y = "", # axis labels
+    title = "Fossil reef occurrences through time"
+  ) + # plot title
+  theme_minimal()
 ```
 
 We'll introduce just one more type of plot here, which will set you up for the exercise. Let's look at how many reefs have coral as their main biota through time.
@@ -734,18 +759,23 @@ We'll introduce just one more type of plot here, which will set you up for the e
 #| label: boxplot
 
 # tally coral presence per era and system
-coral_prop_summary <- reefs_working |> 
-  group_by(era,series) |> # grouping by era and series
-  summarize(n = n(), # total count
-            n_coral = sum(coral_reef == "yes", na.rm=TRUE), # coral reef count
-            prop_coral = n_coral/n) # proportion of coral reefs
+coral_prop_summary <- reefs_working |>
+  group_by(era, series) |> # grouping by era and series
+  summarize(
+    n = n(), # total count
+    n_coral = sum(coral_reef == "yes", na.rm = TRUE), # coral reef count
+    prop_coral = n_coral / n
+  ) # proportion of coral reefs
 
 # make a boxplot, with the data colored by era
-ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+ 
+ggplot(
+  coral_prop_summary,
+  aes(x = era, y = prop_coral, fill = era, color = era)
+) +
   geom_boxplot(alpha = 0.3, outlier.shape = NA) + # makes the boxplot
   geom_jitter(width = 0.2, alpha = 0.6, size = 2) + # adds jittered points
   labs(x = "Era", y = "Proportion of reefs with coral as main biota") + # axis labels
-  theme_classic()+ # changes the appearance
+  theme_classic() + # changes the appearance
   theme(legend.position = "none") #removes the legend
 ```
 
@@ -766,11 +796,19 @@ ggplot(coral_prop_summary,aes(x=era, y=prop_coral,fill=era,color=era))+
 ```{r}
 #| label: plotting-flippers
 
-ggplot(penguins_working, aes(x=species, y=flipper_len, fill=species, color=species)) +
+ggplot(
+  penguins_working,
+  aes(x = species, y = flipper_len, fill = species, color = species)
+) +
   geom_boxplot(alpha = 0.3, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.6, size = 2) +
-  labs(x = "Species", y = "Flipper length (mm)",fill="Species",color="Species") +
-  theme_minimal()+
+  labs(
+    x = "Species",
+    y = "Flipper length (mm)",
+    fill = "Species",
+    color = "Species"
+  ) +
+  theme_minimal() +
   theme(legend.position = "none")
 ```
 
@@ -778,12 +816,20 @@ ggplot(penguins_working, aes(x=species, y=flipper_len, fill=species, color=speci
 ```{r}
 #| label: plotting-measurements
 
-ggplot(penguins_long, aes(x=species, y=value, fill=species, color=species)) +
+ggplot(
+  penguins_long,
+  aes(x = species, y = value, fill = species, color = species)
+) +
   geom_boxplot(alpha = 0.3, outlier.shape = NA) +
   geom_jitter(width = 0.2, alpha = 0.6, size = 2) +
-  labs(x = "Species", y = "Measurement value",fill="Species",color="Species") +
-  theme_classic()+
-  facet_wrap(~ measurement, scales = "free_y") # scales allows the y-axis scale to vary freely across panels 
+  labs(
+    x = "Species",
+    y = "Measurement value",
+    fill = "Species",
+    color = "Species"
+  ) +
+  theme_classic() +
+  facet_wrap(~measurement, scales = "free_y") # scales allows the y-axis scale to vary freely across panels
 ```
 :::
 
