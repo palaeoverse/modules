@@ -253,7 +253,7 @@ reefs_working <- reefs_working |>
 ```{r}
 #| label: rename
 
-#rename `name` to `reef_name`
+# rename `name` to `reef_name`
 reefs_working <- reefs_working |>
   rename(reef_name = name)
 ```
@@ -327,41 +327,46 @@ head(reef_names_vec, 10)
 
 ### Grouping and summarising
 
-`group_by()` allows you to group the data by one or more variables. This is particularly useful when paired with `summarize()` (or `summarise()`) for creating group-level summaries. Let's look at the number of coral reefs and their mean latitude in comparison with other types of reefs.
+All `dplyr` functions come with a `.by` or `by` argument that allows you to group the data by one or more variables. This is particularly useful when paired with `summarize()` (or `summarise()`) for creating group-level summaries. Let's look at the number of coral reefs and their mean latitude in comparison with other types of reefs.
 
 ```{r}
 #| label: group-summary
 
 coral_reefs_summary <- reefs_working |>
-  group_by(coral_reef) |> # grouping by coral_reef
   summarize(
     mean_lat = mean(lat, na.rm = TRUE), # group summaries
-    reef_n = n()
+    reef_n = n(),
+    .by = coral_reef # grouping by coral_reef
   )
 
 coral_reefs_summary
 ```
 
-`tally()` sums values across groups.
+::: {.callout title="What about `group_by()`?"}
+You might see (or maybe have already seen) code that uses `group_by()` instead of `.by`. This is because `.by` (introduced in early 2023) is more recent than `group_by()`.
+
+The following would be completely valid:
 
 ```{r}
-#| label: tally
+#| label: group-summary-2
 
-#tally of reefs by era
-reefs_summary <- reefs_working |>
-  group_by(era) |>
-  tally()
-
-# view
-reefs_summary
+reefs_working |>
+  group_by(coral_reef) |>
+  summarize(
+    mean_lat = mean(lat, na.rm = TRUE), # group summaries
+    reef_n = n()
+  )
 ```
 
-`count()` achieves the same result.
+An important feature of `group_by()` is that it keeps the data grouped until you explicitly call `ungroup()`. This can be useful, but it can also lead to bugs that are hard to track if you forget to ungroup your data!
+:::
+
+`count()` sums values across groups:
 
 ```{r}
 #| label: count
 
-reefs_working |> count(era)
+reefs_summary <- count(reefs_working, era)
 ```
 
 ### Merging
